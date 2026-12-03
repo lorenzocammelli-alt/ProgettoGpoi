@@ -43,7 +43,10 @@ export function valuta(pm, pc, mcu, comp) {
   if (pc.tipo === 'vcc') {
     const v = pm.tensione;
     if ((comp.alim_min_v != null && v < comp.alim_min_v) || (comp.alim_max_v != null && v > comp.alim_max_v)) {
-      return errore(`${comp.nome} richiede da ${comp.alim_min_v} a ${comp.alim_max_v} V, ma questo pin dà ${v} V.`);
+      const richiesta = comp.alim_min_v === comp.alim_max_v
+        ? `${comp.alim_min_v} V`
+        : `da ${comp.alim_min_v} a ${comp.alim_max_v} V`;
+      return errore(`${comp.nome} richiede ${richiesta}, ma questo pin dà ${v} V.`);
     }
     return ok(`Alimentazione a ${v} V: compatibile.`);
   }
