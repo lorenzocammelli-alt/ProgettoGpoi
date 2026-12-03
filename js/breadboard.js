@@ -3,19 +3,23 @@
 // Clic su un filo (o sulla × nell'elenco) per rimuoverlo. Tastiera: Tab, Invio/Spazio, Esc.
 //
 // Come è fatto il disegno:
-//   - a sinistra il microcontrollore, con i pin in colonna (non sta sulla breadboard: l'Uno non ci entra);
-//   - a destra la breadboard: righe a-e e f-j (ogni colonna di 5 fori è collegata), canale centrale,
-//     linee di alimentazione (+ e −) sopra e sotto;
-//   - la linea + in alto porta la tensione logica della scheda, quella in basso l'altra (3.3 V o 5 V);
+//   - la breadboard: righe a-e e f-j (ogni colonna di 5 fori è collegata), canale centrale,
+//     linee di alimentazione (+ e −) sopra e sotto. La linea + in alto porta la tensione logica
+//     della scheda, quella in basso l'altra (3.3 V o 5 V);
+//   - le schede che hanno la disposizione dei pin in pinout_schede.csv (ESP32, Pico) stanno SULLA breadboard,
+//     a cavallo del canale, con i pin nell'ordine vero (vista dall'alto, USB/antenna a sinistra);
+//     le altre (Arduino Uno, che nella breadboard non entra) stanno a sinistra, con i pin in colonna;
 //   - ogni componente ha una gamba per colonna: in alto se si alimenta con la tensione logica della scheda,
-//     in basso se gli serve l'altra; i fili arrivano nel foro libero della stessa colonna;
-//   - VCC e GND dei componenti vanno alle linee di alimentazione con un ponticello corto;
-//     la scheda alimenta le linee con un filo solo per linea.
+//     in basso se gli serve l'altra. I fili arrivano nel foro libero della stessa colonna;
+//   - VCC e GND vanno alle linee di alimentazione con un ponticello corto;
+//   - con due o più dispositivi I2C si usano due colonne "bus": un filo dalla scheda alla colonna SDA
+//     (e uno alla SCL), poi da lì un filo per ogni dispositivo.
 
 import { getSelectedComponents, perCambio } from './state.js';
 import { pinsDi, etichettaMcu } from './pins.js';
 import { valuta } from './rules.js';
 import { accessoriDi } from './accessori.js';
+import { conflittiI2C } from './i2c.js';
 import { getCollegamenti, aggiungiFilo, rimuoviFilo, potaFili, perCambioFili } from './wires.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -23,13 +27,16 @@ const NS = 'http://www.w3.org/2000/svg';
 // Misure (unità SVG). P = distanza tra due fori.
 const P = 20;
 const MCU = { x: 30, y: 30, w: 150, testa: 40, riga: 20 };
-const BB_X = 240, BB_Y = 30, BB_H = 362;
-const COL0 = BB_X + 66;                       // x del primo foro
+const BB_Y = 30, BB_H = 362;
+// La breadboard parte più a destra se a sinistra c'è una scheda fuori dalla breadboard (Uno)
+let BB_X = 240, COL0 = BB_X + 66;             // COL0 = x del primo foro
+const impostaOrigine = (x) => { BB_X = x; COL0 = x + 66; };
 const colX = (c) => COL0 + c * P;
 // y di ogni riga della breadboard
 const Y = { piuSu: BB_Y + 22, menoSu: BB_Y + 42, numeri: BB_Y + 63, menoGiu: BB_Y + 320, piuGiu: BB_Y + 340 };
 'abcde'.split('').forEach((r, i) => { Y[r] = BB_Y + 82 + i * P; });
 'fghij'.split('').forEach((r, i) => { Y[r] = BB_Y + 202 + i * P; });
+const metaDiRiga = (r) => ('abcde'.includes(r) ? 'su' : 'giu');
 
 // Colori dei fili (in base al pin del componente)
 const COLORI = { gnd: '#1b1f1d', vcc: '#d6322b', sda: '#2563b0', scl: '#d4a100', passivo: '#7a8480' };
@@ -47,6 +54,14 @@ function s(tag, attrs = {}, testo) {
 // Nome corto per il disegno: "BME280 (modulo)" -> "BME280"
 const nomeCorto = (c) => c.nome.split(' (')[0];
 
+// Curva tra due punti. "uscita" dice da che parte esce il filo: 'su', 'giu' o 'destra' (pin della scheda a sinistra)
+function curva(a, b) {
+  const k = 40 + Math.abs(b.x - a.x) * 0.12;
+  const controllo = (p) => (p.uscita === 'destra' ? [p.x + 140, p.y] : [p.x, p.uscita === 'su' ? p.y - k : p.y + k]);
+  const [c1, c2] = [controllo(a), controllo(b)];
+  return `M${a.x},${a.y} C${c1} ${c2} ${b.x},${b.y}`;
+}
+
 export function avviaBreadboard({ dati }) {
   const area = document.getElementById('breadboard-area');
   const segnaposto = area.querySelector('.placeholder');
@@ -62,7 +77,7 @@ export function avviaBreadboard({ dati }) {
   sotto.className = 'bb-sotto';
   area.append(hint, svg, sotto);
 
-  let tuttiPin = [];          // tutti i pin disegnati
+  let tuttiPin = [];          // tutti i pin cliccabili disegnati
   let selezionato = null;     // pin attualmente selezionato
   const nomi = new Map();     // id componente -> nome
   const chip = new Map();     // id microcontrollore -> chip (per le etichette GPIO21, D13...)
@@ -94,21 +109,59 @@ export function avviaBreadboard({ dati }) {
     return fuori ? 'giu' : 'su';
   }
 
+  // Scheda sulla breadboard: i pin seguono pinout_schede.csv (posizione = colonna, fila = riga)
+  function schedaSullaBreadboard(mcu, righe) {
+    const pins = pinsDi(mcu, dati);
+    const fisici = righe.map((r) => {
+      const meta = metaDiRiga(r.fila);
+      const pos = { x: colX(Number(r.posizione)), y: Y[r.fila], meta, arrivo: meta === 'su' ? Y.a : Y.j, inBreadboard: true };
+      const base = pins.find((p) => p.id === r.pin);
+      return base ? { ...base, ...pos } : { finto: true, label: r.etichetta, ...pos };
+    });
+    const colonne = Math.max(...righe.map((r) => Number(r.posizione)));
+    const ySu = Math.max(...fisici.filter((p) => p.meta === 'su').map((p) => p.y));
+    const yGiu = Math.min(...fisici.filter((p) => p.meta === 'giu').map((p) => p.y));
+    return {
+      c: mcu, mcu: true, inBreadboard: true,
+      pins: fisici.filter((p) => !p.finto), finti: fisici.filter((p) => p.finto),
+      x: colX(1) - P / 2 + 2, w: colonne * P - 4, y1: ySu + 9, y2: yGiu - 9, colonne,
+    };
+  }
+
+  // Scheda fuori dalla breadboard (a sinistra), con i pin in colonna
+  function schedaAccanto(mcu) {
+    const pins = pinsDi(mcu, dati);
+    const m = { c: mcu, pins, finti: [], mcu: true, inBreadboard: false, x: MCU.x, y: MCU.y, w: MCU.w, h: MCU.testa + pins.length * MCU.riga + 12 };
+    pins.forEach((p, i) => Object.assign(p, { x: m.x + m.w, y: m.y + MCU.testa + MCU.riga * i + MCU.riga / 2 }));
+    return m;
+  }
+
   function calcolaLayout(scelti) {
     const mcu = scelti.find((c) => c.categoria === 'microcontrollore');
     const linee = tensioniLinee(mcu);
-    const modelli = [];
+    const righePinout = mcu ? dati.pinoutSchede.filter((r) => r.id_scheda === mcu.id) : [];
+    impostaOrigine(mcu && !righePinout.length ? 240 : 20);
 
+    const modelli = [];
+    let libera = 2; // prima colonna libera per i componenti
+    let scheda = null;
     if (mcu) {
-      const pins = pinsDi(mcu, dati);
-      const m = { c: mcu, pins, mcu: true, x: MCU.x, y: MCU.y, w: MCU.w, h: MCU.testa + pins.length * MCU.riga + 12 };
-      pins.forEach((p, i) => Object.assign(p, { x: m.x + m.w, y: m.y + MCU.testa + MCU.riga * i + MCU.riga / 2 }));
-      modelli.push(m);
+      scheda = righePinout.length ? schedaSullaBreadboard(mcu, righePinout) : schedaAccanto(mcu);
+      if (scheda.inBreadboard) libera = scheda.colonne + 3;
+      modelli.push(scheda);
+    }
+
+    // Colonne del bus I2C, se ci sono almeno due dispositivi I2C
+    const altri = scelti.filter((c) => c !== mcu);
+    let bus = null;
+    if (altri.filter((c) => pinsDi(c, dati).some((p) => p.tipo === 'sda')).length >= 2) {
+      bus = { sda: libera, scl: libera + 1 };
+      libera += 3;
     }
 
     // Componenti: una gamba per colonna, da sinistra a destra, una colonna vuota tra uno e l'altro
-    const prossima = { su: 2, giu: 2 };
-    scelti.filter((c) => c !== mcu).forEach((c) => {
+    const prossima = { su: libera, giu: libera };
+    altri.forEach((c) => {
       const pins = pinsDi(c, dati);
       const meta = metaDi(c, pins, linee);
       const larghezzaNome = nomeCorto(c).length * 6.6 + 12;
@@ -118,16 +171,16 @@ export function avviaBreadboard({ dati }) {
       pins.forEach((p, i) => {
         const x = colX(prima + i);
         // gamba nella riga b (in alto) o i (in basso); i fili arrivano nella riga a o j
-        Object.assign(p, meta === 'su' ? { x, y: Y.b, arrivo: Y.a } : { x, y: Y.i, arrivo: Y.j });
+        Object.assign(p, { x, meta, inBreadboard: true }, meta === 'su' ? { y: Y.b, arrivo: Y.a } : { y: Y.i, arrivo: Y.j });
       });
-      modelli.push({ c, pins, mcu: false, meta, x: colX(inizio) - P / 2 + 2, w: colonne * P - 4 });
+      modelli.push({ c, pins, finti: [], mcu: false, meta, x: colX(inizio) - P / 2 + 2, w: colonne * P - 4 });
       prossima[meta] += colonne + 1;
     });
 
     const colonne = Math.max(30, prossima.su, prossima.giu) + 1;
     const larghezza = COL0 + (colonne - 1) * P + 30;
-    const altezzaMcu = mcu ? MCU.y + modelli[0].h : 0;
-    return { mcu, linee, modelli, colonne, larghezza, altezza: Math.max(BB_Y + BB_H, altezzaMcu) + 30 };
+    const altezzaMcu = scheda && !scheda.inBreadboard ? MCU.y + scheda.h : 0;
+    return { mcu, scheda, linee, modelli, bus, colonne, larghezza, altezza: Math.max(BB_Y + BB_H, altezzaMcu) + 30 };
   }
 
   // ---------- Selezione dei pin ----------
@@ -143,7 +196,8 @@ export function avviaBreadboard({ dati }) {
   function seleziona(p) {
     deseleziona();
     selezionato = p;
-    p.el.classList.add('selezionato');
+    // i pin con lo stesso id (es. i due GND della scheda) si evidenziano insieme
+    tuttiPin.filter((q) => q.gid === p.gid).forEach((q) => q.el.classList.add('selezionato'));
     tuttiPin.filter((q) => q.mcu !== p.mcu).forEach((q) => {
       const [pm, pc] = p.mcu ? [p, q] : [q, p];
       const { livello } = valuta(pm, pc, pm.modello.c, pc.modello.c);
@@ -154,7 +208,7 @@ export function avviaBreadboard({ dati }) {
 
   function alPin(p) {
     if (!selezionato) return seleziona(p);
-    if (selezionato === p) { deseleziona(); return messaggio(messaggioBase(getSelectedComponents())); }
+    if (selezionato.gid === p.gid) { deseleziona(); return messaggio(messaggioBase(getSelectedComponents())); }
     if (selezionato.mcu === p.mcu) return seleziona(p); // stesso lato: cambia selezione
 
     const [pm, pc] = p.mcu ? [p, selezionato] : [selezionato, p];
@@ -199,14 +253,29 @@ export function avviaBreadboard({ dati }) {
     return g;
   }
 
-  // ---------- Disegno dei componenti ----------
-  function disegnaMcu(m) {
+  // ---------- Disegno delle schede e dei componenti ----------
+  function disegnaScheda(m) {
     const g = s('g', { 'data-cat': m.c.categoria });
+    if (!m.inBreadboard) {
+      g.append(
+        s('rect', { x: m.x, y: m.y, width: m.w, height: m.h, rx: 10, class: 'bb-blocco' }),
+        s('rect', { x: m.x, y: m.y, width: m.w, height: 7, rx: 3, class: 'bb-barra' }),
+        s('text', { x: m.x + m.w / 2, y: m.y + 27, 'text-anchor': 'middle', class: 'bb-titolo' }, nomeCorto(m.c))
+      );
+      return g;
+    }
+    // Scheda sulla breadboard: corpo a cavallo del canale, connettore USB a sinistra
+    const ym = (m.y1 + m.y2) / 2;
     g.append(
-      s('rect', { x: m.x, y: m.y, width: m.w, height: m.h, rx: 10, class: 'bb-blocco' }),
-      s('rect', { x: m.x, y: m.y, width: m.w, height: 7, rx: 3, class: 'bb-barra' }),
-      s('text', { x: m.x + m.w / 2, y: m.y + 27, 'text-anchor': 'middle', class: 'bb-titolo' }, nomeCorto(m.c))
+      s('rect', { x: m.x, y: m.y1, width: m.w, height: m.y2 - m.y1, rx: 6, class: 'bb-scheda' }),
+      s('rect', { x: m.x - 12, y: ym - 12, width: 16, height: 24, rx: 3, class: 'bb-usb' }),
+      s('text', { x: m.x + m.w / 2, y: ym + 5, 'text-anchor': 'middle', class: 'bb-titolo bb-titolo-scheda' }, nomeCorto(m.c))
     );
+    // Pin che non si collegano (EN, RUN, VSYS...): solo disegnati
+    m.finti.forEach((p) => g.append(
+      s('circle', { cx: p.x, cy: p.y, r: 5, class: 'bb-pin-finto' }),
+      etichettaVerticale(p, p.label, 'bb-etichetta-pin bb-etichetta-finta')
+    ));
     return g;
   }
 
@@ -221,24 +290,49 @@ export function avviaBreadboard({ dati }) {
     return g;
   }
 
-  // ---------- Fili ----------
-  // Ritorna il percorso del filo e, se passa da una linea di alimentazione, quale
-  function percorso(a, b, f, ctx) {
-    const meta = b.modello.meta;
-    const tipo = b.tipo;
-    // VCC e GND passano dalla linea di alimentazione della stessa metà, se la tensione è quella giusta
-    let linea = null;
-    if (tipo === 'gnd' && a.tipo === 'gnd') linea = meta === 'su' ? 'menoSu' : 'menoGiu';
-    if (tipo === 'vcc' && a.tipo === 'vcc' && a.tensione === ctx.linee[meta]) linea = meta === 'su' ? 'piuSu' : 'piuGiu';
+  // Etichetta in verticale, dentro il corpo (sotto il pin se è in alto, sopra se è in basso)
+  function etichettaVerticale(p, testo, classe) {
+    const su = p.meta === 'su';
+    const ty = su ? p.y + 14 : p.y - 14;
+    return s('text', { x: p.x, y: ty, class: classe, transform: `rotate(${su ? 90 : -90} ${p.x} ${ty})`, dy: 3 }, testo);
+  }
 
-    const lx = b.x, ly = b.arrivo;
-    if (linea) {
-      // ponticello dal foro libero della colonna alla linea
-      const ry = Y[linea], curva = linea.startsWith('piu') ? 16 : 9;
-      return { d: `M${lx},${ly} C${lx + curva},${ly} ${lx + curva},${ry} ${lx},${ry}`, linea };
+  // ---------- Fili ----------
+  // Punto da cui parte un filo da un pin: il foro libero della colonna, o il pin stesso se la scheda è fuori
+  const partenza = (p) => (p.inBreadboard
+    ? { x: p.x, y: p.arrivo, uscita: p.meta }
+    : { x: p.x, y: p.y, uscita: 'destra' });
+
+  // Ponticello verticale dal foro libero di una colonna alla linea di alimentazione
+  function ponticello(x, y, ry, piu) {
+    const curva = piu ? 16 : 9;
+    return `M${x},${y} C${x + curva},${y} ${x + curva},${ry} ${x},${ry}`;
+  }
+
+  // Linea di alimentazione usata da un filo VCC/GND (null se il filo va diretto)
+  function lineaDi(a, b, linee) {
+    if (b.tipo === 'gnd' && a.tipo === 'gnd') return b.meta === 'su' ? 'menoSu' : 'menoGiu';
+    if (b.tipo === 'vcc' && a.tipo === 'vcc' && a.tensione === linee[b.meta]) return b.meta === 'su' ? 'piuSu' : 'piuGiu';
+    return null;
+  }
+
+  // Filo dalla scheda a una linea di alimentazione (uno per linea)
+  function disegnaPonteLinea(a, linea) {
+    const ry = Y[linea];
+    const metaLinea = linea.endsWith('Su') ? 'su' : 'giu';
+    const tipo = linea.startsWith('piu') ? 'vcc' : 'gnd';
+    let d, rx;
+    if (a.inBreadboard && a.meta === metaLinea) {
+      rx = a.x;
+      d = ponticello(a.x, a.arrivo, ry, tipo === 'vcc');
+    } else {
+      rx = a.inBreadboard ? a.x + P / 2 : colX(0);
+      // la linea si raggiunge da dentro la breadboard
+      d = curva(partenza(a), { x: rx, y: ry, uscita: metaLinea === 'su' ? 'giu' : 'su' });
     }
-    const giu = meta === 'su' ? -1 : 1;
-    return { d: `M${a.x},${a.y} C${a.x + 140},${a.y} ${lx},${ly + giu * 110} ${lx},${ly}`, linea: null };
+    const ponte = s('path', { d, class: 'bb-ponte', stroke: COLORI[tipo] });
+    ponte.append(s('title', {}, `${a.label} della scheda → linea ${tipo === 'vcc' ? '+' : '−'}`));
+    svg.append(ponte, s('circle', { cx: rx, cy: ry, r: 4, class: 'bb-punta' }));
   }
 
   // ---------- Disegno completo ----------
@@ -261,61 +355,91 @@ export function avviaBreadboard({ dati }) {
     svg.style.minWidth = `${Math.round(ctx.larghezza * 0.75)}px`;
     svg.append(disegnaBreadboard(ctx.colonne, ctx.linee));
 
-    // Componenti e coordinate dei pin
-    const mappa = new Map();
+    // Schede, componenti e pin. Un id può avere più pin fisici (i GND della scheda).
+    const fisici = new Map(); // gid -> [pin]
     ctx.modelli.forEach((m) => {
-      svg.append(m.mcu ? disegnaMcu(m) : disegnaComponente(m));
+      svg.append(m.mcu ? disegnaScheda(m) : disegnaComponente(m));
       m.pins.forEach((p) => {
         Object.assign(p, { modello: m, mcu: m.mcu, gid: `${m.c.id}:${p.id}` });
-        mappa.set(p.gid, p);
+        if (!fisici.has(p.gid)) fisici.set(p.gid, []);
+        fisici.get(p.gid).push(p);
         tuttiPin.push(p);
       });
     });
+    // Pin della scheda da usare per un filo: se ce n'è più di uno, quello nella stessa metà
+    const pinScheda = (gid, meta) => {
+      const lista = fisici.get(gid) ?? [];
+      return lista.find((p) => p.meta === meta) ?? lista[0];
+    };
 
-    // Fili: prima i ponticelli scheda -> linee di alimentazione (uno per linea), poi i fili veri
-    const fili = getCollegamenti().map((f) => ({ f, a: mappa.get(f.mcu), b: mappa.get(f.comp) })).filter((x) => x.a && x.b);
-    const conPercorso = fili.map((x) => ({ ...x, ...percorso(x.a, x.b, x.f, ctx) }));
+    const fili = getCollegamenti()
+      .map((f) => {
+        const b = fisici.get(f.comp)?.[0];
+        return { f, b, a: b && pinScheda(f.mcu, b.meta) };
+      })
+      .filter((x) => x.a && x.b)
+      .map((x) => ({ ...x, linea: lineaDi(x.a, x.b, ctx.linee) }));
+
+    // 1. Fili dalla scheda alle linee di alimentazione (uno per linea)
     const lineeUsate = new Map();
-    conPercorso.filter((x) => x.linea && !lineeUsate.has(x.linea)).forEach((x) => lineeUsate.set(x.linea, x.a));
-    lineeUsate.forEach((a, linea) => {
-      const ry = Y[linea], rx = colX(0);
-      const ponte = s('path', {
-        d: `M${a.x},${a.y} C${a.x + 50},${a.y} ${rx - 60},${ry} ${rx},${ry}`,
-        class: 'bb-ponte', stroke: linea.startsWith('piu') ? COLORI.vcc : COLORI.gnd,
-      });
-      ponte.append(s('title', {}, `${a.label} della scheda → linea ${linea.startsWith('piu') ? '+' : '−'}`));
-      svg.append(ponte, s('circle', { cx: rx, cy: ry, r: 4, class: 'bb-punta' }));
-    });
+    fili.filter((x) => x.linea && !lineeUsate.has(x.linea))
+      .forEach((x) => lineeUsate.set(x.linea, pinScheda(x.f.mcu, x.linea.endsWith('Su') ? 'su' : 'giu')));
+    lineeUsate.forEach((a, linea) => disegnaPonteLinea(a, linea));
 
-    const accessori = accessoriDi(scelti, dati);
-    conPercorso.forEach(({ f, a, b, d, linea }) => {
-      const filo = s('path', {
-        d, class: 'bb-filo' + (f.livello === 'avviso' ? ' avviso' : ''), stroke: colore(b.tipo),
+    // 2. Bus I2C: i fili SDA (o SCL) che vanno allo stesso pin della scheda passano dalla colonna del bus
+    const fori = {}; // gid del pin del componente -> foro del bus a cui arriva
+    if (ctx.bus) {
+      ['sda', 'scl'].forEach((tipo) => {
+        const gruppi = new Map();
+        fili.filter((x) => x.b.tipo === tipo).forEach((x) => {
+          if (!gruppi.has(x.f.mcu)) gruppi.set(x.f.mcu, []);
+          gruppi.get(x.f.mcu).push(x);
+        });
+        const gruppo = [...gruppi.values()].sort((p, q) => q.length - p.length)[0];
+        if (!gruppo || gruppo.length < 2) return;
+        const x = colX(ctx.bus[tipo]);
+        // la scheda arriva nella riga a, i dispositivi nelle righe b, c, d, e
+        const ponte = s('path', { d: curva(partenza(gruppo[0].a), { x, y: Y.a, uscita: 'su' }), class: 'bb-ponte bb-bus', stroke: COLORI[tipo] });
+        ponte.append(s('title', {}, `${gruppo[0].a.label} della scheda → colonna del bus ${tipo.toUpperCase()}`));
+        svg.append(ponte, s('circle', { cx: x, cy: Y.a, r: 4, class: 'bb-punta' }),
+          s('text', { x, y: Y.numeri + 3, class: 'bb-numero bb-etichetta-bus' }, tipo.toUpperCase()));
+        gruppo.slice(0, 4).forEach((g, i) => { fori[g.f.comp] = { x, y: Y['bcde'[i]], uscita: 'su' }; });
       });
-      filo.append(s('title', {}, `${a.label} → ${b.modello.c.nome} ${b.label}${linea ? ' (tramite la linea di alimentazione)' : ''} — clic per rimuovere`));
+    }
+
+    // 3. I fili veri (uno per collegamento, cliccabili)
+    const accessori = accessoriDi(scelti, dati);
+    fili.forEach(({ f, a, b, linea }) => {
+      const arrivo = { x: b.x, y: b.arrivo, uscita: b.meta };
+      let d;
+      if (linea) d = ponticello(b.x, b.arrivo, Y[linea], linea.startsWith('piu'));
+      else if (fori[f.comp]) d = curva(arrivo, fori[f.comp]);
+      else d = curva(partenza(a), arrivo);
+      const filo = s('path', { d, class: 'bb-filo' + (f.livello === 'avviso' ? ' avviso' : ''), stroke: colore(b.tipo) });
+      const via = linea ? ' (tramite la linea di alimentazione)' : fori[f.comp] ? ' (tramite il bus I2C)' : '';
+      filo.append(s('title', {}, `${a.label} → ${b.modello.c.nome} ${b.label}${via} — clic per rimuovere`));
       filo.addEventListener('click', () => { rimuoviFilo(f.id); messaggio('Collegamento rimosso.'); });
       svg.append(filo, s('circle', { cx: b.x, cy: b.arrivo, r: 4, class: 'bb-punta' }));
       if (linea) svg.append(s('circle', { cx: b.x, cy: Y[linea], r: 4, class: 'bb-punta' }));
+      if (fori[f.comp]) svg.append(s('circle', { cx: fori[f.comp].x, cy: fori[f.comp].y, r: 4, class: 'bb-punta' }));
+      if (!linea && !fori[f.comp] && a.inBreadboard) svg.append(s('circle', { cx: a.x, cy: a.arrivo, r: 4, class: 'bb-punta' }));
       // Resistenza o partitore sul filo
       const acc = accessori.find((r) => `${r.id_componente}:${r.nome_pin}` === f.comp);
       if (acc && !linea) svg.append(disegnaAccessorio(b, acc.etichetta));
     });
 
-    // Pin (sopra tutto)
+    // 4. Pin cliccabili (sopra tutto)
     tuttiPin.forEach((p) => {
       const g = s('g', { class: 'bb-pin', tabindex: 0, role: 'button', 'aria-label': `${p.modello.c.nome}, pin ${p.label}` });
-      if (p.mcu) {
+      if (!p.inBreadboard) {
         g.append(
           s('circle', { cx: p.x, cy: p.y, r: 7 }),
           s('text', { x: p.x - 13, y: p.y + 4, 'text-anchor': 'end' }, p.label)
         );
       } else {
-        // etichetta in verticale dentro il corpo del componente
-        const su = p.modello.meta === 'su';
-        const ty = su ? p.y + 14 : p.y - 14;
         g.append(
           s('circle', { cx: p.x, cy: p.y, r: 6, class: 'bb-gamba' }),
-          s('text', { x: p.x, y: ty, class: 'bb-etichetta-pin', transform: `rotate(${su ? 90 : -90} ${p.x} ${ty})`, dy: 3 }, p.label)
+          etichettaVerticale(p, p.label, 'bb-etichetta-pin')
         );
       }
       g.addEventListener('click', () => alPin(p));
@@ -330,7 +454,7 @@ export function avviaBreadboard({ dati }) {
 
   // Piccola resistenza disegnata sul filo, vicino al foro d'arrivo
   function disegnaAccessorio(b, etichetta) {
-    const su = b.modello.meta === 'su';
+    const su = b.meta === 'su';
     const cy = su ? b.arrivo - 19 : b.arrivo + 19;
     const g = s('g', { class: 'bb-accessorio' });
     g.append(
@@ -343,7 +467,7 @@ export function avviaBreadboard({ dati }) {
     return g;
   }
 
-  // Legenda dei colori e riquadro dei componenti aggiuntivi
+  // Legenda dei colori e riquadro dei componenti aggiuntivi (con gli avvisi sugli indirizzi I2C)
   function disegnaSotto(scelti, accessori) {
     sotto.replaceChildren();
     const legenda = document.createElement('ul');
@@ -378,6 +502,20 @@ export function avviaBreadboard({ dati }) {
         ul.append(li);
       });
       box.append(ul);
+    }
+
+    const conflitti = conflittiI2C(scelti);
+    if (conflitti.length) {
+      const t = document.createElement('h3');
+      t.textContent = 'Indirizzi I2C';
+      const ul = document.createElement('ul');
+      ul.className = 'bb-conflitti';
+      conflitti.forEach((m) => {
+        const li = document.createElement('li');
+        li.textContent = m;
+        ul.append(li);
+      });
+      box.append(t, ul);
     }
     sotto.append(legenda, box);
   }

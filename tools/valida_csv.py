@@ -10,6 +10,7 @@ Esce con codice 1 se ci sono errori, così si può usare anche in automatico.
 
 import csv
 import pathlib
+import re
 import sys
 from collections import Counter
 
@@ -55,6 +56,7 @@ def controlla():
     mcu = leggi("mcu_capabilities.csv")
     regole = leggi("interface_rules.csv")
     accessori = leggi("accessori.csv")
+    pinout = leggi("pinout_schede.csv")
 
     # ---------- Chiavi ----------
     ids = {c["id"] for c in componenti}
@@ -107,6 +109,38 @@ def controlla():
         for f, n in funz.items():
             if n > 1 and f.startswith(("ADC1_CH", "ADC2_CH", "DAC", "TOUCH")):
                 avvisi.append(f"mcu_capabilities.csv: '{f}' compare su {n} pin del chip '{chip}'.")
+
+    # ---------- Disposizione dei pin delle schede ----------
+    per_id = {c["id"]: c for c in componenti}
+    duplicati([(r["id_scheda"], r["posizione"], r["fila"]) for r in pinout], "pinout_schede.csv: posizione")
+    for r in pinout:
+        dove = f"pinout_schede.csv: {r['id_scheda']} posizione {r['posizione']} fila {r['fila']}"
+        scheda = per_id.get(r["id_scheda"])
+        if not scheda or scheda["categoria"] != "microcontrollore":
+            errori.append(f"{dove}: '{r['id_scheda']}' non è un microcontrollore di components.csv.")
+            continue
+        if r["pin"] and (scheda["chip"], r["pin"]) not in {(m["chip"], m["pin"]) for m in mcu}:
+            errori.append(f"{dove}: il pin '{r['pin']}' non esiste in mcu_capabilities.csv per il chip '{scheda['chip']}'.")
+        if r["fila"] not in list("bcdefghi"):
+            errori.append(f"{dove}: fila non valida (da b a i, così resta un foro libero per i fili).")
+        if not r["posizione"].isdigit() or int(r["posizione"]) < 1:
+            errori.append(f"{dove}: posizione non valida (numero da 1 in su).")
+        if not r["pin"] and not r["etichetta"]:
+            avvisi.append(f"{dove}: pin senza id e senza etichetta.")
+    # pin di segnale ripetuti sulla stessa scheda (GND e alimentazioni possono ripetersi)
+    ripetibili = {"GND", "3V3", "5V", "VBUS"}
+    duplicati([(r["id_scheda"], r["pin"]) for r in pinout if r["pin"] and r["pin"] not in ripetibili],
+              "pinout_schede.csv: GPIO")
+
+    # ---------- Indirizzi I2C ----------
+    for c in componenti:
+        indirizzi = [a for a in c.get("indirizzo_i2c", "").split("|") if a]
+        for a in indirizzi:
+            if not re.fullmatch(r"0x[0-9A-Fa-f]{2}", a):
+                errori.append(f"components.csv: {c['id']}: indirizzo I2C '{a}' non valido (es. 0x76).")
+        ha_i2c = any(p["id_componente"] == c["id"] and p["tipo"] == "sda" for p in pins)
+        if ha_i2c and not indirizzi:
+            avvisi.append(f"components.csv: {c['id']}: è un dispositivo I2C ma manca indirizzo_i2c.")
 
     # ---------- Componenti: VCC/GND e tensioni ----------
     pin_di = {}

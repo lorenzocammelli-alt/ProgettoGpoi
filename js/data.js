@@ -8,6 +8,7 @@ const FILE_CSV = {
   mcuCapabilities: 'data/mcu_capabilities.csv',
   interfaceRules: 'data/interface_rules.csv',
   accessori: 'data/accessori.csv',
+  pinoutSchede: 'data/pinout_schede.csv',
 };
 
 // Stato condiviso dei dati: tutti i CSV vengono letti da qui.
@@ -17,6 +18,7 @@ export const dati = {
   mcuCapabilities: [],
   interfaceRules: [],
   accessori: [],
+  pinoutSchede: [],
 };
 
 // Legge un CSV e lo trasforma in un array di oggetti (una riga = un oggetto).
@@ -74,6 +76,15 @@ function controllaCoerenza() {
   dati.accessori.forEach((r) => {
     if (!pinEsistenti.has(`${r.id_componente}:${r.nome_pin}`)) problemi.push(`accessori.csv: il pin "${r.id_componente}.${r.nome_pin}" non esiste in pins.csv.`);
     if (!['sempre', 'logica_alta'].includes(r.quando)) problemi.push(`accessori.csv: valore "${r.quando}" non valido nella colonna quando (sempre o logica_alta).`);
+  });
+  // pinout_schede.csv: scheda esistente, pin esistente in mcu_capabilities.csv, fila della breadboard valida
+  dati.pinoutSchede.forEach((r) => {
+    const scheda = dati.components.find((c) => c.id === r.id_scheda);
+    if (!scheda) return problemi.push(`pinout_schede.csv: la scheda "${r.id_scheda}" non esiste in components.csv.`);
+    if (r.pin && !dati.mcuCapabilities.some((m) => m.chip === scheda.chip && m.pin === r.pin)) {
+      problemi.push(`pinout_schede.csv: il pin "${r.pin}" di ${r.id_scheda} non esiste in mcu_capabilities.csv.`);
+    }
+    if (!'bcdefghi'.includes(r.fila) || r.fila.length !== 1) problemi.push(`pinout_schede.csv: fila "${r.fila}" non valida (da b a i).`);
   });
   return problemi;
 }

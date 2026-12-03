@@ -91,7 +91,8 @@ CASI = [
     ("GPIO21 -> SDA del BME280", [("esp32", ESP32), ("bme280", BME), ("led", LED)], (ESP32, "GPIO21"), (BME, "SDA"), "ok"),
     ("GPIO22 -> SDA del BME280", [("esp32", ESP32), ("bme280", BME)], (ESP32, "GPIO22"), (BME, "SDA"), "errore"),
     ("5V -> VCC del BME280", [("esp32", ESP32), ("bme280", BME)], (ESP32, "5V"), (BME, "VCC"), "errore"),
-    ("GPIO6 -> anodo del LED", [("esp32", ESP32), ("led", LED)], (ESP32, "GPIO6"), (LED, "ANODE"), "errore"),
+    # GPIO6-11 (flash) non esistono sulla scheda a 30 pin: si prova GPIO1, che è solo TX della seriale
+    ("GPIO1 (TX0) -> anodo del LED", [("esp32", ESP32), ("led", LED)], (ESP32, "GPIO1"), (LED, "ANODE"), "errore"),
     ("GPIO34 -> anodo del LED", [("esp32", ESP32), ("led", LED)], (ESP32, "GPIO34"), (LED, "ANODE"), "errore"),
     ("ECHO dell'HC-SR04 -> GPIO4", [("esp32", ESP32), ("hc-sr04", HCSR04)], (ESP32, "GPIO4"), (HCSR04, "ECHO"), "avviso"),
 ]

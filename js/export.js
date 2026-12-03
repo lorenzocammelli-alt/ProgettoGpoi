@@ -2,6 +2,7 @@
 
 import { accessoriDi } from './accessori.js';
 import { etichettaMcu } from './pins.js';
+import { conflittiI2C } from './i2c.js';
 
 const SEGNO = { ok: '✓', avviso: '!', errore: '✗' };
 
@@ -28,6 +29,12 @@ export function testoCollegamenti(scelti, fili, dati) {
   if (accessori.length) {
     righe.push('Componenti aggiuntivi:');
     accessori.forEach((r) => righe.push(`  - ${nomeDi(r.id_componente)} ${r.nome_pin}: ${r.spiegazione}`));
+    righe.push('');
+  }
+  const conflitti = conflittiI2C(scelti);
+  if (conflitti.length) {
+    righe.push('Indirizzi I2C:');
+    conflitti.forEach((m) => righe.push(`  - ${m}`));
     righe.push('');
   }
   righe.push('Legenda: ✓ corretto, ! da controllare.');

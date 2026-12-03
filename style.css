@@ -281,3 +281,13 @@ body {
   .bb-svg { min-width: 0 !important; width: 100%; page-break-inside: avoid; }
   .wire-list li { break-inside: avoid; }
 }
+
+/* ===== Scheda sulla breadboard (ESP32, Pico) ===== */
+.bb-scheda { fill: #dfeae3; stroke: var(--cat-color, var(--accent)); stroke-width: 2; }
+.bb-usb { fill: #b8c0c4; stroke: #6b7378; stroke-width: 1.5; }
+.bb-titolo-scheda { font-size: 13px; pointer-events: none; }
+.bb-pin-finto { fill: #eef0f0; stroke: #a9b0b3; stroke-width: 1.5; }
+.bb-etichetta-finta { font: 8px system-ui, sans-serif; fill: #9aa3a6; }
+.bb-etichetta-bus { font-weight: 700; fill: var(--ink); }
+.bb-conflitti li { color: #8a1c14; }
+.bb-accessori h3 + ul.bb-conflitti, .bb-accessori ul + h3 { margin-top: 0.5rem; }

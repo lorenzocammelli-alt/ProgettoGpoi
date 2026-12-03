@@ -14,8 +14,10 @@ export function etichettaMcu(chip, pin) {
 }
 
 function pinMcu(c, dati) {
+  // Se la scheda ha la disposizione dei pin (pinout_schede.csv), si usano solo i pin che ci sono davvero
+  const presenti = new Set(dati.pinoutSchede.filter((r) => r.id_scheda === c.id && r.pin).map((r) => r.pin));
   const pin = dati.mcuCapabilities
-    .filter((r) => r.chip === c.chip)
+    .filter((r) => r.chip === c.chip && (presenti.size === 0 || presenti.has(r.pin)))
     .map((r) => {
       const funzioni = r.funzioni.split(';').map((f) => f.trim()).filter(Boolean);
       const tensione = funzioni.includes('POWER_3V3') ? 3.3 : funzioni.includes('POWER_5V') ? 5 : null;

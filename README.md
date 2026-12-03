@@ -34,11 +34,13 @@ Colori dei fili: rosso VCC, nero GND, blu SDA, giallo SCL, verde segnali; tratte
 
 1. **`data/components.csv`**: aggiungi una riga con
    `id,nome,categoria,alim_min_v,alim_max_v,logica_v,interfaccia,chip,note`.
-   Esempio: `bh1750,BH1750 sensore di luce,sensore,3.3,5,3.3,I2C,,Indirizzo I2C 0x23`
+   Esempio: `bh1750,BH1750 sensore di luce,sensore,3.3,5,3.3,I2C,,Sensore di luce,0x23|0x5C`
    - `categoria`: microcontrollore, sensore, display, attuatore, input
    - `alim_min_v` / `alim_max_v`: tensioni di alimentazione accettate (decidono se va sulla linea 3.3 V o 5 V)
    - `logica_v`: tensione dei segnali che il componente manda alla scheda (vuoto se non manda segnali)
    - `chip`: solo per i microcontrollori
+   - `indirizzo_i2c`: solo per i dispositivi I2C, indirizzi possibili separati da `|`
+     (il sito avvisa se due dispositivi possono avere lo stesso indirizzo)
 2. **`data/pins.csv`**: una riga per ogni pin, `id_componente,nome_pin,tipo,note`.
    Tipi: `vcc`, `gnd`, `sda`, `scl`, `gpio_in` (il componente manda un segnale), `gpio_out` (la scheda comanda),
    `gpio_bidir`, `gpio_pwm`, `gpio_analog_in`, `passivo` (pin opzionale).
@@ -49,6 +51,9 @@ Colori dei fili: rosso VCC, nero GND, blu SDA, giallo SCL, verde segnali; tratte
 
 Per un nuovo **microcontrollore** aggiungi la riga in `components.csv` con un `chip` nuovo e i suoi pin in
 `data/mcu_capabilities.csv` (`chip,pin,stato,funzioni,note`; stato: ok, attenzione, input_only, vietato).
+Se la scheda si inserisce nella breadboard (come ESP32 e Pico), aggiungi la disposizione dei pin in
+`data/pinout_schede.csv` (`id_scheda,posizione,fila,pin,etichetta`): vista dall'alto con l'USB a sinistra,
+`posizione` = colonna, `fila` = riga della breadboard. Senza queste righe la scheda viene disegnata accanto.
 
 ## Test
 
@@ -58,6 +63,7 @@ I test aprono il sito in un browser senza finestra (Playwright) e avviano da sol
 python -m pip install playwright
 python tests/test_collegamenti.py   # collegamenti a mano: casi giusti e sbagliati
 python tests/test_autoconnect.py    # pulsante "Collega automaticamente"
+python tests/test_disegno.py        # schede sulla breadboard, bus I2C, indirizzi I2C
 ```
 
 Usano Microsoft Edge o Google Chrome già installati; altrimenti esegui `python -m playwright install chromium`.
@@ -76,6 +82,7 @@ Usano Microsoft Edge o Google Chrome già installati; altrimenti esegui `python 
 | `js/autoconnect.js` | collegamento automatico |
 | `js/wires.js` | elenco dei fili |
 | `js/breadboard.js` | disegno SVG della breadboard e collegamento a mano |
+| `js/i2c.js` | avviso sugli indirizzi I2C uguali |
 | `js/accessori.js`, `js/export.js` | resistenze/partitori ed esportazione in testo |
 
 I dati dei CSV sono stati scritti a mano e vanno verificati sui datasheet prima di considerarli definitivi.

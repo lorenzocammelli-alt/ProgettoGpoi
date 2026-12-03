@@ -28,15 +28,17 @@ Progetto scolastico (GPOI). Sito web statico in cui l'utente sceglie un microcon
 - `js/rules.js`: `valuta(pm, pc, mcu, comp)` dice se un pin della scheda e un pin del componente sono compatibili (`ok` / `avviso` / `errore`)
 - `js/wires.js`: elenco dei fili (nessuna grafica)
 - `js/breadboard.js`: disegno SVG della breadboard (scheda a sinistra, componenti inseriti, linee di alimentazione) e collegamento manuale (clic su un pin, poi sull'altro)
+- `js/i2c.js`: `conflittiI2C(scelti)` avvisa se due dispositivi I2C possono avere lo stesso indirizzo
 - `js/autoconnect.js`: `calcolaCollegamenti(scelti, dati, problemi)` sceglie da solo i pin (pulsante "Collega automaticamente")
 - `tools/`: `valida_csv.py` (controllo dei CSV, da lanciare dopo ogni modifica ai dati) e `importa_fritzing.py` / `importa_kicad.py` (import in `tools/importati/`, da rivedere a mano). Vedi `tools/README.md`
-- `tests/`: test end to end con Playwright (`python tests/test_collegamenti.py`, `python tests/test_autoconnect.py`)
+- `tests/`: test end to end con Playwright (`python tests/test_collegamenti.py`, `python tests/test_autoconnect.py`, `python tests/test_disegno.py`)
 
 ## Dati (cartella `data/`)
-- `components.csv`: id, nome, categoria (microcontrollore, sensore, display, attuatore, input), alim_min_v, alim_max_v, logica_v, interfaccia, chip, note. Per i microcontrollori la colonna `chip` (esp32, uno, rp2040) lega la scheda ai suoi pin in `mcu_capabilities.csv`.
+- `components.csv`: id, nome, categoria (microcontrollore, sensore, display, attuatore, input), alim_min_v, alim_max_v, logica_v, interfaccia, chip, note, indirizzo_i2c (alternative separate da `|`, es. `0x76|0x77`: serve per avvisare se due dispositivi I2C possono avere lo stesso indirizzo). Per i microcontrollori la colonna `chip` (esp32, uno, rp2040) lega la scheda ai suoi pin in `mcu_capabilities.csv`.
 - `pins.csv`: id_componente, nome_pin, tipo, note. Tipi: vcc, gnd, sda, scl, gpio_in, gpio_out, gpio_bidir, gpio_pwm, gpio_analog_in, passivo.
 - `mcu_capabilities.csv`: chip, pin, stato (ok / attenzione / input_only / vietato), funzioni (separate da `;`), note. Funzioni usate: POWER_3V3, POWER_5V, GND, GPIO, GPIO_IN (solo input), PWM, ADC, I2C0_SDA, I2C0_SCL, SPI0_MOSI, UART0_TX...
 - `interface_rules.csv`: tipo_pin_componente, funzione_mcu_richiesta (alternative separate da `|`), note. Dice a quale funzione della scheda corrisponde ogni tipo di pin.
+- `pinout_schede.csv`: id_scheda, posizione, fila, pin, etichetta. Disposizione vera dei pin delle schede che stanno sulla breadboard (ESP32 DevKit V1 30 pin, Pico), vista dall'alto con USB/antenna a sinistra: `posizione` = colonna (1 = lato USB/antenna), `fila` = riga della breadboard (b-e in alto, f-i in basso), `pin` = id in mcu_capabilities.csv (vuoto per i pin non collegabili come EN, RUN, VSYS). Le schede senza righe qui (Uno) stanno accanto alla breadboard. Solo i pin elencati qui esistono sulla scheda (es. niente GPIO0 e GPIO6-11 sul DevKit a 30 pin). Dati scritti a mano: da verificare al passo 7.
 - `accessori.csv`: id_componente, nome_pin, etichetta, spiegazione, quando (`sempre` / `logica_alta` = solo se il componente lavora a una tensione più alta della scheda). Resistenze e partitori mostrati sulla breadboard e nel riquadro "Componenti aggiuntivi".
 
 I dati dei CSV sono stati scritti a mano da conoscenza generale, non da datasheet: vanno verificati prima di considerarli definitivi, soprattutto la tabella delle funzioni del Pico e i pin di strapping dell'ESP32.
