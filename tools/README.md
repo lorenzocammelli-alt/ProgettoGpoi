@@ -8,7 +8,7 @@ python tools/valida_csv.py
 
 Controlla la cartella `data/`: id duplicati, riferimenti tra file (pin di componenti inesistenti, chip senza pin),
 tipi di pin che mancano in `interface_rules.csv`, GPIO duplicati, componenti senza VCC/GND
-(tranne LED, pulsante e buzzer attivo), tensioni incoerenti (minimo > massimo, valori non numerici), disposizione dei pin delle schede e indirizzi I2C.
+(tranne quelli con alim_min_v e alim_max_v a 0, come LED, pulsanti e tastierini), tensioni incoerenti (minimo > massimo, valori non numerici), disposizione dei pin delle schede e indirizzi I2C.
 Stampa ERRORI e AVVISI ed esce con codice 1 se ci sono errori. Va lanciato prima di ogni commit che cambia i CSV.
 
 ## Importare componenti da fonti open source
