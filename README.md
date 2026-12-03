@@ -45,7 +45,7 @@ Colori dei fili: rosso VCC, nero GND, blu SDA, giallo SCL, verde segnali; tratte
 3. Se serve una resistenza o un partitore, aggiungi una riga in **`data/accessori.csv`**
    (`quando` = `sempre` oppure `logica_alta`, cioè solo se il componente lavora a una tensione più alta della scheda).
 4. Ricarica la pagina. Se qualcosa non torna (pin di un componente inesistente, tipo sconosciuto...) compare un
-   riquadro rosso che spiega l'errore.
+   riquadro rosso che spiega l'errore. Puoi controllare i CSV anche con `python tools/valida_csv.py`.
 
 Per un nuovo **microcontrollore** aggiungi la riga in `components.csv` con un `chip` nuovo e i suoi pin in
 `data/mcu_capabilities.csv` (`chip,pin,stato,funzioni,note`; stato: ok, attenzione, input_only, vietato).
