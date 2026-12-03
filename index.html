@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BreadboardHelper</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- PapaParse (lettura CSV) da CDN: caricato prima dei moduli -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="8" y="8" width="16" height="16" rx="3" fill="currentColor"/>
+      <path d="M12 4v4M16 4v4M20 4v4M12 24v4M16 24v4M20 24v4M4 12h4M4 16h4M4 20h4M24 12h4M24 16h4M24 20h4"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>BreadboardHelper</h1>
+      <p>Scegli un microcontrollore e i tuoi componenti: ti mostriamo come collegarli sulla breadboard.</p>
+    </div>
+  </header>
+
+  <!-- Barra di ricerca con autocompletamento (logica in js/search.js) -->
+  <div class="search-bar">
+    <div class="search-box">
+      <label for="search-input" class="sr-only">Cerca un componente</label>
+      <input id="search-input" type="text" placeholder="Cerca un componente, ad esempio ESP32, BME280, LED…"
+             autocomplete="off" spellcheck="false"
+             role="combobox" aria-expanded="false" aria-controls="suggestions"
+             aria-autocomplete="list" aria-haspopup="listbox" disabled>
+      <ul id="suggestions" role="listbox" aria-label="Suggerimenti" hidden></ul>
+    </div>
+  </div>
+
+  <!-- Messaggio d'errore se un CSV non si carica -->
+  <div id="data-error" class="data-error" role="alert" hidden></div>
+
+  <div class="workspace">
+    <!-- Elenco dei componenti scelti (logica in js/state.js) -->
+    <aside class="selected-panel" aria-labelledby="selected-title">
+      <h2 id="selected-title">Componenti scelti</h2>
+      <p id="selected-empty" class="empty">Nessun componente. Usa la ricerca per aggiungerne uno.</p>
+      <ul id="selected-list" class="chips"></ul>
+
+      <h2 id="wires-title" class="sezione">Collegamenti</h2>
+      <p id="wires-empty" class="empty">Nessun collegamento. Clicca un pin sulla breadboard per iniziare.</p>
+      <ul id="wire-list" class="wire-list" aria-labelledby="wires-title"></ul>
+    </aside>
+
+    <!-- Area che in futuro conterrà il disegno SVG della breadboard -->
+    <section id="breadboard-area" class="breadboard-area" aria-label="Breadboard">
+      <p class="placeholder">Qui verrà mostrata la breadboard. Aggiungi un microcontrollore e dei componenti per iniziare.</p>
+    </section>
+  </div>
+
+  <!-- Annunci per gli screen reader -->
+  <div id="status" class="sr-only" aria-live="polite"></div>
+</body>
+</html>

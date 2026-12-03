@@ -1,0 +1,50 @@
+id_componente,nome_pin,tipo,note
+dht22,VCC,vcc,Alimentazione 3.3-5V
+dht22,DATA,gpio_bidir,Dati; pull-up 10k verso VCC (gia' presente su molti moduli)
+dht22,GND,gnd,
+bmp280,VCC,vcc,3.3V
+bmp280,GND,gnd,
+bmp280,SCL,scl,
+bmp280,SDA,sda,
+bme280,VCC,vcc,3.3V
+bme280,GND,gnd,
+bme280,SCL,scl,
+bme280,SDA,sda,
+ssd1306,GND,gnd,
+ssd1306,VCC,vcc,3.3-5V
+ssd1306,SCL,scl,
+ssd1306,SDA,sda,
+mpu6050,VCC,vcc,3.3-5V
+mpu6050,GND,gnd,
+mpu6050,SCL,scl,
+mpu6050,SDA,sda,
+mpu6050,INT,gpio_in,Opzionale: interrupt
+mpu6050,AD0,passivo,"Opzionale: a GND = 0x68, a VCC = 0x69"
+hcsr04,VCC,vcc,5V
+hcsr04,TRIG,gpio_out,Impulso di avvio misura
+hcsr04,ECHO,gpio_in,Uscita a 5V: partitore con MCU a 3.3V
+hcsr04,GND,gnd,
+led,ANODE,gpio_out,Gamba lunga; collegare tramite resistenza 220 ohm
+led,CATHODE,gnd,Gamba corta
+pushbutton,PIN1,gpio_in,Con INPUT_PULLUP
+pushbutton,PIN2,gnd,
+potentiometer,VCC,vcc,Estremo 1
+potentiometer,SIG,gpio_analog_in,Cursore centrale
+potentiometer,GND,gnd,Estremo 2
+ldr_module,VCC,vcc,
+ldr_module,AO,gpio_analog_in,Uscita analogica
+ldr_module,GND,gnd,
+servo_sg90,GND,gnd,Filo marrone
+servo_sg90,VCC,vcc,Filo rosso; 5V
+servo_sg90,SIGNAL,gpio_pwm,Filo arancione
+relay_1ch,VCC,vcc,5V
+relay_1ch,GND,gnd,
+relay_1ch,IN,gpio_out,Comando del relay
+buzzer_active,POSITIVE,gpio_out,Pin + (gamba lunga)
+buzzer_active,NEGATIVE,gnd,
+ds18b20,VCC,vcc,3.0-5.5V
+ds18b20,DATA,gpio_bidir,Pull-up 4.7k verso VCC
+ds18b20,GND,gnd,
+pir_hcsr501,VCC,vcc,5V
+pir_hcsr501,OUT,gpio_in,Uscita 3.3V
+pir_hcsr501,GND,gnd,

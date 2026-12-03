@@ -1,0 +1,19 @@
+id,nome,categoria,alim_min_v,alim_max_v,logica_v,interfaccia,chip,note
+esp32_devkit,ESP32 DevKit V1 (30 pin),microcontrollore,3.3,3.3,3.3,GPIO;I2C;SPI;UART;ADC;PWM,esp32,"Alimentazione via USB; pin 5V = VIN. Logica 3.3V, NON tollera 5V sui GPIO"
+arduino_uno,Arduino Uno R3,microcontrollore,5,5,5,GPIO;I2C;SPI;UART;ADC;PWM,uno,Logica 5V; pin 3V3 limitato a ~50 mA
+pico,Raspberry Pi Pico (RP2040),microcontrollore,3.3,3.3,3.3,GPIO;I2C;SPI;UART;ADC;PWM,rp2040,"Logica 3.3V, NON tollera 5V sui GPIO; pin VBUS = 5V da USB"
+dht22,DHT22 / AM2302 (modulo 3 pin),sensore,3.3,5,3.3,1WIRE,,Temperatura e umidita'; protocollo proprietario su un solo pin dati; livello dati = tensione di alimentazione
+bmp280,BMP280 (modulo GY-BMP280),sensore,3.3,3.3,3.3,I2C,,Pressione e temperatura; indirizzo I2C 0x76/0x77; verificare se il modulo ha regolatore 5V
+bme280,BME280 (modulo),sensore,3.3,3.3,3.3,I2C,,"Pressione, temperatura, umidita'; indirizzo I2C 0x76/0x77"
+ssd1306,Display OLED SSD1306 128x64,display,3.3,5,3.3,I2C,,Indirizzo I2C 0x3C
+mpu6050,MPU6050 (modulo GY-521),sensore,3.3,5,3.3,I2C,,Accelerometro + giroscopio; indirizzo I2C 0x68 (0x69 con AD0 alto)
+hcsr04,HC-SR04 sensore a ultrasuoni,sensore,5,5,5,GPIO,,Alimentato a 5V; ECHO esce a 5V: con MCU a 3.3V serve partitore di tensione o level shifter
+led,LED generico 5 mm,attuatore,0,0,,GPIO,,Serve resistenza in serie (220-330 ohm)
+pushbutton,Pulsante tattile 2 pin,input,0,0,,GPIO,,"Usare INPUT_PULLUP: un pin al GPIO, l'altro a GND"
+potentiometer,Potenziometro 10k,input,3.3,5,,ADC,,Il cursore va su un pin analogico; alimentarlo alla tensione logica della scheda
+ldr_module,Modulo fotoresistenza (uscita analogica),sensore,3.3,5,,ADC,,Usare l'uscita AO
+servo_sg90,Servomotore SG90,attuatore,4.8,6,3.3,PWM,,Alimentare a 5V (meglio da fonte esterna); segnale PWM a 50 Hz; GND in comune con la scheda
+relay_1ch,Modulo relay 1 canale,attuatore,5,5,3.3,GPIO,,Alimentazione 5V; verificare se il modulo e' attivo a livello basso
+buzzer_active,Buzzer attivo,attuatore,3.3,5,,GPIO,,Suona con un livello alto; se assorbe troppo usare un transistor
+ds18b20,DS18B20 sensore temperatura,sensore,3.0,5.5,3.3,1WIRE,,Serve resistenza di pull-up 4.7k tra DATA e VCC
+pir_hcsr501,Sensore PIR HC-SR501,sensore,5,12,3.3,GPIO,,Alimentato a 5V; uscita OUT a 3.3V; tempo di riscaldamento ~60 s

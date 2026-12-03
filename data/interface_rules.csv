@@ -1,0 +1,11 @@
+tipo_pin_componente,funzione_mcu_richiesta,note
+vcc,POWER_3V3|POWER_5V,Scegliere in base ad alim_min/alim_max del componente (preferire la tensione logica della scheda)
+gnd,GND,Sempre GND con GND
+sda,I2C0_SDA,Tutti i dispositivi I2C condividono SDA e SCL
+scl,I2C0_SCL,Tutti i dispositivi I2C condividono SDA e SCL
+gpio_in,GPIO|GPIO_IN,Se logica del componente > logica della scheda: avviso level shifter
+gpio_out,GPIO,Non usare GPIO_IN (solo input)
+gpio_bidir,GPIO,Non usare GPIO_IN
+gpio_pwm,PWM,
+gpio_analog_in,ADC,Su ESP32 preferire ADC1 (compatibile con WiFi)
+passivo,,Nessun collegamento obbligatorio
