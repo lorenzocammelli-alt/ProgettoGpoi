@@ -17,11 +17,9 @@ from collections import Counter
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 DATA = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent / "data"
 
-CATEGORIE = {"microcontrollore", "sensore", "display", "attuatore", "input"}
+CATEGORIE = {"microcontrollore", "sensore", "display", "attuatore", "input", "modulo"}
 STATI_MCU = {"ok", "attenzione", "input_only", "vietato"}
-QUANDO_ACCESSORI = {"sempre", "logica_alta"}
-# Componenti che non hanno bisogno di un pin VCC (si alimentano dal GPIO o non si alimentano)
-SENZA_VCC = {"led", "pushbutton", "buzzer_active"}
+QUANDO_ACCESSORI = {"sempre", "logica_alta", "scheda_5v"}
 
 errori, avvisi = [], []
 
@@ -168,10 +166,12 @@ def controlla():
         if not tipi:
             errori.append(f"{dove}: nessun pin in pins.csv.")
             continue
-        if "gnd" not in tipi:
+        # I componenti senza pin VCC (LED, pulsanti, tastierini...) hanno alim_min_v e alim_max_v = 0
+        passivo = not vmax
+        if "gnd" not in tipi and not passivo:
             errori.append(f"{dove}: manca un pin GND.")
-        if "vcc" not in tipi and c["id"] not in SENZA_VCC:
-            errori.append(f"{dove}: manca un pin VCC (se non serve, aggiungi l'id a SENZA_VCC in questo script).")
+        if "vcc" not in tipi and not passivo:
+            errori.append(f"{dove}: manca un pin VCC (se non serve, metti alim_min_v e alim_max_v a 0).")
         if "vcc" in tipi and (vmin is None or vmax is None or vmax == 0):
             errori.append(f"{dove}: ha un pin VCC ma alim_min_v/alim_max_v sono vuote o zero.")
         if ("sda" in tipi) != ("scl" in tipi):

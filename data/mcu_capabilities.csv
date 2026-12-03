@@ -86,3 +86,43 @@ rp2040,GP22,ok,GPIO;PWM;SPI0_SCK;UART1_CTS;I2C1_SDA;PWM3_A,"Logica 3.3V, non tol
 rp2040,GP26,ok,GPIO;PWM;ADC;ADC0;SPI1_SCK;UART1_CTS;I2C1_SDA;PWM5_A,"Logica 3.3V, non tollera 5V; pin ADC",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
 rp2040,GP27,ok,GPIO;PWM;ADC;ADC1;SPI1_MOSI;UART1_RTS;I2C1_SCL;PWM5_B,"Logica 3.3V, non tollera 5V; pin ADC",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
 rp2040,GP28,ok,GPIO;PWM;ADC;ADC2;SPI1_MISO;UART0_TX;I2C0_SDA;PWM6_A,"Logica 3.3V, non tollera 5V; pin ADC",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+nano,3V3,ok,POWER_3V3,Max ~50 mA (valore comune: non trovato nel datasheet ufficiale),come Arduino Uno (stesso chip ATmega328P)
+nano,5V,ok,POWER_5V,,come Arduino Uno (stesso chip ATmega328P)
+nano,GND,ok,GND,Piu' pin GND sulla scheda,come Arduino Uno (stesso chip ATmega328P)
+nano,0,attenzione,UART0_RX,Condiviso con USB: scollegare durante il caricamento,come Arduino Uno (stesso chip ATmega328P)
+nano,1,attenzione,UART0_TX,Condiviso con USB: scollegare durante il caricamento,come Arduino Uno (stesso chip ATmega328P)
+nano,2,ok,GPIO,Interrupt INT0,come Arduino Uno (stesso chip ATmega328P)
+nano,3,ok,GPIO;PWM,Interrupt INT1,come Arduino Uno (stesso chip ATmega328P)
+nano,4,ok,GPIO,,come Arduino Uno (stesso chip ATmega328P)
+nano,5,ok,GPIO;PWM,,come Arduino Uno (stesso chip ATmega328P)
+nano,6,ok,GPIO;PWM,,come Arduino Uno (stesso chip ATmega328P)
+nano,7,ok,GPIO,,come Arduino Uno (stesso chip ATmega328P)
+nano,8,ok,GPIO,,come Arduino Uno (stesso chip ATmega328P)
+nano,9,ok,GPIO;PWM,,come Arduino Uno (stesso chip ATmega328P)
+nano,10,ok,GPIO;PWM;SPI0_CS,,come Arduino Uno (stesso chip ATmega328P)
+nano,11,ok,GPIO;PWM;SPI0_MOSI,,come Arduino Uno (stesso chip ATmega328P)
+nano,12,ok,GPIO;SPI0_MISO,,come Arduino Uno (stesso chip ATmega328P)
+nano,13,ok,GPIO;SPI0_SCK,LED onboard collegato a questo pin,come Arduino Uno (stesso chip ATmega328P)
+nano,A0,ok,GPIO;ADC;ADC0,,come Arduino Uno (stesso chip ATmega328P)
+nano,A1,ok,GPIO;ADC;ADC1,,come Arduino Uno (stesso chip ATmega328P)
+nano,A2,ok,GPIO;ADC;ADC2,,come Arduino Uno (stesso chip ATmega328P)
+nano,A3,ok,GPIO;ADC;ADC3,,come Arduino Uno (stesso chip ATmega328P)
+nano,A4,ok,GPIO;ADC;ADC4;I2C0_SDA,Pin I2C hardware,come Arduino Uno (stesso chip ATmega328P)
+nano,A5,ok,GPIO;ADC;ADC5;I2C0_SCL,Pin I2C hardware,come Arduino Uno (stesso chip ATmega328P)
+nano,A6,ok,ADC;ADC6,Solo ingresso analogico (non digitale),da verificare: scritto da conoscenza generale
+nano,A7,ok,ADC;ADC7,Solo ingresso analogico (non digitale),da verificare: scritto da conoscenza generale
+esp8266,3V3,ok,POWER_3V3,,da verificare: scritto da conoscenza generale
+esp8266,VIN,ok,POWER_5V,5 V da USB,da verificare: scritto da conoscenza generale
+esp8266,GND,ok,GND,Più pin GND sulla scheda,da verificare: scritto da conoscenza generale
+esp8266,16,ok,GPIO,D0: niente PWM né interrupt; usato per il risveglio dal deep sleep,da verificare: scritto da conoscenza generale
+esp8266,5,ok,GPIO;PWM;I2C0_SCL,D1: SCL predefinito,da verificare: scritto da conoscenza generale
+esp8266,4,ok,GPIO;PWM;I2C0_SDA,D2: SDA predefinito,da verificare: scritto da conoscenza generale
+esp8266,0,attenzione,GPIO;PWM,"D3: strapping, LOW all'avvio = caricamento del programma",da verificare: scritto da conoscenza generale
+esp8266,2,attenzione,GPIO;PWM,"D4: strapping, deve essere HIGH all'avvio; LED sulla scheda",da verificare: scritto da conoscenza generale
+esp8266,14,ok,GPIO;PWM;SPI0_SCK,D5,da verificare: scritto da conoscenza generale
+esp8266,12,ok,GPIO;PWM;SPI0_MISO,D6,da verificare: scritto da conoscenza generale
+esp8266,13,ok,GPIO;PWM;SPI0_MOSI,D7,da verificare: scritto da conoscenza generale
+esp8266,15,attenzione,GPIO;PWM;SPI0_CS,"D8: strapping, deve essere LOW all'avvio",da verificare: scritto da conoscenza generale
+esp8266,3,attenzione,UART0_RX,RX: seriale USB,da verificare: scritto da conoscenza generale
+esp8266,1,attenzione,UART0_TX,TX: seriale USB,da verificare: scritto da conoscenza generale
+esp8266,A0,ok,ADC,Unico ingresso analogico; max 3.3 V sulla scheda NodeMCU,da verificare: scritto da conoscenza generale

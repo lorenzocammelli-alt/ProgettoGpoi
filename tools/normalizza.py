@@ -19,7 +19,7 @@ CARTELLA_IMPORTATI = pathlib.Path(__file__).resolve().parent / "importati"
 CAMPI_COMPONENTI = ["id", "nome", "categoria", "alim_min_v", "alim_max_v", "logica_v", "interfaccia", "chip", "note",
                     "fonte", "licenza", "da_rivedere"]
 CAMPI_PIN = ["id_componente", "nome_pin", "tipo", "note"]
-CATEGORIE = {"sensore", "display", "attuatore", "input"}
+CATEGORIE = {"sensore", "display", "attuatore", "input", "modulo"}
 
 # Nomi di pin riconosciuti con sicurezza
 NOMI_GND = {"GND", "VSS", "GROUND", "0V", "-", "V-", "GND1", "GND2", "AGND", "DGND"}

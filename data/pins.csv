@@ -48,3 +48,519 @@ ds18b20,GND,gnd,
 pir_hcsr501,VCC,vcc,5V
 pir_hcsr501,OUT,gpio_in,Uscita 3.3V
 pir_hcsr501,GND,gnd,
+dht11,VCC,vcc,
+dht11,DATA,gpio_bidir,Pull-up 10k (spesso già sul modulo)
+dht11,GND,gnd,
+lm35,VCC,vcc,Gamba sinistra (lato piatto verso di te)
+lm35,OUT,gpio_analog_in,Gamba centrale
+lm35,GND,gnd,Gamba destra
+tmp36,VCC,vcc,
+tmp36,VOUT,gpio_analog_in,
+tmp36,GND,gnd,
+sht31,VCC,vcc,
+sht31,GND,gnd,
+sht31,SCL,scl,
+sht31,SDA,sda,
+sht31,ADR,passivo,"A GND = 0x44, a VCC = 0x45"
+aht20,VCC,vcc,
+aht20,GND,gnd,
+aht20,SCL,scl,
+aht20,SDA,sda,
+htu21d,VCC,vcc,
+htu21d,GND,gnd,
+htu21d,SCL,scl,
+htu21d,SDA,sda,
+bme680,VCC,vcc,
+bme680,GND,gnd,
+bme680,SCL,scl,
+bme680,SDA,sda,
+ccs811,VCC,vcc,3.3 V
+ccs811,GND,gnd,
+ccs811,SCL,scl,
+ccs811,SDA,sda,
+ccs811,WAK,passivo,Collegare a GND
+ccs811,INT,passivo,Opzionale
+ccs811,RST,passivo,Opzionale
+ccs811,ADD,passivo,"A GND = 0x5A, a VCC = 0x5B"
+mq2,VCC,vcc,5 V
+mq2,GND,gnd,
+mq2,DO,gpio_in,Uscita digitale (soglia regolabile)
+mq2,AO,gpio_analog_in,Uscita analogica fino a 5 V
+mq135,VCC,vcc,5 V
+mq135,GND,gnd,
+mq135,DO,gpio_in,Uscita digitale
+mq135,AO,gpio_analog_in,Uscita analogica fino a 5 V
+mq7,VCC,vcc,5 V
+mq7,GND,gnd,
+mq7,DO,gpio_in,Uscita digitale
+mq7,AO,gpio_analog_in,Uscita analogica fino a 5 V
+bh1750,VCC,vcc,
+bh1750,GND,gnd,
+bh1750,SCL,scl,
+bh1750,SDA,sda,
+bh1750,ADDR,passivo,"A GND = 0x23, a VCC = 0x5C"
+tsl2561,VCC,vcc,3.3 V
+tsl2561,GND,gnd,
+tsl2561,SCL,scl,
+tsl2561,SDA,sda,
+tsl2561,ADDR,passivo,Sceglie l'indirizzo
+tsl2561,INT,passivo,Opzionale
+veml7700,VCC,vcc,
+veml7700,GND,gnd,
+veml7700,SCL,scl,
+veml7700,SDA,sda,
+ldr,PIN1,vcc,Una gamba all'alimentazione
+ldr,PIN2,gpio_analog_in,L'altra gamba al pin analogico e alla resistenza 10k verso GND
+ldr,GND,gnd,Lato GND della resistenza 10k
+soil_moisture,VCC,vcc,
+soil_moisture,GND,gnd,
+soil_moisture,AOUT,gpio_analog_in,
+rain_sensor,VCC,vcc,
+rain_sensor,GND,gnd,
+rain_sensor,DO,gpio_in,
+rain_sensor,AO,gpio_analog_in,
+water_level,+,vcc,
+water_level,-,gnd,
+water_level,S,gpio_analog_in,
+rcwl0516,VIN,vcc,4-28 V
+rcwl0516,GND,gnd,
+rcwl0516,OUT,gpio_in,Uscita 3.3 V
+rcwl0516,3V3,passivo,Uscita 3.3 V del modulo: non collegare
+rcwl0516,CDS,passivo,Opzionale
+am312,VCC,vcc,
+am312,OUT,gpio_in,
+am312,GND,gnd,
+ir_obstacle,VCC,vcc,
+ir_obstacle,GND,gnd,
+ir_obstacle,OUT,gpio_in,
+tcrt5000,VCC,vcc,
+tcrt5000,GND,gnd,
+tcrt5000,DO,gpio_in,
+tcrt5000,AO,gpio_analog_in,
+sound_ky038,+,vcc,
+sound_ky038,G,gnd,
+sound_ky038,DO,gpio_in,
+sound_ky038,AO,gpio_analog_in,
+max4466,VCC,vcc,
+max4466,GND,gnd,
+max4466,OUT,gpio_analog_in,
+hall_ky003,S,gpio_in,
+hall_ky003,VCC,vcc,
+hall_ky003,GND,gnd,
+reed_ky021,S,gpio_in,
+reed_ky021,VCC,vcc,
+reed_ky021,GND,gnd,
+tilt_sw520d,VCC,vcc,
+tilt_sw520d,GND,gnd,
+tilt_sw520d,DO,gpio_in,
+vibration_sw420,VCC,vcc,
+vibration_sw420,GND,gnd,
+vibration_sw420,DO,gpio_in,
+flame_sensor,VCC,vcc,
+flame_sensor,GND,gnd,
+flame_sensor,DO,gpio_in,
+flame_sensor,AO,gpio_analog_in,
+ttp223,VCC,vcc,
+ttp223,I/O,gpio_in,
+ttp223,GND,gnd,
+adxl345,VCC,vcc,
+adxl345,GND,gnd,
+adxl345,SCL,scl,
+adxl345,SDA,sda,
+adxl345,SDO,passivo,"A GND = 0x53, a VCC = 0x1D"
+adxl345,CS,passivo,A VCC per usare I2C
+adxl345,INT1,passivo,Opzionale
+mpu9250,VCC,vcc,
+mpu9250,GND,gnd,
+mpu9250,SCL,scl,
+mpu9250,SDA,sda,
+mpu9250,AD0,passivo,"A GND = 0x68, a VCC = 0x69"
+mpu9250,INT,passivo,Opzionale
+hmc5883l,VCC,vcc,
+hmc5883l,GND,gnd,
+hmc5883l,SCL,scl,
+hmc5883l,SDA,sda,
+hmc5883l,DRDY,passivo,Opzionale
+qmc5883l,VCC,vcc,
+qmc5883l,GND,gnd,
+qmc5883l,SCL,scl,
+qmc5883l,SDA,sda,
+qmc5883l,DRDY,passivo,Opzionale
+ina219,VCC,vcc,
+ina219,GND,gnd,
+ina219,SCL,scl,
+ina219,SDA,sda,
+ina219,VIN+,passivo,Lato alimentazione del carico
+ina219,VIN-,passivo,Lato carico
+acs712,VCC,vcc,5 V
+acs712,OUT,gpio_analog_in,Fino a 5 V
+acs712,GND,gnd,
+vl53l0x,VIN,vcc,
+vl53l0x,GND,gnd,
+vl53l0x,SCL,scl,
+vl53l0x,SDA,sda,
+vl53l0x,XSHUT,passivo,Opzionale: spegne il sensore
+vl53l0x,GPIO1,passivo,Opzionale: interrupt
+vl53l1x,VIN,vcc,
+vl53l1x,GND,gnd,
+vl53l1x,SCL,scl,
+vl53l1x,SDA,sda,
+vl53l1x,XSHUT,passivo,Opzionale
+vl53l1x,GPIO1,passivo,Opzionale
+max30102,VIN,vcc,
+max30102,GND,gnd,
+max30102,SCL,scl,
+max30102,SDA,sda,
+max30102,INT,gpio_in,Opzionale
+pulse_sensor,S,gpio_analog_in,
+pulse_sensor,+,vcc,
+pulse_sensor,-,gnd,
+hx711,VCC,vcc,
+hx711,GND,gnd,
+hx711,DT,gpio_in,Dati
+hx711,SCK,gpio_out,Clock
+ds3231,VCC,vcc,
+ds3231,GND,gnd,
+ds3231,SCL,scl,
+ds3231,SDA,sda,
+ds3231,SQW,passivo,Opzionale
+ds3231,32K,passivo,Opzionale
+ds1307,VCC,vcc,5 V
+ds1307,GND,gnd,
+ds1307,SCL,scl,
+ds1307,SDA,sda,
+ds1307,SQ,passivo,Opzionale
+joystick_ky023,GND,gnd,
+joystick_ky023,+5V,vcc,Alimentare alla tensione della scheda
+joystick_ky023,VRx,gpio_analog_in,
+joystick_ky023,VRy,gpio_analog_in,
+joystick_ky023,SW,gpio_in,Usare INPUT_PULLUP
+encoder_ky040,CLK,gpio_in,
+encoder_ky040,DT,gpio_in,
+encoder_ky040,SW,gpio_in,
+encoder_ky040,+,vcc,
+encoder_ky040,GND,gnd,
+keypad_4x4,R1,gpio_out,Riga 1
+keypad_4x4,R2,gpio_out,Riga 2
+keypad_4x4,R3,gpio_out,Riga 3
+keypad_4x4,R4,gpio_out,Riga 4
+keypad_4x4,C1,gpio_in,Colonna 1
+keypad_4x4,C2,gpio_in,Colonna 2
+keypad_4x4,C3,gpio_in,Colonna 3
+keypad_4x4,C4,gpio_in,Colonna 4
+keypad_3x4,R1,gpio_out,
+keypad_3x4,R2,gpio_out,
+keypad_3x4,R3,gpio_out,
+keypad_3x4,R4,gpio_out,
+keypad_3x4,C1,gpio_in,
+keypad_3x4,C2,gpio_in,
+keypad_3x4,C3,gpio_in,
+limit_switch,COM,gnd,Comune
+limit_switch,NO,gpio_in,Normalmente aperto
+limit_switch,NC,passivo,Normalmente chiuso: non serve
+button_ky004,S,gpio_in,
+button_ky004,+,vcc,
+button_ky004,-,gnd,
+slide_switch,COM,gpio_in,Pin centrale
+slide_switch,A,gnd,Un lato
+slide_switch,B,passivo,Altro lato: non serve
+ir_receiver,OUT,gpio_in,
+ir_receiver,GND,gnd,
+ir_receiver,VCC,vcc,
+lcd1602_i2c,GND,gnd,
+lcd1602_i2c,VCC,vcc,5 V
+lcd1602_i2c,SDA,sda,
+lcd1602_i2c,SCL,scl,
+lcd2004_i2c,GND,gnd,
+lcd2004_i2c,VCC,vcc,5 V
+lcd2004_i2c,SDA,sda,
+lcd2004_i2c,SCL,scl,
+lcd1602,VSS,gnd,
+lcd1602,VDD,vcc,5 V
+lcd1602,V0,passivo,Contrasto: cursore di un potenziometro 10k
+lcd1602,RS,gpio_out,
+lcd1602,RW,gnd,A GND (solo scrittura)
+lcd1602,E,gpio_out,
+lcd1602,D0,passivo,Non serve (modalità 4 bit)
+lcd1602,D1,passivo,Non serve
+lcd1602,D2,passivo,Non serve
+lcd1602,D3,passivo,Non serve
+lcd1602,D4,gpio_out,
+lcd1602,D5,gpio_out,
+lcd1602,D6,gpio_out,
+lcd1602,D7,gpio_out,
+lcd1602,A,passivo,Retroilluminazione +: a 5 V con resistenza 220 ohm
+lcd1602,K,gnd,Retroilluminazione -
+ssd1306_32,GND,gnd,
+ssd1306_32,VCC,vcc,
+ssd1306_32,SCL,scl,
+ssd1306_32,SDA,sda,
+sh1106,GND,gnd,
+sh1106,VCC,vcc,
+sh1106,SCL,scl,
+sh1106,SDA,sda,
+ssd1306_spi,GND,gnd,
+ssd1306_spi,VCC,vcc,
+ssd1306_spi,D0,spi_sck,Clock (SCK)
+ssd1306_spi,D1,spi_mosi,Dati (MOSI)
+ssd1306_spi,RES,gpio_out,Reset
+ssd1306_spi,DC,gpio_out,Dati/comandi
+ssd1306_spi,CS,spi_cs,
+st7735,VCC,vcc,
+st7735,GND,gnd,
+st7735,CS,spi_cs,
+st7735,RESET,gpio_out,
+st7735,A0,gpio_out,Dati/comandi (DC)
+st7735,SDA,spi_mosi,"Dati SPI (MOSI), non è I2C"
+st7735,SCK,spi_sck,
+st7735,LED,passivo,Retroilluminazione: a 3.3 V
+ili9341,VCC,vcc,
+ili9341,GND,gnd,
+ili9341,CS,spi_cs,
+ili9341,RESET,gpio_out,
+ili9341,DC,gpio_out,
+ili9341,SDI(MOSI),spi_mosi,
+ili9341,SCK,spi_sck,
+ili9341,LED,passivo,Retroilluminazione: a 3.3 V
+ili9341,SDO(MISO),spi_miso,
+nokia5110,RST,gpio_out,
+nokia5110,CE,spi_cs,
+nokia5110,DC,gpio_out,
+nokia5110,DIN,spi_mosi,
+nokia5110,CLK,spi_sck,
+nokia5110,VCC,vcc,3.3 V
+nokia5110,BL,passivo,Retroilluminazione
+nokia5110,GND,gnd,
+epaper_29,VCC,vcc,
+epaper_29,GND,gnd,
+epaper_29,DIN,spi_mosi,
+epaper_29,CLK,spi_sck,
+epaper_29,CS,spi_cs,
+epaper_29,DC,gpio_out,
+epaper_29,RST,gpio_out,
+epaper_29,BUSY,gpio_in,
+max7219_matrix,VCC,vcc,5 V
+max7219_matrix,GND,gnd,
+max7219_matrix,DIN,spi_mosi,
+max7219_matrix,CS,spi_cs,
+max7219_matrix,CLK,spi_sck,
+max7219_7seg,VCC,vcc,5 V
+max7219_7seg,GND,gnd,
+max7219_7seg,DIN,spi_mosi,
+max7219_7seg,CS,spi_cs,
+max7219_7seg,CLK,spi_sck,
+tm1637,CLK,gpio_out,
+tm1637,DIO,gpio_bidir,
+tm1637,VCC,vcc,
+tm1637,GND,gnd,
+seg7_cc,A,gpio_out,
+seg7_cc,B,gpio_out,
+seg7_cc,C,gpio_out,
+seg7_cc,D,gpio_out,
+seg7_cc,E,gpio_out,
+seg7_cc,F,gpio_out,
+seg7_cc,G,gpio_out,
+seg7_cc,DP,gpio_out,Punto
+seg7_cc,COM,gnd,Catodo comune
+ws2812b,5V,vcc,5 V
+ws2812b,GND,gnd,
+ws2812b,DIN,gpio_out,Dati
+led_rgb_cc,R,gpio_pwm,Rosso
+led_rgb_cc,CATODO,gnd,Gamba più lunga
+led_rgb_cc,G,gpio_pwm,Verde
+led_rgb_cc,B,gpio_pwm,Blu
+led_rgb_ky016,R,gpio_pwm,
+led_rgb_ky016,G,gpio_pwm,
+led_rgb_ky016,B,gpio_pwm,
+led_rgb_ky016,-,gnd,
+servo_mg996r,GND,gnd,Filo marrone
+servo_mg996r,VCC,vcc,Filo rosso; alimentazione esterna consigliata
+servo_mg996r,SIGNAL,gpio_pwm,Filo arancione
+stepper_28byj48,IN1,gpio_out,
+stepper_28byj48,IN2,gpio_out,
+stepper_28byj48,IN3,gpio_out,
+stepper_28byj48,IN4,gpio_out,
+stepper_28byj48,VCC,vcc,5 V (meglio esterno)
+stepper_28byj48,GND,gnd,
+a4988,VDD,vcc,Logica 3-5.5 V
+a4988,GND,gnd,
+a4988,STEP,gpio_out,
+a4988,DIR,gpio_out,
+a4988,EN,passivo,A GND o libero = attivo
+a4988,SLEEP,passivo,Collegare a RESET
+a4988,RESET,passivo,Collegare a SLEEP
+a4988,VMOT,passivo,Alimentazione motore 8-35 V con condensatore 100 uF
+drv8825,GND,gnd,
+drv8825,STEP,gpio_out,
+drv8825,DIR,gpio_out,
+drv8825,EN,passivo,A GND o libero = attivo
+drv8825,SLEEP,passivo,Collegare a VDD della scheda o a RESET
+drv8825,RESET,passivo,Collegare a SLEEP
+drv8825,VMOT,passivo,Alimentazione motore 8.2-45 V con condensatore 100 uF
+drv8825,VDD,vcc,Riferimento logico (su alcune schede si chiama 'FAULT')
+l298n,+5V,vcc,Logica 5 V
+l298n,GND,gnd,GND in comune con la scheda
+l298n,ENA,gpio_pwm,Velocità motore A (togliere il jumper)
+l298n,IN1,gpio_out,
+l298n,IN2,gpio_out,
+l298n,IN3,gpio_out,
+l298n,IN4,gpio_out,
+l298n,ENB,gpio_pwm,Velocità motore B (togliere il jumper)
+l298n,+12V,passivo,Alimentazione dei motori
+l9110s,VCC,vcc,
+l9110s,GND,gnd,
+l9110s,A-IA,gpio_pwm,
+l9110s,A-IB,gpio_pwm,
+l9110s,B-IA,gpio_pwm,
+l9110s,B-IB,gpio_pwm,
+tb6612fng,VCC,vcc,Logica
+tb6612fng,GND,gnd,
+tb6612fng,PWMA,gpio_pwm,
+tb6612fng,AIN1,gpio_out,
+tb6612fng,AIN2,gpio_out,
+tb6612fng,STBY,gpio_out,Alto = acceso
+tb6612fng,BIN1,gpio_out,
+tb6612fng,BIN2,gpio_out,
+tb6612fng,PWMB,gpio_pwm,
+tb6612fng,VM,passivo,Alimentazione motori
+relay_2ch,VCC,vcc,5 V
+relay_2ch,GND,gnd,
+relay_2ch,IN1,gpio_out,
+relay_2ch,IN2,gpio_out,
+relay_4ch,VCC,vcc,5 V
+relay_4ch,GND,gnd,
+relay_4ch,IN1,gpio_out,
+relay_4ch,IN2,gpio_out,
+relay_4ch,IN3,gpio_out,
+relay_4ch,IN4,gpio_out,
+ssr_g3mb,VCC,vcc,5 V
+ssr_g3mb,GND,gnd,
+ssr_g3mb,CH1,gpio_out,
+mosfet_irf520,SIG,gpio_pwm,
+mosfet_irf520,GND,gnd,
+buzzer_passive,POSITIVE,gpio_pwm,Pin +
+buzzer_passive,NEGATIVE,gnd,
+vibration_motor,IN,gpio_out,
+vibration_motor,VCC,vcc,
+vibration_motor,GND,gnd,
+laser_ky008,S,gpio_out,
+laser_ky008,-,gnd,
+pam8403,VCC,vcc,5 V
+pam8403,GND,gnd,
+pam8403,L,gpio_pwm,Ingresso audio sinistro
+pam8403,R,passivo,Ingresso destro: opzionale
+dfplayer,VCC,vcc,
+dfplayer,GND,gnd,
+dfplayer,RX,gpio_out,Con resistenza 1k in serie
+dfplayer,TX,gpio_in,
+dfplayer,BUSY,passivo,Opzionale
+dfplayer,SPK1,passivo,Altoparlante
+dfplayer,SPK2,passivo,Altoparlante
+rc522,SDA,spi_cs,"È il CS (SS), non I2C"
+rc522,SCK,spi_sck,
+rc522,MOSI,spi_mosi,
+rc522,MISO,spi_miso,
+rc522,IRQ,passivo,Non serve
+rc522,GND,gnd,
+rc522,RST,gpio_out,
+rc522,3.3V,vcc,Solo 3.3 V
+pn532,GND,gnd,
+pn532,VCC,vcc,
+pn532,SDA,sda,
+pn532,SCL,scl,
+gps_neo6m,VCC,vcc,
+gps_neo6m,RX,gpio_out,Riceve dalla scheda
+gps_neo6m,TX,gpio_in,Trasmette alla scheda
+gps_neo6m,GND,gnd,
+hc05,STATE,passivo,Opzionale
+hc05,RXD,gpio_out,Max 3.3 V
+hc05,TXD,gpio_in,
+hc05,GND,gnd,
+hc05,VCC,vcc,3.6-6 V
+hc05,EN,passivo,Opzionale (modalità comandi AT)
+hc06,VCC,vcc,3.6-6 V
+hc06,GND,gnd,
+hc06,TXD,gpio_in,
+hc06,RXD,gpio_out,Max 3.3 V
+nrf24l01,GND,gnd,
+nrf24l01,VCC,vcc,3.3 V
+nrf24l01,CE,gpio_out,
+nrf24l01,CSN,spi_cs,
+nrf24l01,SCK,spi_sck,
+nrf24l01,MOSI,spi_mosi,
+nrf24l01,MISO,spi_miso,
+nrf24l01,IRQ,passivo,Opzionale
+lora_ra02,3.3V,vcc,
+lora_ra02,GND,gnd,
+lora_ra02,NSS,spi_cs,
+lora_ra02,SCK,spi_sck,
+lora_ra02,MOSI,spi_mosi,
+lora_ra02,MISO,spi_miso,
+lora_ra02,RST,gpio_out,
+lora_ra02,DIO0,gpio_in,
+sd_card,GND,gnd,
+sd_card,VCC,vcc,5 V
+sd_card,MISO,spi_miso,
+sd_card,MOSI,spi_mosi,
+sd_card,SCK,spi_sck,
+sd_card,CS,spi_cs,
+mcp2515,VCC,vcc,5 V
+mcp2515,GND,gnd,
+mcp2515,CS,spi_cs,
+mcp2515,SO,spi_miso,
+mcp2515,SI,spi_mosi,
+mcp2515,SCK,spi_sck,
+mcp2515,INT,gpio_in,
+w5500,3.3V,vcc,
+w5500,GND,gnd,
+w5500,MISO,spi_miso,
+w5500,MOSI,spi_mosi,
+w5500,SCLK,spi_sck,
+w5500,SCS,spi_cs,
+w5500,RST,passivo,Opzionale
+w5500,INT,passivo,Opzionale
+max485,VCC,vcc,5 V
+max485,GND,gnd,
+max485,RO,gpio_in,Ricezione
+max485,RE,gpio_out,
+max485,DE,gpio_out,
+max485,DI,gpio_out,Trasmissione
+at24c256,VCC,vcc,
+at24c256,GND,gnd,
+at24c256,SCL,scl,
+at24c256,SDA,sda,
+at24c256,WP,passivo,A GND per poter scrivere
+pcf8574,VCC,vcc,
+pcf8574,GND,gnd,
+pcf8574,SDA,sda,
+pcf8574,SCL,scl,
+pcf8574,INT,passivo,Opzionale
+mcp23017,VCC,vcc,
+mcp23017,GND,gnd,
+mcp23017,SCL,scl,
+mcp23017,SDA,sda,
+mcp23017,RESET,passivo,A VCC
+mcp23017,A0,passivo,Indirizzo
+mcp23017,A1,passivo,Indirizzo
+mcp23017,A2,passivo,Indirizzo
+ads1115,VDD,vcc,
+ads1115,GND,gnd,
+ads1115,SCL,scl,
+ads1115,SDA,sda,
+ads1115,ADDR,passivo,Sceglie l'indirizzo
+ads1115,ALRT,passivo,Opzionale
+ads1115,A0,passivo,Ingresso analogico
+ads1115,A1,passivo,Ingresso analogico
+ads1115,A2,passivo,Ingresso analogico
+ads1115,A3,passivo,Ingresso analogico
+pca9685,GND,gnd,
+pca9685,OE,passivo,A GND o libero = attivo
+pca9685,SCL,scl,
+pca9685,SDA,sda,
+pca9685,VCC,vcc,Logica
+pca9685,V+,passivo,Alimentazione dei servo (5-6 V)
+tca9548a,VIN,vcc,
+tca9548a,GND,gnd,
+tca9548a,SDA,sda,
+tca9548a,SCL,scl,
+tca9548a,RST,passivo,Opzionale

@@ -35,17 +35,20 @@ Colori dei fili: rosso VCC, nero GND, blu SDA, giallo SCL, verde segnali; tratte
 1. **`data/components.csv`**: aggiungi una riga con
    `id,nome,categoria,alim_min_v,alim_max_v,logica_v,interfaccia,chip,note`.
    Esempio: `bh1750,BH1750 sensore di luce,sensore,3.3,5,3.3,I2C,,Sensore di luce,0x23|0x5C`
-   - `categoria`: microcontrollore, sensore, display, attuatore, input
-   - `alim_min_v` / `alim_max_v`: tensioni di alimentazione accettate (decidono se va sulla linea 3.3 V o 5 V)
+   - `categoria`: microcontrollore, sensore, display, attuatore, input, modulo
+   - `alim_min_v` / `alim_max_v`: tensioni di alimentazione accettate (decidono se va sulla linea 3.3 V o 5 V);
+     0 e 0 per i componenti senza pin VCC (LED, pulsanti, tastierini)
    - `logica_v`: tensione dei segnali che il componente manda alla scheda (vuoto se non manda segnali)
    - `chip`: solo per i microcontrollori
    - `indirizzo_i2c`: solo per i dispositivi I2C, indirizzi possibili separati da `|`
      (il sito avvisa se due dispositivi possono avere lo stesso indirizzo)
 2. **`data/pins.csv`**: una riga per ogni pin, `id_componente,nome_pin,tipo,note`.
    Tipi: `vcc`, `gnd`, `sda`, `scl`, `gpio_in` (il componente manda un segnale), `gpio_out` (la scheda comanda),
-   `gpio_bidir`, `gpio_pwm`, `gpio_analog_in`, `passivo` (pin opzionale).
+   `gpio_bidir`, `gpio_pwm`, `gpio_analog_in`, `passivo` (pin opzionale),
+   `spi_mosi`, `spi_miso`, `spi_sck` (bus SPI condiviso), `spi_cs` (un GPIO diverso per ogni dispositivo SPI).
 3. Se serve una resistenza o un partitore, aggiungi una riga in **`data/accessori.csv`**
-   (`quando` = `sempre` oppure `logica_alta`, cioè solo se il componente lavora a una tensione più alta della scheda).
+   (`quando` = `sempre`, `logica_alta` se serve solo quando il componente lavora a una tensione più alta della scheda,
+   `scheda_5v` se serve solo quando la scheda lavora a una tensione più alta del componente).
 4. Ricarica la pagina. Se qualcosa non torna (pin di un componente inesistente, tipo sconosciuto...) compare un
    riquadro rosso che spiega l'errore. Puoi controllare i CSV anche con `python tools/valida_csv.py`.
 

@@ -53,6 +53,7 @@ const NOMI_CATEGORIA = {
   display: 'Display',
   attuatore: 'Attuatore',
   input: 'Input',
+  modulo: 'Modulo',
 };
 export const nomeCategoria = (cat) => NOMI_CATEGORIA[cat] ?? cat;
 

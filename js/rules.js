@@ -60,7 +60,7 @@ export function valuta(pm, pc, mcu, comp) {
   }
 
   // Livelli logici: il segnale del componente non deve superare quello della scheda...
-  const segnaleDelComponente = ['gpio_in', 'gpio_bidir'].includes(pc.tipo);
+  const segnaleDelComponente = ['gpio_in', 'gpio_bidir', 'sda', 'scl', 'spi_miso'].includes(pc.tipo);
   if (segnaleDelComponente && comp.logica_v && mcu.logica_v && comp.logica_v > mcu.logica_v) {
     avvisi.push(`${pc.label} esce a ${comp.logica_v} V ma ${mcu.nome} lavora a ${mcu.logica_v} V: serve un partitore o un convertitore di livello.`);
   }

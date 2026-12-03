@@ -15,6 +15,7 @@
   --cat-display: #8a4fb8;
   --cat-attuatore: #c2570c;
   --cat-input: #8f6f00;
+  --cat-modulo: #55626b;
 }
 
 * { box-sizing: border-box; }
@@ -93,6 +94,7 @@ body {
 [data-cat="display"]          { --cat-color: var(--cat-display); }
 [data-cat="attuatore"]        { --cat-color: var(--cat-attuatore); }
 [data-cat="input"]            { --cat-color: var(--cat-input); }
+[data-cat="modulo"]           { --cat-color: var(--cat-modulo); }
 
 /* ===== Errore di caricamento ===== */
 .data-error {

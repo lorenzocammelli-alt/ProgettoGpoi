@@ -9,3 +9,7 @@ gpio_bidir,GPIO,Non usare GPIO_IN
 gpio_pwm,PWM,
 gpio_analog_in,ADC,Su ESP32 preferire ADC1 (compatibile con WiFi)
 passivo,,Nessun collegamento obbligatorio
+spi_mosi,SPI0_MOSI,Bus SPI: tutti i dispositivi SPI condividono MOSI
+spi_miso,SPI0_MISO,Bus SPI: tutti i dispositivi SPI condividono MISO
+spi_sck,SPI0_SCK,Bus SPI: tutti i dispositivi SPI condividono SCK
+spi_cs,GPIO,Un pin CS diverso per ogni dispositivo SPI (va bene qualsiasi GPIO)

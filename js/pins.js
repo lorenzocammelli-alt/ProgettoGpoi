@@ -5,12 +5,12 @@
 // Formato di un pin: { id, label, tipo, tensione, funzioni[], stato, nota }
 //   tipo MCU:         'vcc' | 'gnd' | 'gpio'
 //   tipo componente:  'vcc' | 'gnd' | 'sda' | 'scl' | 'gpio_in' | 'gpio_out' | 'gpio_bidir' |
-//                     'gpio_pwm' | 'gpio_analog_in' | 'passivo'
+//                     'gpio_pwm' | 'gpio_analog_in' | 'passivo' | 'spi_mosi' | 'spi_miso' | 'spi_sck' | 'spi_cs'
 
 // Nome mostrato sulla breadboard: sulle schede i pin numerici diventano GPIO21, D13...
 export function etichettaMcu(chip, pin) {
   if (!/^\d+$/.test(pin)) return pin;          // 3V3, GND, A4, GP16...
-  return chip === 'uno' ? `D${pin}` : `GPIO${pin}`;
+  return ['uno', 'nano'].includes(chip) ? `D${pin}` : `GPIO${pin}`;
 }
 
 function pinMcu(c, dati) {

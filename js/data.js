@@ -75,7 +75,7 @@ function controllaCoerenza() {
   const pinEsistenti = new Set(dati.pins.map((r) => `${r.id_componente}:${r.nome_pin}`));
   dati.accessori.forEach((r) => {
     if (!pinEsistenti.has(`${r.id_componente}:${r.nome_pin}`)) problemi.push(`accessori.csv: il pin "${r.id_componente}.${r.nome_pin}" non esiste in pins.csv.`);
-    if (!['sempre', 'logica_alta'].includes(r.quando)) problemi.push(`accessori.csv: valore "${r.quando}" non valido nella colonna quando (sempre o logica_alta).`);
+    if (!['sempre', 'logica_alta', 'scheda_5v'].includes(r.quando)) problemi.push(`accessori.csv: valore "${r.quando}" non valido nella colonna quando (sempre, logica_alta o scheda_5v).`);
   });
   // pinout_schede.csv: scheda esistente, pin esistente in mcu_capabilities.csv, fila della breadboard valida
   dati.pinoutSchede.forEach((r) => {

@@ -52,7 +52,7 @@ def test_uno_accanto(sito):
 
 
 def test_bus_i2c(sito):
-    prepara(sito, [("esp32", ESP32), ("bme280", BME), ("oled", OLED)])
+    prepara(sito, [("esp32", ESP32), ("bme280", BME), ("ssd1306 128x64", OLED)])
     assert sito.p.locator("path.bb-bus").count() == 2, "servono due fili verso il bus (SDA e SCL)"
     titoli = sito.p.locator("path.bb-filo title").all_text_contents()
     via_bus = [t for t in titoli if "bus I2C" in t]
@@ -71,11 +71,28 @@ def test_indirizzi_uguali(sito):
 
 
 def test_indirizzi_diversi(sito):
-    prepara(sito, [("esp32", ESP32), ("bme280", BME), ("oled", OLED)], automatico=False)
+    prepara(sito, [("esp32", ESP32), ("bme280", BME), ("ssd1306 128x64", OLED)], automatico=False)
     assert sito.p.locator(".bb-conflitti").count() == 0, "BME280 e OLED hanno indirizzi diversi"
 
 
-TEST = [test_esp32_sulla_breadboard, test_pico_sulla_breadboard, test_uno_accanto, test_bus_i2c,
+def test_partitore_hc05_su_uno(sito):
+    prepara(sito, [("uno", UNO), ("hc-05", "Bluetooth HC-05")], automatico=False)
+    testo = sito.p.locator(".bb-accessori").inner_text()
+    assert "partitore" in testo and "RXD" in testo, f"manca il partitore per RXD: {testo!r}"
+
+
+def test_hc05_su_esp32_senza_partitore(sito):
+    prepara(sito, [("esp32", ESP32), ("hc-05", "Bluetooth HC-05")], automatico=False)
+    assert "RXD" not in sito.p.locator(".bb-accessori").inner_text(), "con una scheda a 3.3 V il partitore non serve"
+
+
+def test_pico_w_sulla_breadboard(sito):
+    prepara(sito, [("pico w", "Raspberry Pi Pico W (RP2040, WiFi)")], automatico=False)
+    assert sito.p.locator(".bb-scheda").count() == 1
+
+
+TEST = [test_partitore_hc05_su_uno, test_hc05_su_esp32_senza_partitore, test_pico_w_sulla_breadboard,
+        test_esp32_sulla_breadboard, test_pico_sulla_breadboard, test_uno_accanto, test_bus_i2c,
         test_un_solo_i2c_senza_bus, test_indirizzi_uguali, test_indirizzi_diversi]
 
 

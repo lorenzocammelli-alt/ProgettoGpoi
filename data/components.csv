@@ -14,6 +14,111 @@ potentiometer,Potenziometro 10k,input,3.3,5,,ADC,,Il cursore va su un pin analog
 ldr_module,Modulo fotoresistenza (uscita analogica),sensore,3.3,5,,ADC,,Usare l'uscita AO,
 servo_sg90,Servomotore SG90,attuatore,4.8,6,3.3,PWM,,Alimentare a 5V (meglio da fonte esterna); segnale PWM a 50 Hz; GND in comune con la scheda,
 relay_1ch,Modulo relay 1 canale,attuatore,5,5,3.3,GPIO,,Alimentazione 5V; verificare se il modulo e' attivo a livello basso,
-buzzer_active,Buzzer attivo,attuatore,3.3,5,,GPIO,,Suona con un livello alto; se assorbe troppo usare un transistor,
+buzzer_active,Buzzer attivo,attuatore,0,0,,GPIO,,Suona con un livello alto; se assorbe troppo usare un transistor,
 ds18b20,DS18B20 sensore temperatura,sensore,3.0,5.5,3.3,1WIRE,,Serve resistenza di pull-up 4.7k tra DATA e VCC,
 pir_hcsr501,Sensore PIR HC-SR501,sensore,5,12,3.3,GPIO,,Alimentato a 5V; uscita OUT a 3.3V; tempo di riscaldamento ~60 s,
+dht11,DHT11 (modulo 3 pin),sensore,3.3,5,3.3,GPIO,,Temperatura e umidità (meno preciso del DHT22); un solo pin dati,
+lm35,LM35 sensore di temperatura analogico,sensore,4,30,,ADC,,10 mV/°C; alimentazione minima 4 V,
+tmp36,TMP36 sensore di temperatura analogico,sensore,2.7,5.5,,ADC,,10 mV/°C con 500 mV a 0 °C,
+sht31,SHT31 (modulo) temperatura e umidità,sensore,2.4,5.5,3.3,I2C,,Alta precisione,0x44|0x45
+aht20,AHT20 (modulo) temperatura e umidità,sensore,2.2,5.5,3.3,I2C,,Spesso venduto insieme al BMP280,0x38
+htu21d,HTU21D / GY-21 temperatura e umidità,sensore,3.3,5,3.3,I2C,,Modulo con regolatore,0x40
+bme680,"BME680 (modulo) aria, temperatura, umidità, pressione",sensore,3.3,5,3.3,I2C,,Misura anche la qualità dell'aria (VOC); verificare che il modulo abbia il regolatore,0x76|0x77
+ccs811,CCS811 (modulo CJMCU-811) qualità dell'aria,sensore,3.3,3.3,3.3,I2C,,eCO2 e TVOC; WAK va a GND per tenerlo attivo,0x5A|0x5B
+mq2,MQ-2 sensore di gas (modulo),sensore,5,5,5,GPIO,,"Gas infiammabili e fumo; riscaldatore: assorbe ~150 mA, serve qualche minuto per stabilizzarsi",
+mq135,MQ-135 sensore qualità dell'aria (modulo),sensore,5,5,5,GPIO,,"NH3, NOx, benzene, CO2; riscaldatore ~150 mA",
+mq7,MQ-7 sensore di monossido di carbonio (modulo),sensore,5,5,5,GPIO,,CO; riscaldatore ~150 mA,
+bh1750,BH1750 (modulo GY-302) sensore di luce,sensore,3,5,3.3,I2C,,Misura in lux,0x23|0x5C
+tsl2561,TSL2561 (modulo) sensore di luce,sensore,3.3,3.3,3.3,I2C,,Luce visibile e infrarossa,0x29|0x39|0x49
+veml7700,VEML7700 (modulo) sensore di luce,sensore,3.3,5,3.3,I2C,,Alta sensibilità,0x10
+ldr,Fotoresistenza (LDR) senza modulo,sensore,3.3,5,,ADC,,Serve una resistenza da 10k verso GND (partitore),
+soil_moisture,Sensore di umidità del terreno capacitivo v1.2,sensore,3.3,5.5,,ADC,,Uscita analogica: più acqua = valore più basso,
+rain_sensor,Sensore di pioggia FC-37 (modulo),sensore,3.3,5,3.3,GPIO,,Piastra separata dal modulo di lettura,
+water_level,Sensore di livello dell'acqua (modulo),sensore,3.3,5,,ADC,,Uscita analogica proporzionale al livello,
+rcwl0516,RCWL-0516 sensore di movimento a microonde,sensore,4,28,3.3,GPIO,,Rileva movimento anche attraverso materiali sottili; OUT a 3.3 V,
+am312,Sensore PIR AM312 (mini),sensore,2.7,12,3.3,GPIO,,"PIR piccolo, uscita 3.3 V",
+ir_obstacle,Sensore di ostacoli a infrarossi FC-51,sensore,3.3,5,3.3,GPIO,,OUT basso quando vede un ostacolo,
+tcrt5000,Sensore di linea TCRT5000 (modulo),sensore,3.3,5,3.3,GPIO,,Per robot che seguono una linea,
+sound_ky038,Sensore di suono KY-038 (modulo),sensore,3.3,5,3.3,GPIO,,Rileva rumori forti; regolare il trimmer,
+max4466,Microfono con amplificatore MAX4466,sensore,2.4,5.5,,ADC,,Uscita analogica centrata a metà della tensione,
+hall_ky003,Sensore magnetico di Hall KY-003,sensore,4.5,24,5,GPIO,,Uscita digitale con pull-up verso VCC,
+reed_ky021,Sensore reed (magnetico) KY-021,sensore,3.3,5,3.3,GPIO,,Interruttore che si chiude con un magnete,
+tilt_sw520d,Sensore di inclinazione SW-520D (modulo),sensore,3.3,5,3.3,GPIO,,Interruttore a sfera,
+vibration_sw420,Sensore di vibrazione SW-420 (modulo),sensore,3.3,5,3.3,GPIO,,Sensibilità regolabile,
+flame_sensor,Sensore di fiamma a infrarossi (modulo),sensore,3.3,5,3.3,GPIO,,Rileva fiamme a pochi metri,
+ttp223,Sensore touch capacitivo TTP223,input,2,5.5,3.3,GPIO,,Si tocca la piastrina,
+adxl345,ADXL345 (modulo GY-291) accelerometro,sensore,3.3,5,3.3,I2C,,Accelerometro a 3 assi,0x53|0x1D
+mpu9250,"MPU9250 (modulo) accelerometro, giroscopio, bussola",sensore,3.3,5,3.3,I2C,,9 assi,0x68|0x69
+hmc5883l,HMC5883L (modulo GY-271) bussola,sensore,3.3,5,3.3,I2C,,Molti moduli GY-271 recenti montano il QMC5883L,0x1E
+qmc5883l,QMC5883L (modulo GY-271) bussola,sensore,3.3,5,3.3,I2C,,Sostituto del HMC5883L: serve una libreria diversa,0x0D
+ina219,INA219 (modulo) misura di corrente e tensione,sensore,3,5.5,3.3,I2C,,Il carico si collega tra VIN+ e VIN-,0x40|0x41|0x44|0x45
+acs712,ACS712 (modulo) sensore di corrente,sensore,5,5,5,ADC,,Uscita analogica centrata a 2.5 V,
+vl53l0x,VL53L0X (modulo) sensore di distanza laser,sensore,3.3,5,3.3,I2C,,Fino a circa 2 m,0x29
+vl53l1x,VL53L1X (modulo) sensore di distanza laser,sensore,3.3,5,3.3,I2C,,Fino a circa 4 m,0x29
+max30102,MAX30102 (modulo) battito cardiaco e ossigeno,sensore,3.3,5,3.3,I2C,,Alcuni moduli hanno problemi di pull-up a 1.8 V: verificare,0x57
+pulse_sensor,Sensore di battito cardiaco analogico (Pulse Sensor),sensore,3.3,5,,ADC,,Uscita analogica,
+hx711,HX711 amplificatore per cella di carico,sensore,2.6,5.5,3.3,GPIO,,Per bilance; la cella si collega a E+ E- A+ A-,
+ds3231,DS3231 (modulo) orologio (RTC),modulo,3.3,5,3.3,I2C,,Orologio preciso con batteria tampone,0x68
+ds1307,DS1307 (modulo Tiny RTC) orologio,modulo,4.5,5.5,5,I2C,,Orologio con batteria tampone; meno preciso del DS3231,0x68
+joystick_ky023,Joystick analogico KY-023,input,3.3,5,3.3,GPIO,,Due assi analogici e un pulsante,
+encoder_ky040,Encoder rotativo KY-040,input,3.3,5,3.3,GPIO,,"Manopola che gira senza fine, con pulsante",
+keypad_4x4,Tastierino a membrana 4x4,input,0,0,,GPIO,,16 tasti: 4 righe e 4 colonne; non serve alimentazione,
+keypad_3x4,Tastierino a membrana 3x4,input,0,0,,GPIO,,12 tasti: 4 righe e 3 colonne,
+limit_switch,Finecorsa (microswitch) 3 pin,input,0,0,,GPIO,,"Usare INPUT_PULLUP: COM a GND, NO al GPIO",
+button_ky004,Pulsante in modulo KY-004,input,3.3,5,3.3,GPIO,,Il modulo ha già la resistenza,
+slide_switch,Interruttore a slitta 3 pin,input,0,0,,GPIO,,"Usare INPUT_PULLUP: centrale al GPIO, un lato a GND",
+ir_receiver,Ricevitore infrarossi VS1838B (telecomandi),input,2.7,5.5,3.3,GPIO,,Riceve i codici dei telecomandi a 38 kHz,
+lcd1602_i2c,Display LCD 16x2 con modulo I2C,display,5,5,5,I2C,,Contrasto dal trimmer sul retro,0x27|0x3F
+lcd2004_i2c,Display LCD 20x4 con modulo I2C,display,5,5,5,I2C,,Contrasto dal trimmer sul retro,0x27|0x3F
+lcd1602,"Display LCD 16x2 (parallelo, HD44780)",display,5,5,5,GPIO,,Collegamento a 4 bit: D0-D3 non servono,
+ssd1306_32,"Display OLED SSD1306 128x32 (0.91"")",display,3.3,5,3.3,I2C,,Piccolo display a una riga e mezza,0x3C
+sh1106,"Display OLED SH1106 128x64 (1.3"")",display,3.3,5,3.3,I2C,,Simile al SSD1306 ma serve un'altra libreria,0x3C|0x3D
+ssd1306_spi,Display OLED SSD1306 128x64 SPI (7 pin),display,3.3,5,3.3,SPI,,Versione SPI: più veloce,
+st7735,"Display TFT 1.8"" ST7735 (SPI)",display,3.3,5,3.3,SPI,,128x160 a colori,
+ili9341,"Display TFT 2.8"" ILI9341 (SPI)",display,3.3,5,3.3,SPI,,320x240 a colori; logica a 3.3 V,
+nokia5110,Display Nokia 5110 (PCD8544),display,2.7,3.3,3.3,SPI,,84x48 monocromatico; logica a 3.3 V,
+epaper_29,"Display e-paper 2.9"" (SPI)",display,3.3,5,3.3,SPI,,Mantiene l'immagine senza corrente,
+max7219_matrix,Matrice LED 8x8 con MAX7219,display,4,5.5,5,SPI,,Si possono collegare più matrici in fila; con schede a 3.3 V il segnale può non bastare,
+max7219_7seg,Display a 7 segmenti 8 cifre con MAX7219,display,4,5.5,5,SPI,,Otto cifre con un solo chip,
+tm1637,Display a 4 cifre TM1637,display,3.3,5,3.3,GPIO,,Orologio a 4 cifre con due punti,
+seg7_cc,"Display a 7 segmenti, 1 cifra (catodo comune)",display,0,0,,GPIO,,Una resistenza da 220 ohm per ogni segmento,
+ws2812b,Striscia / anello di LED NeoPixel WS2812B,display,3.5,5.3,5,GPIO,,Ogni LED assorbe fino a 60 mA: alimentare a parte se sono tanti; con schede a 3.3 V il segnale può non bastare,
+led_rgb_cc,LED RGB 4 pin (catodo comune),display,0,0,,PWM,,Una resistenza da 220 ohm per ogni colore,
+led_rgb_ky016,LED RGB in modulo KY-016,display,0,0,,PWM,,Il modulo ha già le resistenze,
+servo_mg996r,MG996R servomotore (alta coppia),attuatore,4.8,7.2,3.3,PWM,,Assorbe fino a 2.5 A: usare un alimentatore separato con GND in comune,
+stepper_28byj48,Motore passo-passo 28BYJ-48 con driver ULN2003,attuatore,5,12,3.3,GPIO,,Il motore si collega al connettore bianco del driver,
+a4988,Driver per motori passo-passo A4988,attuatore,3,5.5,3.3,GPIO,,Il motore ha un'alimentazione separata (VMOT 8-35 V); regolare la corrente con il trimmer,
+drv8825,Driver per motori passo-passo DRV8825,attuatore,3,5.5,3.3,GPIO,,Come l'A4988 ma fino a 45 V; il driver non usa VDD,
+l298n,Driver per motori L298N (modulo),attuatore,5,5,5,PWM,,Due motori DC; il +5V esce dal regolatore del modulo se il jumper è inserito e i +12V sono collegati,
+l9110s,Driver per motori L9110S (2 canali),attuatore,2.5,12,3.3,PWM,,Piccolo driver per due motori DC,
+tb6612fng,Driver per motori TB6612FNG,attuatore,2.7,5.5,3.3,PWM,,"Due motori DC, più efficiente del L298N; VM fino a 13.5 V",
+relay_2ch,Modulo relay 2 canali,attuatore,5,5,3.3,GPIO,,Spesso attivo a livello basso,
+relay_4ch,Modulo relay 4 canali,attuatore,5,5,3.3,GPIO,,Spesso attivo a livello basso; assorbe fino a ~300 mA,
+ssr_g3mb,Relay a stato solido G3MB-202P (modulo),attuatore,5,5,3.3,GPIO,,Solo per corrente alternata,
+mosfet_irf520,Modulo MOSFET IRF520,attuatore,0,0,,PWM,,Con 3.3-5 V sul gate conduce poco: meglio un MOSFET logic level (es. IRLZ44N),
+buzzer_passive,Buzzer passivo,attuatore,0,0,,PWM,,Suona solo con un'onda quadra (tone()),
+vibration_motor,Motorino a vibrazione (modulo),attuatore,3.3,5,3.3,GPIO,,Il modulo ha già il transistor,
+laser_ky008,Modulo laser KY-008,attuatore,0,0,,GPIO,,Non puntarlo negli occhi,
+pam8403,Amplificatore audio PAM8403,attuatore,2.5,5.5,,PWM,,Per piccoli altoparlanti; ingresso da un pin PWM o DAC,
+dfplayer,Lettore MP3 DFPlayer Mini,attuatore,3.2,5,3.3,GPIO,,Legge MP3 da microSD; altoparlante su SPK1/SPK2,
+rc522,Lettore RFID RC522,modulo,3.3,3.3,3.3,SPI,,Alimentare a 3.3 V; con schede a 5 V serve un convertitore di livello,
+pn532,"Lettore NFC PN532 (modulo, modalità I2C)",modulo,3.3,5,3.3,I2C,,Impostare i selettori in modalità I2C,0x24
+gps_neo6m,GPS NEO-6M (modulo GY-GPS6MV2),modulo,3.3,5,3.3,GPIO,,Serve il cielo libero per agganciare i satelliti,
+hc05,Bluetooth HC-05,modulo,3.6,6,3.3,GPIO,,Classic Bluetooth; RX a 3.3 V,
+hc06,Bluetooth HC-06,modulo,3.6,6,3.3,GPIO,,Solo slave; RX a 3.3 V,
+nrf24l01,Modulo radio nRF24L01+ (2.4 GHz),modulo,1.9,3.6,3.3,SPI,,Alimentare a 3.3 V con un condensatore vicino; i pin dati tollerano 5 V,
+lora_ra02,"Modulo LoRa Ra-02 (SX1278, 433 MHz)",modulo,3.3,3.3,3.3,SPI,,"Solo 3.3 V, anche sui pin dati; serve l'antenna",
+sd_card,Modulo lettore microSD (SPI),modulo,4.5,5.5,3.3,SPI,,Il modulo ha regolatore e convertitore di livello: alimentare a 5 V,
+mcp2515,Modulo CAN bus MCP2515,modulo,5,5,5,SPI,,Bus CAN per automobili e automazione,
+w5500,Modulo Ethernet W5500,modulo,3.3,5,3.3,SPI,,Rete cablata via SPI,
+max485,Modulo RS485 MAX485,modulo,5,5,5,GPIO,,Comunicazione su lunghe distanze; RE e DE spesso uniti,
+at24c256,Memoria EEPROM AT24C256 (modulo),modulo,2.7,5.5,3.3,I2C,,32 KB che restano anche senza corrente,0x50|0x51|0x52|0x53|0x54|0x55|0x56|0x57
+pcf8574,Espansore di I/O PCF8574 (modulo),modulo,2.5,6,3.3,I2C,,8 pin in più via I2C,0x20|0x21|0x22|0x23|0x24|0x25|0x26|0x27
+mcp23017,Espansore di I/O MCP23017 (modulo),modulo,1.8,5.5,3.3,I2C,,16 pin in più via I2C,0x20|0x21|0x22|0x23|0x24|0x25|0x26|0x27
+ads1115,Convertitore analogico ADS1115 (16 bit),modulo,2,5.5,3.3,I2C,,4 ingressi analogici precisi via I2C,0x48|0x49|0x4A|0x4B
+pca9685,Driver PWM PCA9685 16 canali (servo),modulo,3,5.5,3.3,I2C,,Per comandare fino a 16 servo; i servo si alimentano da V+,0x40|0x41|0x42|0x43|0x44|0x45|0x46|0x47
+tca9548a,Multiplexer I2C TCA9548A,modulo,1.65,5.5,3.3,I2C,,8 bus I2C separati: utile con sensori che hanno lo stesso indirizzo,0x70|0x71|0x72|0x73|0x74|0x75|0x76|0x77
+esp32_devkitc,ESP32-DevKitC V4 (38 pin),microcontrollore,3.3,3.3,3.3,GPIO;I2C;SPI;UART;ADC;PWM,esp32,Scheda ufficiale Espressif; è larga e sulla breadboard lascia pochi fori liberi,
+arduino_nano,Arduino Nano (ATmega328P),microcontrollore,5,5,5,GPIO;I2C;SPI;UART;ADC;PWM,nano,"Come l'Uno, con due ingressi solo analogici in più (A6, A7)",
+pico_w,"Raspberry Pi Pico W (RP2040, WiFi)",microcontrollore,3.3,3.3,3.3,GPIO;I2C;SPI;UART;ADC;PWM,rp2040,"Come il Pico, con WiFi; LED collegato al chip WiFi",
+nodemcu,NodeMCU ESP8266 (v2/v3),microcontrollore,3.3,3.3,3.3,GPIO;I2C;SPI;UART;ADC;PWM,esp8266,"WiFi; un solo ingresso analogico (A0, max 3.3 V sulla scheda)",

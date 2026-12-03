@@ -17,13 +17,15 @@ import { valuta } from './rules.js';
 
 const PASSATE = [
   ['gnd', 'vcc'],
-  ['sda', 'scl'],
+  ['sda', 'scl', 'spi_mosi', 'spi_miso', 'spi_sck'],
   ['gpio_pwm', 'gpio_analog_in'],
-  ['gpio_out', 'gpio_bidir', 'gpio_in'],
+  ['spi_cs', 'gpio_out', 'gpio_bidir', 'gpio_in'],
 ];
 
 // Pin che più componenti possono usare insieme
-const CONDIVISI = ['gnd', 'vcc', 'sda', 'scl'];
+const CONDIVISI = ['gnd', 'vcc', 'sda', 'scl', 'spi_mosi', 'spi_miso', 'spi_sck'];
+// Bus (I2C e SPI): tutti i dispositivi devono usare gli stessi pin della scheda
+const BUS = ['sda', 'scl', 'spi_mosi', 'spi_miso', 'spi_sck'];
 
 // A parità di livello si preferiscono i pin "ok", poi quelli solo input, per ultimi quelli "attenzione"
 const PESO_STATO = { ok: 0, input_only: 1, attenzione: 2 };
@@ -63,7 +65,7 @@ function scegliPin(pc, comp, mcu, pinScheda, occupati) {
 
   const punteggio = ({ pm, esito }) =>
     (esito.livello === 'ok' ? 0 : 100) +
-    (['sda', 'scl'].includes(pc.tipo) && !occupati.has(pm.id) ? 10 : 0) + // I2C: meglio riusare i pin già scelti
+    (BUS.includes(pc.tipo) && !occupati.has(pm.id) ? 10 : 0) + // I2C e SPI: meglio riusare i pin già scelti
     preferenzaTensione(pc, pm, mcu) +
     (PESO_STATO[pm.stato] ?? 3);
   // sort è stabile: a parità di punteggio vale l'ordine del CSV

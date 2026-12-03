@@ -1,5 +1,22 @@
 id_componente,nome_pin,etichetta,spiegazione,quando
-led,ANODE,220 Ω,"Resistenza da 220-330 Ω in serie tra il pin della scheda e l'anodo (gamba lunga): limita la corrente del LED.",sempre
+led,ANODE,220 Ω,Resistenza da 220-330 Ω in serie tra il pin della scheda e l'anodo (gamba lunga): limita la corrente del LED.,sempre
 ds18b20,DATA,4.7 kΩ,Resistenza di pull-up da 4.7 kΩ tra DATA e VCC: senza il sensore non risponde.,sempre
-dht22,DATA,10 kΩ,"Resistenza di pull-up da 10 kΩ tra DATA e VCC (molti moduli a 3 pin ce l'hanno già: controlla).",sempre
+dht22,DATA,10 kΩ,Resistenza di pull-up da 10 kΩ tra DATA e VCC (molti moduli a 3 pin ce l'hanno già: controlla).,sempre
 hcsr04,ECHO,partitore,"ECHO esce a 5 V ma la scheda lavora a 3.3 V: usa un partitore (1 kΩ tra ECHO e il GPIO, 2 kΩ tra il GPIO e GND) o un convertitore di livello.",logica_alta
+dht11,DATA,10 kΩ,Resistenza di pull-up da 10 kΩ tra DATA e VCC (molti moduli a 3 pin ce l'hanno già: controlla).,sempre
+ldr,PIN2,10 kΩ,Resistenza da 10 kΩ tra il pin analogico e GND: forma un partitore con la fotoresistenza.,sempre
+lcd1602,V0,pot. 10 kΩ,"Potenziometro da 10 kΩ: estremi a 5 V e GND, cursore su V0 per regolare il contrasto. Resistenza da 220 Ω tra 5 V e il pin A della retroilluminazione.",sempre
+ws2812b,DIN,330 Ω,Resistenza da 330 Ω in serie su DIN e condensatore da 1000 µF tra 5V e GND della striscia.,sempre
+led_rgb_cc,R,220 Ω,"Una resistenza da 220 Ω in serie su ogni colore (R, G e B).",sempre
+seg7_cc,A,220 Ω,Una resistenza da 220 Ω in serie su ogni segmento (A-G e DP).,sempre
+hc05,RXD,partitore,RXD regge 3.3 V ma la scheda lavora a 5 V: partitore 1 kΩ (dal pin della scheda) + 2 kΩ (verso GND).,scheda_5v
+hc06,RXD,partitore,RXD regge 3.3 V ma la scheda lavora a 5 V: partitore 1 kΩ (dal pin della scheda) + 2 kΩ (verso GND).,scheda_5v
+dfplayer,RX,1 kΩ,Resistenza da 1 kΩ in serie su RX (riduce il rumore e protegge il modulo).,sempre
+nrf24l01,VCC,10 µF,"Condensatore da 10 µF (o più) tra VCC e GND, vicino al modulo: senza, la radio è instabile.",sempre
+mq2,AO,partitore,AO arriva fino a 5 V ma la scheda lavora a 3.3 V: partitore (es. 10 kΩ + 20 kΩ) prima del pin analogico.,logica_alta
+mq135,AO,partitore,AO arriva fino a 5 V ma la scheda lavora a 3.3 V: partitore (es. 10 kΩ + 20 kΩ) prima del pin analogico.,logica_alta
+mq7,AO,partitore,AO arriva fino a 5 V ma la scheda lavora a 3.3 V: partitore (es. 10 kΩ + 20 kΩ) prima del pin analogico.,logica_alta
+acs712,OUT,partitore,OUT arriva fino a 5 V ma la scheda lavora a 3.3 V: partitore (es. 10 kΩ + 20 kΩ) prima del pin analogico.,logica_alta
+hall_ky003,S,partitore,S esce a 5 V ma la scheda lavora a 3.3 V: partitore 1 kΩ + 2 kΩ o convertitore di livello.,logica_alta
+a4988,VMOT,100 µF,"Condensatore da 100 µF tra VMOT e GND, vicino al driver.",sempre
+drv8825,VMOT,100 µF,"Condensatore da 100 µF tra VMOT e GND, vicino al driver.",sempre

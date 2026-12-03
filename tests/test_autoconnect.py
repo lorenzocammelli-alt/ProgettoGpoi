@@ -13,13 +13,13 @@ from test_collegamenti import Sito, apri_browser, avvia_server
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # Pin che più componenti possono condividere sulla scheda
-CONDIVISI = {"gnd", "vcc", "sda", "scl"}
+CONDIVISI = {"gnd", "vcc", "sda", "scl", "spi_mosi", "spi_miso", "spi_sck"}
 
 # (descrizione, componenti da cercare, livello atteso dell'esito, fili che devono esserci)
 CASI = [
     ("ESP32 + BME280 + OLED + LED",
      [("esp32", "ESP32 DevKit V1 (30 pin)"), ("bme280", "BME280 (modulo)"),
-      ("oled", "Display OLED SSD1306 128x64"), ("led", "LED generico 5 mm")],
+      ("ssd1306 128x64", "Display OLED SSD1306 128x64"), ("led", "LED generico 5 mm")],
      "ok",
      {"bme280:SDA": "esp32_devkit:21", "bme280:SCL": "esp32_devkit:22",
       "ssd1306:SDA": "esp32_devkit:21", "ssd1306:SCL": "esp32_devkit:22", "bme280:VCC": "esp32_devkit:3V3"}),
@@ -29,13 +29,23 @@ CASI = [
      {"hcsr04:VCC": "arduino_uno:5V", "servo_sg90:VCC": "arduino_uno:5V"}),
     ("Pico + DHT22 + pulsante",
      [("pico", "Raspberry Pi Pico (RP2040)"), ("dht22", "DHT22 / AM2302 (modulo 3 pin)"),
-      ("pulsante", "Pulsante tattile 2 pin")],
+      ("pulsante tattile", "Pulsante tattile 2 pin")],
      "ok",
      {"dht22:VCC": "pico:3V3"}),
     ("Uno + BME280 (avviso: scheda a 5 V)",
      [("uno", "Arduino Uno R3"), ("bme280", "BME280 (modulo)")],
      "avviso",
      {"bme280:SDA": "arduino_uno:A4", "bme280:SCL": "arduino_uno:A5", "bme280:VCC": "arduino_uno:3V3"}),
+    ("Uno + RFID RC522 + microSD (bus SPI condiviso)",
+     [("uno", "Arduino Uno R3"), ("rc522", "Lettore RFID RC522"), ("microsd", "Modulo lettore microSD (SPI)")],
+     "avviso",  # l'RC522 regge 3.3 V e l'Uno lavora a 5 V
+     {"rc522:MOSI": "arduino_uno:11", "rc522:MISO": "arduino_uno:12", "rc522:SCK": "arduino_uno:13",
+      "sd_card:MOSI": "arduino_uno:11", "sd_card:MISO": "arduino_uno:12", "sd_card:SCK": "arduino_uno:13",
+      "rc522:3.3V": "arduino_uno:3V3", "sd_card:VCC": "arduino_uno:5V"}),
+    ("NodeMCU + BH1750 + relè",
+     [("nodemcu", "NodeMCU ESP8266 (v2/v3)"), ("bh1750", "BH1750 (modulo GY-302) sensore di luce"), ("relay 1", "Modulo relay 1 canale")],
+     "ok",
+     {"bh1750:SDA": "nodemcu:4", "bh1750:SCL": "nodemcu:5", "relay_1ch:VCC": "nodemcu:VIN"}),
 ]
 
 
