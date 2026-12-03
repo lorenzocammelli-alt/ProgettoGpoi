@@ -28,6 +28,8 @@ Progetto scolastico (GPOI). Sito web statico in cui l'utente sceglie un microcon
 - `js/rules.js`: `valuta(pm, pc, mcu, comp)` dice se un pin della scheda e un pin del componente sono compatibili (`ok` / `avviso` / `errore`)
 - `js/wires.js`: elenco dei fili (nessuna grafica)
 - `js/breadboard.js`: disegno SVG dello schema e collegamento manuale (clic su un pin, poi sull'altro)
+- `js/autoconnect.js`: `calcolaCollegamenti(scelti, dati, problemi)` sceglie da solo i pin (pulsante "Collega automaticamente")
+- `tests/`: test end to end con Playwright (`python tests/test_collegamenti.py`, `python tests/test_autoconnect.py`)
 
 ## Dati (cartella `data/`)
 - `components.csv`: id, nome, categoria (microcontrollore, sensore, display, attuatore, input), alim_min_v, alim_max_v, logica_v, interfaccia, chip, note. Per i microcontrollori la colonna `chip` (esp32, uno, rp2040) lega la scheda ai suoi pin in `mcu_capabilities.csv`.

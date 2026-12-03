@@ -3,6 +3,8 @@
 import { dati, caricaDati } from './data.js';
 import { indicizza, creaAutocompletamento, nomeCategoria } from './search.js';
 import { avviaBreadboard } from './breadboard.js';
+import { calcolaCollegamenti } from './autoconnect.js';
+import { setCollegamenti } from './wires.js';
 import {
   aggiungiComponente, rimuoviComponente, isSelezionato,
   getSelectedComponents, perCambio,
@@ -102,9 +104,54 @@ async function avvia() {
   // Interfaccia grafica dei collegamenti (SVG in #breadboard-area)
   avviaBreadboard({ dati });
 
-  // PUNTO DI ESTENSIONE: il motore automatico dei collegamenti potrà scrivere i fili con
-  // setCollegamenti(calcolaCollegamenti(getSelectedComponents(), dati)); // da wires.js
-  // I dati di pins, mcuCapabilities e interfaceRules sono già in `dati`.
+  // Pulsante "Collega automaticamente"
+  bottoneAuto.addEventListener('click', collegaAutomaticamente);
+  perCambio(aggiornaBottoneAuto);
+  aggiornaBottoneAuto(getSelectedComponents());
+}
+
+// ---------- Collegamento automatico ----------
+const bottoneAuto = document.getElementById('auto-btn');
+const esitoAuto = document.getElementById('auto-esito');
+
+// Il pulsante serve solo con un microcontrollore e almeno un componente
+function aggiornaBottoneAuto(scelti) {
+  const haMcu = scelti.some((c) => c.categoria === 'microcontrollore');
+  bottoneAuto.disabled = !dati.components.length || !haMcu || scelti.length < 2;
+  esitoAuto.hidden = true; // l'esito vecchio non vale più se cambiano i componenti
+}
+
+function collegaAutomaticamente() {
+  const scelti = getSelectedComponents();
+  const problemi = [];
+  const fili = calcolaCollegamenti(scelti, dati, problemi);
+  setCollegamenti(fili);
+
+  // Riassunto: quanti fili, quali avvisi, quali pin non si possono collegare
+  const nome = (gid) => {
+    const [id, pin] = gid.split(':');
+    return `${scelti.find((c) => c.id === id)?.nome ?? id} · ${pin}`;
+  };
+  const avvisi = fili.filter((f) => f.livello === 'avviso').map((f) => `${nome(f.comp)}: ${f.messaggio}`);
+  const righe = [...problemi, ...avvisi];
+
+  esitoAuto.replaceChildren();
+  const titolo = document.createElement('strong');
+  titolo.textContent = `${fili.length} collegamenti creati.` +
+    (problemi.length ? ' Alcuni pin non si possono collegare:' : avvisi.length ? ' Da controllare:' : '');
+  esitoAuto.append(titolo);
+  if (righe.length) {
+    const ul = document.createElement('ul');
+    righe.forEach((r) => {
+      const li = document.createElement('li');
+      li.textContent = r;
+      ul.append(li);
+    });
+    esitoAuto.append(ul);
+  }
+  esitoAuto.dataset.livello = problemi.length ? 'errore' : avvisi.length ? 'avviso' : 'ok';
+  esitoAuto.hidden = false;
+  annuncia(titolo.textContent);
 }
 
 avvia();

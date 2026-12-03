@@ -166,6 +166,22 @@ body {
 
 /* ===== Interfaccia collegamenti ===== */
 .selected-panel .sezione { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+/* Pulsanti */
+.btn {
+  width: 100%; margin: 0 0 0.6rem; padding: 0.55rem 0.8rem;
+  font: inherit; font-weight: 600; color: #fff; cursor: pointer;
+  background: var(--accent); border: 0; border-radius: 8px;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn:disabled { background: var(--line); color: var(--muted); cursor: not-allowed; filter: none; }
+
+/* Esito del collegamento automatico */
+.auto-esito { margin: 0 0 0.6rem; padding: 0.5rem 0.7rem; font-size: 0.85rem; border-radius: 8px; background: var(--accent-soft); }
+.auto-esito[data-livello="avviso"] { background: #fff6d6; color: #6b5200; }
+.auto-esito[data-livello="errore"] { background: #fdeceb; color: #8a1c14; }
+.auto-esito ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+.auto-esito[hidden] { display: none; }
+
 .wire-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
 .wire-list li {
   display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
