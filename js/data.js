@@ -7,6 +7,7 @@ const FILE_CSV = {
   pins: 'data/pins.csv',
   mcuCapabilities: 'data/mcu_capabilities.csv',
   interfaceRules: 'data/interface_rules.csv',
+  accessori: 'data/accessori.csv',
 };
 
 // Stato condiviso dei dati: tutti i CSV vengono letti da qui.
@@ -15,6 +16,7 @@ export const dati = {
   pins: [],
   mcuCapabilities: [],
   interfaceRules: [],
+  accessori: [],
 };
 
 // Legge un CSV e lo trasforma in un array di oggetti (una riga = un oggetto).
@@ -66,6 +68,12 @@ function controllaCoerenza() {
     } else if (!conPin.has(c.id)) {
       problemi.push(`pins.csv: nessun pin per il componente "${c.id}".`);
     }
+  });
+  // accessori.csv: ogni riga deve riferirsi a un pin esistente in pins.csv
+  const pinEsistenti = new Set(dati.pins.map((r) => `${r.id_componente}:${r.nome_pin}`));
+  dati.accessori.forEach((r) => {
+    if (!pinEsistenti.has(`${r.id_componente}:${r.nome_pin}`)) problemi.push(`accessori.csv: il pin "${r.id_componente}.${r.nome_pin}" non esiste in pins.csv.`);
+    if (!['sempre', 'logica_alta'].includes(r.quando)) problemi.push(`accessori.csv: valore "${r.quando}" non valido nella colonna quando (sempre o logica_alta).`);
   });
   return problemi;
 }

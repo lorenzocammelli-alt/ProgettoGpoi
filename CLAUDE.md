@@ -27,7 +27,7 @@ Progetto scolastico (GPOI). Sito web statico in cui l'utente sceglie un microcon
 - `js/pins.js`: costruisce i pin di un componente dai CSV
 - `js/rules.js`: `valuta(pm, pc, mcu, comp)` dice se un pin della scheda e un pin del componente sono compatibili (`ok` / `avviso` / `errore`)
 - `js/wires.js`: elenco dei fili (nessuna grafica)
-- `js/breadboard.js`: disegno SVG dello schema e collegamento manuale (clic su un pin, poi sull'altro)
+- `js/breadboard.js`: disegno SVG della breadboard (scheda a sinistra, componenti inseriti, linee di alimentazione) e collegamento manuale (clic su un pin, poi sull'altro)
 - `js/autoconnect.js`: `calcolaCollegamenti(scelti, dati, problemi)` sceglie da solo i pin (pulsante "Collega automaticamente")
 - `tests/`: test end to end con Playwright (`python tests/test_collegamenti.py`, `python tests/test_autoconnect.py`)
 
@@ -36,6 +36,7 @@ Progetto scolastico (GPOI). Sito web statico in cui l'utente sceglie un microcon
 - `pins.csv`: id_componente, nome_pin, tipo, note. Tipi: vcc, gnd, sda, scl, gpio_in, gpio_out, gpio_bidir, gpio_pwm, gpio_analog_in, passivo.
 - `mcu_capabilities.csv`: chip, pin, stato (ok / attenzione / input_only / vietato), funzioni (separate da `;`), note. Funzioni usate: POWER_3V3, POWER_5V, GND, GPIO, GPIO_IN (solo input), PWM, ADC, I2C0_SDA, I2C0_SCL, SPI0_MOSI, UART0_TX...
 - `interface_rules.csv`: tipo_pin_componente, funzione_mcu_richiesta (alternative separate da `|`), note. Dice a quale funzione della scheda corrisponde ogni tipo di pin.
+- `accessori.csv`: id_componente, nome_pin, etichetta, spiegazione, quando (`sempre` / `logica_alta` = solo se il componente lavora a una tensione più alta della scheda). Resistenze e partitori mostrati sulla breadboard e nel riquadro "Componenti aggiuntivi".
 
 I dati dei CSV sono stati scritti a mano da conoscenza generale, non da datasheet: vanno verificati prima di considerarli definitivi, soprattutto la tabella delle funzioni del Pico e i pin di strapping dell'ESP32.
 

@@ -1,0 +1,5 @@
+id_componente,nome_pin,etichetta,spiegazione,quando
+led,ANODE,220 Ω,"Resistenza da 220-330 Ω in serie tra il pin della scheda e l'anodo (gamba lunga): limita la corrente del LED.",sempre
+ds18b20,DATA,4.7 kΩ,Resistenza di pull-up da 4.7 kΩ tra DATA e VCC: senza il sensore non risponde.,sempre
+dht22,DATA,10 kΩ,"Resistenza di pull-up da 10 kΩ tra DATA e VCC (molti moduli a 3 pin ce l'hanno già: controlla).",sempre
+hcsr04,ECHO,partitore,"ECHO esce a 5 V ma la scheda lavora a 3.3 V: usa un partitore (1 kΩ tra ECHO e il GPIO, 2 kΩ tra il GPIO e GND) o un convertitore di livello.",logica_alta

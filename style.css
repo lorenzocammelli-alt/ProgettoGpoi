@@ -203,7 +203,7 @@ body {
 .bb-hint[data-livello="errore"] { background: #fdeceb; border-color: #efb4af; color: #8a1c14; }
 .bb-hint[data-livello="avviso"] { background: #fff6d6; border-color: #ecd57a; color: #6b5200; }
 .bb-hint[hidden], .bb-svg[hidden] { display: none; }
-.bb-svg { display: block; width: 100%; min-width: 680px; height: auto; }
+.bb-svg { display: block; width: 100%; height: auto; } /* min-width impostata da breadboard.js */
 
 .bb-blocco { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
 .bb-barra { fill: var(--cat-color, var(--muted)); }
@@ -222,3 +222,36 @@ body {
 .bb-filo { fill: none; stroke-width: 4; stroke-linecap: round; cursor: pointer; opacity: 0.9; }
 .bb-filo.avviso { stroke-dasharray: 9 6; }
 .bb-filo:hover { stroke-width: 7; }
+
+/* ===== Breadboard ===== */
+.bb-tavola { fill: #f5f2ea; stroke: #d9d3c4; stroke-width: 1.5; }
+.bb-canale { fill: #e6e1d4; }
+.bb-foro { fill: #5e5a52; opacity: 0.55; }
+.bb-numero { font: 8px system-ui, sans-serif; fill: #8a8478; text-anchor: middle; }
+.bb-etichetta-linea { font: 600 9px system-ui, sans-serif; }
+
+/* Componenti inseriti nella breadboard */
+.bb-corpo { fill: #ffffff; stroke: var(--cat-color, var(--muted)); stroke-width: 2; }
+.bb-nome { font: 600 11px system-ui, sans-serif; fill: var(--ink); pointer-events: none; }
+.bb-pin .bb-gamba { fill: #d9dee0; stroke: #6b7378; stroke-width: 2; }
+.bb-pin text.bb-etichetta-pin { font: 8px system-ui, sans-serif; fill: var(--muted); }
+
+/* Ponticelli verso le linee di alimentazione, punte dei fili, resistenze */
+.bb-ponte { fill: none; stroke-width: 3; stroke-linecap: round; opacity: 0.85; pointer-events: none; }
+.bb-punta { fill: #3b3f3d; pointer-events: none; }
+.bb-accessorio { pointer-events: none; }
+.bb-accessorio rect { fill: #e9d3a6; stroke: #8a6d3b; stroke-width: 1; }
+.bb-accessorio line { stroke: #8a4b2a; stroke-width: 2; }
+.bb-accessorio text { font: 600 9px system-ui, sans-serif; fill: #5c4216; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+
+/* Legenda e riquadro dei componenti aggiuntivi sotto il disegno */
+.bb-sotto { display: flex; flex-wrap: wrap; gap: 0.8rem 1.5rem; padding: 0.8rem 1rem 1rem; border-top: 1px solid var(--line); }
+.bb-sotto[hidden] { display: none; }
+.bb-legenda { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.85rem; align-self: start; }
+.bb-legenda li { display: flex; align-items: center; gap: 0.35rem; }
+.bb-campione { display: inline-block; width: 1.4rem; height: 4px; border-radius: 2px; }
+.bb-campione.tratteggio { background: repeating-linear-gradient(90deg, var(--muted) 0 6px, transparent 6px 10px); }
+.bb-accessori { flex: 1 1 320px; font-size: 0.88rem; }
+.bb-accessori h3 { margin: 0 0 0.3rem; font-size: 0.95rem; }
+.bb-accessori p, .bb-accessori ul { margin: 0; }
+.bb-accessori ul { padding-left: 1.1rem; }
