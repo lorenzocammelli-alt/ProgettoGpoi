@@ -1,88 +1,88 @@
-chip,pin,stato,funzioni,note
-esp32,3V3,ok,POWER_3V3,
-esp32,5V,ok,POWER_5V,Pin VIN: 5V da USB
-esp32,GND,ok,GND,Piu' pin GND sulla scheda
-esp32,0,attenzione,GPIO;ADC;ADC2_CH1;TOUCH1,Strapping: LOW all'avvio = modalita' flash. ADC2 non utilizzabile con WiFi attivo
-esp32,1,attenzione,UART0_TX,Seriale USB/debug
-esp32,2,attenzione,GPIO;PWM;ADC;ADC2_CH2;TOUCH2,Strapping; LED onboard. ADC2 non utilizzabile con WiFi attivo
-esp32,3,attenzione,UART0_RX,Seriale USB/debug
-esp32,4,ok,GPIO;PWM;ADC;ADC2_CH0;TOUCH0,ADC2 non utilizzabile con WiFi attivo
-esp32,5,attenzione,GPIO;PWM;SPI0_CS,Strapping: segnale PWM all'avvio
-esp32,6,vietato,FLASH,Collegato alla flash interna
-esp32,7,vietato,FLASH,Collegato alla flash interna
-esp32,8,vietato,FLASH,Collegato alla flash interna
-esp32,9,vietato,FLASH,Collegato alla flash interna
-esp32,10,vietato,FLASH,Collegato alla flash interna
-esp32,11,vietato,FLASH,Collegato alla flash interna
-esp32,12,attenzione,GPIO;PWM;ADC;ADC2_CH5;TOUCH5;SPI1_MISO,Strapping: HIGH all'avvio puo' impedire il boot. ADC2 non utilizzabile con WiFi attivo
-esp32,13,ok,GPIO;PWM;ADC;ADC2_CH4;TOUCH4;SPI1_MOSI,ADC2 non utilizzabile con WiFi attivo
-esp32,14,ok,GPIO;PWM;ADC;ADC2_CH6;TOUCH6;SPI1_SCK,Segnale PWM all'avvio. ADC2 non utilizzabile con WiFi attivo
-esp32,15,attenzione,GPIO;PWM;ADC;ADC2_CH3;TOUCH3;SPI1_CS,Strapping: silenzia log di boot. ADC2 non utilizzabile con WiFi attivo
-esp32,16,ok,GPIO;PWM;UART2_RX,
-esp32,17,ok,GPIO;PWM;UART2_TX,
-esp32,18,ok,GPIO;PWM;SPI0_SCK,
-esp32,19,ok,GPIO;PWM;SPI0_MISO,
-esp32,21,ok,GPIO;PWM;I2C0_SDA,Pin I2C predefinito (rimappabile)
-esp32,22,ok,GPIO;PWM;I2C0_SCL,Pin I2C predefinito (rimappabile)
-esp32,23,ok,GPIO;PWM;SPI0_MOSI,
-esp32,25,ok,GPIO;PWM;ADC;ADC2_CH8;DAC1,ADC2 non utilizzabile con WiFi attivo
-esp32,26,ok,GPIO;PWM;ADC;ADC2_CH9;DAC2,ADC2 non utilizzabile con WiFi attivo
-esp32,27,ok,GPIO;PWM;ADC;ADC2_CH7;TOUCH7,ADC2 non utilizzabile con WiFi attivo
-esp32,32,ok,GPIO;PWM;ADC;ADC1_CH4;TOUCH9,ADC1: utilizzabile con WiFi
-esp32,33,ok,GPIO;PWM;ADC;ADC1_CH5;TOUCH8,ADC1: utilizzabile con WiFi
-esp32,34,input_only,GPIO_IN;ADC;ADC1_CH6,"Solo input, senza pull-up interno"
-esp32,35,input_only,GPIO_IN;ADC;ADC1_CH7,"Solo input, senza pull-up interno"
-esp32,36,input_only,GPIO_IN;ADC;ADC1_CH0,"Solo input (VP), senza pull-up interno"
-esp32,39,input_only,GPIO_IN;ADC;ADC1_CH3,"Solo input (VN), senza pull-up interno"
-uno,3V3,ok,POWER_3V3,Max ~50 mA
-uno,5V,ok,POWER_5V,
-uno,GND,ok,GND,Piu' pin GND sulla scheda
-uno,0,attenzione,UART0_RX,Condiviso con USB: scollegare durante il caricamento
-uno,1,attenzione,UART0_TX,Condiviso con USB: scollegare durante il caricamento
-uno,2,ok,GPIO,Interrupt INT0
-uno,3,ok,GPIO;PWM,Interrupt INT1
-uno,4,ok,GPIO,
-uno,5,ok,GPIO;PWM,
-uno,6,ok,GPIO;PWM,
-uno,7,ok,GPIO,
-uno,8,ok,GPIO,
-uno,9,ok,GPIO;PWM,
-uno,10,ok,GPIO;PWM;SPI0_CS,
-uno,11,ok,GPIO;PWM;SPI0_MOSI,
-uno,12,ok,GPIO;SPI0_MISO,
-uno,13,ok,GPIO;SPI0_SCK,LED onboard collegato a questo pin
-uno,A0,ok,GPIO;ADC;ADC0,
-uno,A1,ok,GPIO;ADC;ADC1,
-uno,A2,ok,GPIO;ADC;ADC2,
-uno,A3,ok,GPIO;ADC;ADC3,
-uno,A4,ok,GPIO;ADC;ADC4;I2C0_SDA,Pin I2C hardware
-uno,A5,ok,GPIO;ADC;ADC5;I2C0_SCL,Pin I2C hardware
-rp2040,3V3,ok,POWER_3V3,3V3(OUT)
-rp2040,VBUS,ok,POWER_5V,5V da USB
-rp2040,GND,ok,GND,Piu' pin GND sulla scheda
-rp2040,GP0,ok,GPIO;PWM;SPI0_MISO;UART0_TX;I2C0_SDA;PWM0_A,"Logica 3.3V, non tollera 5V"
-rp2040,GP1,ok,GPIO;PWM;SPI0_CS;UART0_RX;I2C0_SCL;PWM0_B,"Logica 3.3V, non tollera 5V"
-rp2040,GP2,ok,GPIO;PWM;SPI0_SCK;UART0_CTS;I2C1_SDA;PWM1_A,"Logica 3.3V, non tollera 5V"
-rp2040,GP3,ok,GPIO;PWM;SPI0_MOSI;UART0_RTS;I2C1_SCL;PWM1_B,"Logica 3.3V, non tollera 5V"
-rp2040,GP4,ok,GPIO;PWM;SPI0_MISO;UART1_TX;I2C0_SDA;PWM2_A,"Logica 3.3V, non tollera 5V"
-rp2040,GP5,ok,GPIO;PWM;SPI0_CS;UART1_RX;I2C0_SCL;PWM2_B,"Logica 3.3V, non tollera 5V"
-rp2040,GP6,ok,GPIO;PWM;SPI0_SCK;UART1_CTS;I2C1_SDA;PWM3_A,"Logica 3.3V, non tollera 5V"
-rp2040,GP7,ok,GPIO;PWM;SPI0_MOSI;UART1_RTS;I2C1_SCL;PWM3_B,"Logica 3.3V, non tollera 5V"
-rp2040,GP8,ok,GPIO;PWM;SPI1_MISO;UART1_TX;I2C0_SDA;PWM4_A,"Logica 3.3V, non tollera 5V"
-rp2040,GP9,ok,GPIO;PWM;SPI1_CS;UART1_RX;I2C0_SCL;PWM4_B,"Logica 3.3V, non tollera 5V"
-rp2040,GP10,ok,GPIO;PWM;SPI1_SCK;UART1_CTS;I2C1_SDA;PWM5_A,"Logica 3.3V, non tollera 5V"
-rp2040,GP11,ok,GPIO;PWM;SPI1_MOSI;UART1_RTS;I2C1_SCL;PWM5_B,"Logica 3.3V, non tollera 5V"
-rp2040,GP12,ok,GPIO;PWM;SPI1_MISO;UART0_TX;I2C0_SDA;PWM6_A,"Logica 3.3V, non tollera 5V"
-rp2040,GP13,ok,GPIO;PWM;SPI1_CS;UART0_RX;I2C0_SCL;PWM6_B,"Logica 3.3V, non tollera 5V"
-rp2040,GP14,ok,GPIO;PWM;SPI1_SCK;UART0_CTS;I2C1_SDA;PWM7_A,"Logica 3.3V, non tollera 5V"
-rp2040,GP15,ok,GPIO;PWM;SPI1_MOSI;UART0_RTS;I2C1_SCL;PWM7_B,"Logica 3.3V, non tollera 5V"
-rp2040,GP16,ok,GPIO;PWM;SPI0_MISO;UART0_TX;I2C0_SDA;PWM0_A,"Logica 3.3V, non tollera 5V"
-rp2040,GP17,ok,GPIO;PWM;SPI0_CS;UART0_RX;I2C0_SCL;PWM0_B,"Logica 3.3V, non tollera 5V"
-rp2040,GP18,ok,GPIO;PWM;SPI0_SCK;UART0_CTS;I2C1_SDA;PWM1_A,"Logica 3.3V, non tollera 5V"
-rp2040,GP19,ok,GPIO;PWM;SPI0_MOSI;UART0_RTS;I2C1_SCL;PWM1_B,"Logica 3.3V, non tollera 5V"
-rp2040,GP20,ok,GPIO;PWM;SPI0_MISO;UART1_TX;I2C0_SDA;PWM2_A,"Logica 3.3V, non tollera 5V"
-rp2040,GP21,ok,GPIO;PWM;SPI0_CS;UART1_RX;I2C0_SCL;PWM2_B,"Logica 3.3V, non tollera 5V"
-rp2040,GP22,ok,GPIO;PWM;SPI0_SCK;UART1_CTS;I2C1_SDA;PWM3_A,"Logica 3.3V, non tollera 5V"
-rp2040,GP26,ok,GPIO;PWM;ADC;ADC0;SPI1_SCK;UART1_CTS;I2C1_SDA;PWM5_A,"Logica 3.3V, non tollera 5V; pin ADC"
-rp2040,GP27,ok,GPIO;PWM;ADC;ADC1;SPI1_MOSI;UART1_RTS;I2C1_SCL;PWM5_B,"Logica 3.3V, non tollera 5V; pin ADC"
-rp2040,GP28,ok,GPIO;PWM;ADC;ADC2;SPI1_MISO;UART0_TX;I2C0_SDA;PWM6_A,"Logica 3.3V, non tollera 5V; pin ADC"
+chip,pin,stato,funzioni,note,fonte
+esp32,3V3,ok,POWER_3V3,,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,5V,ok,POWER_5V,Pin VIN: 5V da USB,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,GND,ok,GND,Piu' pin GND sulla scheda,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,0,attenzione,GPIO;ADC;ADC2_CH1;TOUCH1,Strapping: insieme a GPIO2 sceglie la modalità di avvio (LOW all'avvio = caricamento del programma). ADC2 non utilizzabile con WiFi attivo,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,1,attenzione,UART0_TX,Seriale USB/debug,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,2,attenzione,GPIO;PWM;ADC;ADC2_CH2;TOUCH2,Strapping: insieme a GPIO0 sceglie la modalità di avvio. Su molte DevKit c'è un LED collegato. ADC2 non utilizzabile con WiFi attivo,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,3,attenzione,UART0_RX,Seriale USB/debug,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,4,ok,GPIO;PWM;ADC;ADC2_CH0;TOUCH0,ADC2 non utilizzabile con WiFi attivo,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,5,attenzione,GPIO;PWM;SPI0_CS,Strapping: tempi dello slave SDIO (pull-up interno all'avvio),Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,6,vietato,FLASH,Collegato alla flash interna,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,7,vietato,FLASH,Collegato alla flash interna,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,8,vietato,FLASH,Collegato alla flash interna,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,9,vietato,FLASH,Collegato alla flash interna,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,10,vietato,FLASH,Collegato alla flash interna,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,11,vietato,FLASH,Collegato alla flash interna,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,12,attenzione,GPIO;PWM;ADC;ADC2_CH5;TOUCH5;SPI1_MISO,Strapping (MTDI): sceglie la tensione della flash all'avvio. HIGH = 1.8 V: con flash a 3.3 V la scheda non parte. ADC2 non utilizzabile con WiFi attivo,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,13,ok,GPIO;PWM;ADC;ADC2_CH4;TOUCH4;SPI1_MOSI,ADC2 non utilizzabile con WiFi attivo,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,14,ok,GPIO;PWM;ADC;ADC2_CH6;TOUCH6;SPI1_SCK,ADC2 non utilizzabile con WiFi attivo,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,15,attenzione,GPIO;PWM;ADC;ADC2_CH3;TOUCH3;SPI1_CS,Strapping (MTDO): LOW all'avvio silenzia i messaggi di avvio sulla seriale. ADC2 non utilizzabile con WiFi attivo,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,16,ok,GPIO;PWM;UART2_RX,,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,17,ok,GPIO;PWM;UART2_TX,,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,18,ok,GPIO;PWM;SPI0_SCK,,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,19,ok,GPIO;PWM;SPI0_MISO,,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,21,ok,GPIO;PWM;I2C0_SDA,Pin I2C predefinito (rimappabile),"Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations); Arduino-ESP32: variants/esp32/pins_arduino.h (SDA=21, SCL=22)"
+esp32,22,ok,GPIO;PWM;I2C0_SCL,Pin I2C predefinito (rimappabile),"Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations); Arduino-ESP32: variants/esp32/pins_arduino.h (SDA=21, SCL=22)"
+esp32,23,ok,GPIO;PWM;SPI0_MOSI,,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,25,ok,GPIO;PWM;ADC;ADC2_CH8;DAC1,ADC2 non utilizzabile con WiFi attivo,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,26,ok,GPIO;PWM;ADC;ADC2_CH9;DAC2,ADC2 non utilizzabile con WiFi attivo,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,27,ok,GPIO;PWM;ADC;ADC2_CH7;TOUCH7,ADC2 non utilizzabile con WiFi attivo,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,32,ok,GPIO;PWM;ADC;ADC1_CH4;TOUCH9,ADC1: utilizzabile con WiFi,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,33,ok,GPIO;PWM;ADC;ADC1_CH5;TOUCH8,ADC1: utilizzabile con WiFi,Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,34,input_only,GPIO_IN;ADC;ADC1_CH6,"Solo input, senza pull-up interno",Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,35,input_only,GPIO_IN;ADC;ADC1_CH7,"Solo input, senza pull-up interno",Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,36,input_only,GPIO_IN;ADC;ADC1_CH0,"Solo input (VP), senza pull-up interno",Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+esp32,39,input_only,GPIO_IN;ADC;ADC1_CH3,"Solo input (VN), senza pull-up interno",Espressif ESP32 Series Datasheet v5.3 (Pin Description; cap. 3 Boot Configurations)
+uno,3V3,ok,POWER_3V3,Max ~50 mA (valore comune: non trovato nel datasheet ufficiale),non verificato
+uno,5V,ok,POWER_5V,,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,GND,ok,GND,Piu' pin GND sulla scheda,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,0,attenzione,UART0_RX,Condiviso con USB: scollegare durante il caricamento,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,1,attenzione,UART0_TX,Condiviso con USB: scollegare durante il caricamento,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,2,ok,GPIO,Interrupt INT0,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,3,ok,GPIO;PWM,Interrupt INT1,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,4,ok,GPIO,,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,5,ok,GPIO;PWM,,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,6,ok,GPIO;PWM,,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,7,ok,GPIO,,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,8,ok,GPIO,,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,9,ok,GPIO;PWM,,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,10,ok,GPIO;PWM;SPI0_CS,,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,11,ok,GPIO;PWM;SPI0_MOSI,,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,12,ok,GPIO;SPI0_MISO,,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,13,ok,GPIO;SPI0_SCK,LED onboard collegato a questo pin,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,A0,ok,GPIO;ADC;ADC0,,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,A1,ok,GPIO;ADC;ADC1,,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,A2,ok,GPIO;ADC;ADC2,,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,A3,ok,GPIO;ADC;ADC3,,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,A4,ok,GPIO;ADC;ADC4;I2C0_SDA,Pin I2C hardware,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+uno,A5,ok,GPIO;ADC;ADC5;I2C0_SCL,Pin I2C hardware,"Arduino UNO R3 datasheet A000066 (5.1, 5.2); ArduinoCore-avr variants/standard/pins_arduino.h"
+rp2040,3V3,ok,POWER_3V3,3V3(OUT): tenere il carico sotto 300 mA,RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,VBUS,ok,POWER_5V,5 V dall'USB (0 V se l'USB non è collegato),RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GND,ok,GND,Piu' pin GND sulla scheda,RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP0,ok,GPIO;PWM;SPI0_MISO;UART0_TX;I2C0_SDA;PWM0_A,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP1,ok,GPIO;PWM;SPI0_CS;UART0_RX;I2C0_SCL;PWM0_B,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP2,ok,GPIO;PWM;SPI0_SCK;UART0_CTS;I2C1_SDA;PWM1_A,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP3,ok,GPIO;PWM;SPI0_MOSI;UART0_RTS;I2C1_SCL;PWM1_B,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP4,ok,GPIO;PWM;SPI0_MISO;UART1_TX;I2C0_SDA;PWM2_A,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP5,ok,GPIO;PWM;SPI0_CS;UART1_RX;I2C0_SCL;PWM2_B,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP6,ok,GPIO;PWM;SPI0_SCK;UART1_CTS;I2C1_SDA;PWM3_A,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP7,ok,GPIO;PWM;SPI0_MOSI;UART1_RTS;I2C1_SCL;PWM3_B,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP8,ok,GPIO;PWM;SPI1_MISO;UART1_TX;I2C0_SDA;PWM4_A,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP9,ok,GPIO;PWM;SPI1_CS;UART1_RX;I2C0_SCL;PWM4_B,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP10,ok,GPIO;PWM;SPI1_SCK;UART1_CTS;I2C1_SDA;PWM5_A,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP11,ok,GPIO;PWM;SPI1_MOSI;UART1_RTS;I2C1_SCL;PWM5_B,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP12,ok,GPIO;PWM;SPI1_MISO;UART0_TX;I2C0_SDA;PWM6_A,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP13,ok,GPIO;PWM;SPI1_CS;UART0_RX;I2C0_SCL;PWM6_B,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP14,ok,GPIO;PWM;SPI1_SCK;UART0_CTS;I2C1_SDA;PWM7_A,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP15,ok,GPIO;PWM;SPI1_MOSI;UART0_RTS;I2C1_SCL;PWM7_B,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP16,ok,GPIO;PWM;SPI0_MISO;UART0_TX;I2C0_SDA;PWM0_A,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP17,ok,GPIO;PWM;SPI0_CS;UART0_RX;I2C0_SCL;PWM0_B,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP18,ok,GPIO;PWM;SPI0_SCK;UART0_CTS;I2C1_SDA;PWM1_A,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP19,ok,GPIO;PWM;SPI0_MOSI;UART0_RTS;I2C1_SCL;PWM1_B,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP20,ok,GPIO;PWM;SPI0_MISO;UART1_TX;I2C0_SDA;PWM2_A,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP21,ok,GPIO;PWM;SPI0_CS;UART1_RX;I2C0_SCL;PWM2_B,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP22,ok,GPIO;PWM;SPI0_SCK;UART1_CTS;I2C1_SDA;PWM3_A,"Logica 3.3V, non tollera 5V",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP26,ok,GPIO;PWM;ADC;ADC0;SPI1_SCK;UART1_CTS;I2C1_SDA;PWM5_A,"Logica 3.3V, non tollera 5V; pin ADC",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP27,ok,GPIO;PWM;ADC;ADC1;SPI1_MOSI;UART1_RTS;I2C1_SCL;PWM5_B,"Logica 3.3V, non tollera 5V; pin ADC",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1
+rp2040,GP28,ok,GPIO;PWM;ADC;ADC2;SPI1_MISO;UART0_TX;I2C0_SDA;PWM6_A,"Logica 3.3V, non tollera 5V; pin ADC",RP2040 Datasheet tab. 280 (2.19.2 Function Select); Pico Datasheet fig. 2 e cap. 2.1

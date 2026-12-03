@@ -41,7 +41,11 @@ Progetto scolastico (GPOI). Sito web statico in cui l'utente sceglie un microcon
 - `pinout_schede.csv`: id_scheda, posizione, fila, pin, etichetta. Disposizione vera dei pin delle schede che stanno sulla breadboard (ESP32 DevKit V1 30 pin, Pico), vista dall'alto con USB/antenna a sinistra: `posizione` = colonna (1 = lato USB/antenna), `fila` = riga della breadboard (b-e in alto, f-i in basso), `pin` = id in mcu_capabilities.csv (vuoto per i pin non collegabili come EN, RUN, VSYS). Le schede senza righe qui (Uno) stanno accanto alla breadboard. Solo i pin elencati qui esistono sulla scheda (es. niente GPIO0 e GPIO6-11 sul DevKit a 30 pin). Dati scritti a mano: da verificare al passo 7.
 - `accessori.csv`: id_componente, nome_pin, etichetta, spiegazione, quando (`sempre` / `logica_alta` = solo se il componente lavora a una tensione più alta della scheda). Resistenze e partitori mostrati sulla breadboard e nel riquadro "Componenti aggiuntivi".
 
-I dati dei CSV sono stati scritti a mano da conoscenza generale, non da datasheet: vanno verificati prima di considerarli definitivi, soprattutto la tabella delle funzioni del Pico e i pin di strapping dell'ESP32.
+Verifica sulle fonti ufficiali (passo 7, colonna `fonte` in `mcu_capabilities.csv` e `pinout_schede.csv`):
+- **Pico**: funzioni dei GP (SPI/UART/I2C/PWM) identiche alla tab. 280 del datasheet RP2040; disposizione dei pin identica alla fig. 2 del Pico Datasheet.
+- **ESP32**: canali ADC1/ADC2, touch, DAC, pin della flash (6-11), UART, VSPI/HSPI, pin solo input (34-39) e pin di strapping (0, 2, 5, 12, 15) verificati sull'ESP32 Series Datasheet v5.3. I pin I2C 21/22 sono quelli predefiniti del core Arduino-ESP32. La disposizione dei pin del DevKit V1 a 30 pin NON è verificabile su una fonte ufficiale (scheda DOIT, non Espressif).
+- **Uno**: PWM, SPI, I2C, interrupt e LED verificati su datasheet A000066 e `pins_arduino.h` del core AVR ufficiale. Il limite di ~50 mA del pin 3V3 non è nel datasheet ufficiale.
+- I CSV dei componenti (sensori, display...) restano scritti a mano: da verificare sul datasheet del modulo usato.
 
 ## Stato attuale
 - Scritti ma mai provati in un browser: collegamento dei CSV (`data.js`, `pins.js`, `rules.js`). Sono stati testati solo in Node.

@@ -1,71 +1,71 @@
-id_scheda,posizione,fila,pin,etichetta
-esp32_devkit,1,b,23,D23
-esp32_devkit,2,b,22,D22
-esp32_devkit,3,b,1,TX0
-esp32_devkit,4,b,3,RX0
-esp32_devkit,5,b,21,D21
-esp32_devkit,6,b,19,D19
-esp32_devkit,7,b,18,D18
-esp32_devkit,8,b,5,D5
-esp32_devkit,9,b,17,TX2
-esp32_devkit,10,b,16,RX2
-esp32_devkit,11,b,4,D4
-esp32_devkit,12,b,2,D2
-esp32_devkit,13,b,15,D15
-esp32_devkit,14,b,GND,GND
-esp32_devkit,15,b,3V3,3V3
-esp32_devkit,1,i,,EN
-esp32_devkit,2,i,36,VP
-esp32_devkit,3,i,39,VN
-esp32_devkit,4,i,34,D34
-esp32_devkit,5,i,35,D35
-esp32_devkit,6,i,32,D32
-esp32_devkit,7,i,33,D33
-esp32_devkit,8,i,25,D25
-esp32_devkit,9,i,26,D26
-esp32_devkit,10,i,27,D27
-esp32_devkit,11,i,14,D14
-esp32_devkit,12,i,12,D12
-esp32_devkit,13,i,13,D13
-esp32_devkit,14,i,GND,GND
-esp32_devkit,15,i,5V,VIN
-pico,1,c,VBUS,VBUS
-pico,2,c,,VSYS
-pico,3,c,GND,GND
-pico,4,c,,3V3_EN
-pico,5,c,3V3,3V3(OUT)
-pico,6,c,,ADC_VREF
-pico,7,c,GP28,GP28
-pico,8,c,,AGND
-pico,9,c,GP27,GP27
-pico,10,c,GP26,GP26
-pico,11,c,,RUN
-pico,12,c,GP22,GP22
-pico,13,c,GND,GND
-pico,14,c,GP21,GP21
-pico,15,c,GP20,GP20
-pico,16,c,GP19,GP19
-pico,17,c,GP18,GP18
-pico,18,c,GND,GND
-pico,19,c,GP17,GP17
-pico,20,c,GP16,GP16
-pico,1,h,GP0,GP0
-pico,2,h,GP1,GP1
-pico,3,h,GND,GND
-pico,4,h,GP2,GP2
-pico,5,h,GP3,GP3
-pico,6,h,GP4,GP4
-pico,7,h,GP5,GP5
-pico,8,h,GND,GND
-pico,9,h,GP6,GP6
-pico,10,h,GP7,GP7
-pico,11,h,GP8,GP8
-pico,12,h,GP9,GP9
-pico,13,h,GND,GND
-pico,14,h,GP10,GP10
-pico,15,h,GP11,GP11
-pico,16,h,GP12,GP12
-pico,17,h,GP13,GP13
-pico,18,h,GND,GND
-pico,19,h,GP14,GP14
-pico,20,h,GP15,GP15
+id_scheda,posizione,fila,pin,etichetta,fonte
+esp32_devkit,1,b,23,D23,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,2,b,22,D22,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,3,b,1,TX0,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,4,b,3,RX0,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,5,b,21,D21,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,6,b,19,D19,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,7,b,18,D18,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,8,b,5,D5,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,9,b,17,TX2,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,10,b,16,RX2,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,11,b,4,D4,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,12,b,2,D2,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,13,b,15,D15,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,14,b,GND,GND,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,15,b,3V3,3V3,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,1,i,,EN,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,2,i,36,VP,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,3,i,39,VN,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,4,i,34,D34,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,5,i,35,D35,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,6,i,32,D32,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,7,i,33,D33,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,8,i,25,D25,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,9,i,26,D26,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,10,i,27,D27,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,11,i,14,D14,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,12,i,12,D12,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,13,i,13,D13,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,14,i,GND,GND,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+esp32_devkit,15,i,5V,VIN,"non verificabile su fonte ufficiale: il DevKit V1 a 30 pin è una scheda DOIT, non Espressif"
+pico,1,c,VBUS,VBUS,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,2,c,,VSYS,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,3,c,GND,GND,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,4,c,,3V3_EN,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,5,c,3V3,3V3(OUT),Pico Datasheet fig. 2 (pinout della Rev3)
+pico,6,c,,ADC_VREF,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,7,c,GP28,GP28,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,8,c,,AGND,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,9,c,GP27,GP27,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,10,c,GP26,GP26,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,11,c,,RUN,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,12,c,GP22,GP22,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,13,c,GND,GND,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,14,c,GP21,GP21,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,15,c,GP20,GP20,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,16,c,GP19,GP19,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,17,c,GP18,GP18,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,18,c,GND,GND,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,19,c,GP17,GP17,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,20,c,GP16,GP16,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,1,h,GP0,GP0,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,2,h,GP1,GP1,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,3,h,GND,GND,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,4,h,GP2,GP2,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,5,h,GP3,GP3,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,6,h,GP4,GP4,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,7,h,GP5,GP5,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,8,h,GND,GND,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,9,h,GP6,GP6,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,10,h,GP7,GP7,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,11,h,GP8,GP8,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,12,h,GP9,GP9,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,13,h,GND,GND,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,14,h,GP10,GP10,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,15,h,GP11,GP11,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,16,h,GP12,GP12,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,17,h,GP13,GP13,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,18,h,GND,GND,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,19,h,GP14,GP14,Pico Datasheet fig. 2 (pinout della Rev3)
+pico,20,h,GP15,GP15,Pico Datasheet fig. 2 (pinout della Rev3)
