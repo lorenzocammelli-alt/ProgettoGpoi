@@ -29,6 +29,7 @@ Progetto scolastico (GPOI). Sito web statico in cui l'utente sceglie un microcon
 - `js/wires.js`: elenco dei fili (nessuna grafica)
 - `js/breadboard.js`: disegno SVG della breadboard (scheda a sinistra, componenti inseriti, linee di alimentazione) e collegamento manuale (clic su un pin, poi sull'altro)
 - `js/autoconnect.js`: `calcolaCollegamenti(scelti, dati, problemi)` sceglie da solo i pin (pulsante "Collega automaticamente")
+- `tools/`: `valida_csv.py` (controllo dei CSV, da lanciare dopo ogni modifica ai dati) e `importa_fritzing.py` / `importa_kicad.py` (import in `tools/importati/`, da rivedere a mano). Vedi `tools/README.md`
 - `tests/`: test end to end con Playwright (`python tests/test_collegamenti.py`, `python tests/test_autoconnect.py`)
 
 ## Dati (cartella `data/`)
