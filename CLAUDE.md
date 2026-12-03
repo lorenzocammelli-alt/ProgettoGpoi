@@ -39,5 +39,6 @@ I dati dei CSV sono stati scritti a mano da conoscenza generale, non da datashee
 
 ## Stato attuale
 - Scritti ma mai provati in un browser: collegamento dei CSV (`data.js`, `pins.js`, `rules.js`). Sono stati testati solo in Node.
-- **Bug aperto**: la barra di ricerca resta disabilitata (non si può scrivere né cliccare) dopo l'ultimo aggiornamento che ha collegato i nuovi CSV. Causa non ancora trovata: sospetto un errore JavaScript all'avvio o un errore di caricamento/coerenza dei CSV.
+- **Bug risolto (ricerca disabilitata)**: con il server locale i moduli e i CSV non danno errori. La barra restava disabilitata senza spiegazioni aprendo `index.html` con doppio clic (`file://`): il browser blocca i moduli JS per CORS. Ora `index.html` lo segnala nel riquadro rosso. Se manca Internet, PapaParse (CDN) non si carica e il riquadro rosso lo dice.
+- Su Windows il server si avvia anche con `python -m http.server 8000` (o `py -m http.server 8000` se è installato il launcher `py`).
 - Da fare: vedi `PIANO.md`.

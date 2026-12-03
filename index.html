@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BreadboardHelper</title>
   <link rel="stylesheet" href="style.css">
+  <!-- Favicon vuota: evita l'errore 404 di favicon.ico nella console -->
+  <link rel="icon" href="data:,">
   <!-- PapaParse (lettura CSV) da CDN: caricato prima dei moduli -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" defer></script>
   <script type="module" src="js/main.js"></script>
@@ -58,5 +60,17 @@
 
   <!-- Annunci per gli screen reader -->
   <div id="status" class="sr-only" aria-live="polite"></div>
+
+  <!-- Script normale (non modulo): funziona anche aprendo il file con doppio clic.
+       Con file:// il browser blocca i moduli JS, quindi la ricerca resterebbe disabilitata senza spiegazioni. -->
+  <script>
+    if (location.protocol === 'file:') {
+      const box = document.getElementById('data-error');
+      box.innerHTML = '<strong>Il sito va aperto da un server locale.</strong> ' +
+        'Aprendo index.html con doppio clic il browser blocca i file JavaScript e la ricerca resta disabilitata. ' +
+        'Dalla cartella del progetto esegui <code>python -m http.server 8000</code> e apri http://localhost:8000';
+      box.hidden = false;
+    }
+  </script>
 </body>
 </html>
