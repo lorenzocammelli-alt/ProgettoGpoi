@@ -14,7 +14,12 @@ import http.server
 import pathlib
 import threading
 
+import sys
+
 from playwright.sync_api import sync_playwright
+
+# Il terminale di Windows non sempre stampa le lettere accentate
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 CARTELLA = pathlib.Path(__file__).resolve().parent.parent
 
@@ -98,6 +103,20 @@ def main():
     with sync_playwright() as p:
         browser = apri_browser(p)
         sito = Sito(browser.new_page(), url)
+        # Collegamento solo da tastiera: focus sul pin e Invio
+        try:
+            sito.ricarica()
+            sito.aggiungi("esp32", ESP32)
+            sito.aggiungi("bme280", BME)
+            for pin in [(ESP32, "GPIO21"), (BME, "SDA")]:
+                sito.p.locator(f'g.bb-pin[aria-label="{pin[0]}, pin {pin[1]}"]').focus()
+                sito.p.keyboard.press("Enter")
+            assert sito.messaggio()[0] == "ok" and sito.numero_fili() == (1, 1), f"esito {sito.messaggio()}"
+            print("OK      collegamento da tastiera (focus + Invio)")
+        except AssertionError as e:
+            falliti += 1
+            print(f"FALLITO collegamento da tastiera: {e}")
+
         for descrizione, componenti, pin_mcu, pin_comp, atteso in CASI:
             try:
                 sito.ricarica()
@@ -120,7 +139,7 @@ def main():
     if sito.errori_console:
         falliti += 1
         print("FALLITO errori in console:", *sito.errori_console, sep="\n  ")
-    print(f"\n{len(CASI) - falliti if falliti <= len(CASI) else 0} test superati, {falliti} falliti.")
+    print(f"\n{len(CASI) + 1 - falliti} test superati, {falliti} falliti.")
     raise SystemExit(1 if falliti else 0)
 
 

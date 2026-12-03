@@ -13,8 +13,9 @@
 //     la scheda alimenta le linee con un filo solo per linea.
 
 import { getSelectedComponents, perCambio } from './state.js';
-import { pinsDi } from './pins.js';
+import { pinsDi, etichettaMcu } from './pins.js';
 import { valuta } from './rules.js';
+import { accessoriDi } from './accessori.js';
 import { getCollegamenti, aggiungiFilo, rimuoviFilo, potaFili, perCambioFili } from './wires.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -64,6 +65,7 @@ export function avviaBreadboard({ dati }) {
   let tuttiPin = [];          // tutti i pin disegnati
   let selezionato = null;     // pin attualmente selezionato
   const nomi = new Map();     // id componente -> nome
+  const chip = new Map();     // id microcontrollore -> chip (per le etichette GPIO21, D13...)
 
   const messaggio = (testo, livello = 'info') => {
     hint.textContent = testo;
@@ -242,7 +244,7 @@ export function avviaBreadboard({ dati }) {
   // ---------- Disegno completo ----------
   function disegna() {
     const scelti = getSelectedComponents();
-    scelti.forEach((c) => nomi.set(c.id, c.nome));
+    scelti.forEach((c) => { nomi.set(c.id, c.nome); chip.set(c.id, c.chip); });
     selezionato = null;
     svg.replaceChildren();
     tuttiPin = [];
@@ -285,7 +287,7 @@ export function avviaBreadboard({ dati }) {
       svg.append(ponte, s('circle', { cx: rx, cy: ry, r: 4, class: 'bb-punta' }));
     });
 
-    const accessori = accessoriDi(scelti, ctx.mcu);
+    const accessori = accessoriDi(scelti, dati);
     conPercorso.forEach(({ f, a, b, d, linea }) => {
       const filo = s('path', {
         d, class: 'bb-filo' + (f.livello === 'avviso' ? ' avviso' : ''), stroke: colore(b.tipo),
@@ -341,17 +343,6 @@ export function avviaBreadboard({ dati }) {
     return g;
   }
 
-  // Accessori necessari per i componenti scelti (da accessori.csv)
-  function accessoriDi(scelti, mcu) {
-    const ids = new Set(scelti.map((c) => c.id));
-    return dati.accessori.filter((r) => {
-      if (!ids.has(r.id_componente)) return false;
-      if (r.quando !== 'logica_alta') return true;
-      const comp = scelti.find((c) => c.id === r.id_componente);
-      return mcu && comp.logica_v && mcu.logica_v && comp.logica_v > mcu.logica_v;
-    });
-  }
-
   // Legenda dei colori e riquadro dei componenti aggiuntivi
   function disegnaSotto(scelti, accessori) {
     sotto.replaceChildren();
@@ -397,7 +388,7 @@ export function avviaBreadboard({ dati }) {
     elencoVuoto.hidden = fili.length > 0;
     elenco.replaceChildren(...fili.map((f) => {
       const [ca, pa] = f.mcu.split(':'), [cb, pb] = f.comp.split(':');
-      const testo = `${nomi.get(ca)} · ${pa} → ${nomi.get(cb)} · ${pb}`;
+      const testo = `${nomi.get(ca)} · ${etichettaMcu(chip.get(ca), pa)} → ${nomi.get(cb)} · ${pb}`;
       const li = document.createElement('li');
       li.dataset.livello = f.livello;
       const t = document.createElement('span');

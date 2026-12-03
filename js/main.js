@@ -4,7 +4,8 @@ import { dati, caricaDati } from './data.js';
 import { indicizza, creaAutocompletamento, nomeCategoria } from './search.js';
 import { avviaBreadboard } from './breadboard.js';
 import { calcolaCollegamenti } from './autoconnect.js';
-import { setCollegamenti } from './wires.js';
+import { setCollegamenti, getCollegamenti, perCambioFili } from './wires.js';
+import { testoCollegamenti, scaricaTesto } from './export.js';
 import {
   aggiungiComponente, rimuoviComponente, isSelezionato,
   getSelectedComponents, perCambio,
@@ -108,6 +109,20 @@ async function avvia() {
   bottoneAuto.addEventListener('click', collegaAutomaticamente);
   perCambio(aggiornaBottoneAuto);
   aggiornaBottoneAuto(getSelectedComponents());
+
+  // Pulsanti "Esporta" e "Stampa": attivi solo se c'è almeno un collegamento
+  const bottoneEsporta = document.getElementById('export-btn');
+  const bottoneStampa = document.getElementById('print-btn');
+  const aggiornaAzioni = () => {
+    bottoneEsporta.disabled = bottoneStampa.disabled = getCollegamenti().length === 0;
+  };
+  perCambioFili(aggiornaAzioni);
+  aggiornaAzioni();
+  bottoneEsporta.addEventListener('click', () => {
+    scaricaTesto(testoCollegamenti(getSelectedComponents(), getCollegamenti(), dati), 'collegamenti-breadboard.txt');
+    annuncia('Elenco dei collegamenti scaricato');
+  });
+  bottoneStampa.addEventListener('click', () => window.print());
 }
 
 // ---------- Collegamento automatico ----------

@@ -4,9 +4,13 @@ Uso, dalla cartella del progetto:
     python tests/test_autoconnect.py
 """
 
+import sys
+
 from playwright.sync_api import sync_playwright
 
 from test_collegamenti import Sito, apri_browser, avvia_server
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # Pin che più componenti possono condividere sulla scheda
 CONDIVISI = {"gnd", "vcc", "sda", "scl"}
