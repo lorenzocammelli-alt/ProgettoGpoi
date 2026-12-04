@@ -58,7 +58,7 @@ export function valuta(pm, pc, mcu, comp) {
   // Da qui: pin di segnale. Si raccolgono gli avvisi.
   const avvisi = [];
   if (pm.stato === 'attenzione') avvisi.push(aggiungiNota(`${pm.label} va usato con cautela.`, pm.nota));
-  if (pc.tipo === 'gpio_analog_in' && mcu.chip === 'esp32' && pm.funzioni.some((f) => f.startsWith('ADC2_'))) {
+  if (pc.tipo === 'gpio_analog_in' && mcu.chip.startsWith('esp32') && pm.funzioni.some((f) => f.startsWith('ADC2_'))) {
     avvisi.push(`${pm.label} usa l'ADC2, che non funziona con il WiFi attivo: meglio un pin ADC1.`);
   }
 

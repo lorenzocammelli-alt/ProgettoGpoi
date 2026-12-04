@@ -53,8 +53,8 @@ hmc5883l,HMC5883L (modulo GY-271) bussola,sensore,3.3,5,3.3,I2C,,Molti moduli GY
 qmc5883l,QMC5883L (modulo GY-271) bussola,sensore,3.3,5,3.3,I2C,,Sostituto del HMC5883L: serve una libreria diversa,0x0D,
 ina219,INA219 (modulo) misura di corrente e tensione,sensore,3,5.5,3.3,I2C,,Il carico si collega tra VIN+ e VIN-,0x40|0x41|0x44|0x45,
 acs712,ACS712 (modulo) sensore di corrente,sensore,5,5,5,ADC,,Uscita analogica centrata a 2.5 V,,
-vl53l0x,VL53L0X (modulo) sensore di distanza laser,sensore,3.3,5,3.3,I2C,,Fino a circa 2 m,0x29,
-vl53l1x,VL53L1X (modulo) sensore di distanza laser,sensore,3.3,5,3.3,I2C,,Fino a circa 4 m,0x29,
+vl53l0x,VL53L0X (modulo) sensore ToF di distanza laser,sensore,3.3,5,3.3,I2C,,Fino a circa 2 m,0x29,
+vl53l1x,VL53L1X (modulo) sensore ToF di distanza laser,sensore,3.3,5,3.3,I2C,,Fino a circa 4 m,0x29,
 max30102,MAX30102 (modulo) battito cardiaco e ossigeno,sensore,3.3,5,3.3,I2C,,Alcuni moduli hanno problemi di pull-up a 1.8 V: verificare,0x57,
 pulse_sensor,Sensore di battito cardiaco analogico (Pulse Sensor),sensore,3.3,5,,ADC,,Uscita analogica,,
 hx711,HX711 amplificatore per cella di carico,sensore,2.6,5.5,3.3,GPIO,,Per bilance; la cella si collega a E+ E- A+ A-,,
@@ -122,3 +122,17 @@ esp32_devkitc,ESP32-DevKitC V4 (38 pin),microcontrollore,3.3,3.3,3.3,GPIO;I2C;SP
 arduino_nano,Arduino Nano (ATmega328P),microcontrollore,5,5,5,GPIO;I2C;SPI;UART;ADC;PWM,nano,"Come l'Uno, con due ingressi solo analogici in più (A6, A7)",,
 pico_w,"Raspberry Pi Pico W (RP2040, WiFi)",microcontrollore,3.3,3.3,3.3,GPIO;I2C;SPI;UART;ADC;PWM,rp2040,"Come il Pico, con WiFi; LED collegato al chip WiFi",,
 nodemcu,NodeMCU ESP8266 (v2/v3),microcontrollore,3.3,3.3,3.3,GPIO;I2C;SPI;UART;ADC;PWM,esp8266,"WiFi; un solo ingresso analogico (A0, max 3.3 V sulla scheda)",,
+tcs34725,TCS34725 (modulo) sensore di colore RGB,sensore,3.3,5,3.3,I2C,,"Misura rosso, verde, blu e luce; LED bianco sul modulo",0x29,
+tcs3200,TCS3200 / TCS230 (modulo) sensore di colore,sensore,2.7,5.5,3.3,GPIO,,Uscita a frequenza: si misura con pulseIn(); S0-S3 scelgono scala e filtro,,fuori
+apds9960,"APDS-9960 (modulo) sensore di colore, prossimità e gesti",sensore,2.4,3.6,3.3,I2C,,Solo 3.3 V: a 5 V si danneggia,0x39,
+vl6180x,VL6180X (modulo) sensore ToF di distanza fino a 20 cm,sensore,3.3,5,3.3,I2C,,Tempo di volo a corto raggio; misura anche la luce,0x29,
+vl53l4cd,VL53L4CD (modulo) sensore ToF di distanza fino a 1.3 m,sensore,3.3,5,3.3,I2C,,"Tempo di volo, molto preciso a corta distanza",0x29,
+tf_luna,TF-Luna LiDAR ToF fino a 8 m (seriale),sensore,3.7,5.2,3.3,UART,,"Cavo a 6 fili; seriale a 115200 baud. CFG libero = seriale, a GND = I2C",,fuori
+tfmini_s,TFmini-S LiDAR ToF fino a 12 m (seriale),sensore,4.5,5.5,3.3,UART,,Cavo a 4 fili; seriale a 115200 baud,,fuori
+pico2,Raspberry Pi Pico 2 (RP2350),microcontrollore,3.3,3.3,3.3,GPIO;I2C;SPI;UART;ADC;PWM,rp2350,"Stessi pin del Pico, chip più veloce. Errata E9 (RP2350 rev. A2): con il pull-down interno un ingresso può restare alto, per i pulsanti usare il pull-up",,
+pico2_w,"Raspberry Pi Pico 2 W (RP2350, WiFi)",microcontrollore,3.3,3.3,3.3,GPIO;I2C;SPI;UART;ADC;PWM,rp2350,"Come il Pico 2, con WiFi; LED collegato al chip WiFi",,
+esp32s3_devkitc,"ESP32-S3-DevKitC-1 (44 pin, N8R8)",microcontrollore,3.3,3.3,3.3,GPIO;I2C;SPI;UART;ADC;PWM,esp32s3,Scheda ufficiale Espressif con USB nativo; GPIO35-37 usati dalla PSRAM. È larga: sulla breadboard lascia pochi fori liberi,,
+xiao_esp32c3,Seeed XIAO ESP32C3,microcontrollore,3.3,3.3,3.3,GPIO;I2C;SPI;UART;ADC;PWM,esp32c3,"Piccolissima (21 x 18 mm), WiFi e Bluetooth LE. Logica 3.3 V",,
+d1_mini,Wemos D1 mini (ESP8266),microcontrollore,3.3,3.3,3.3,GPIO;I2C;SPI;UART;ADC;PWM,esp8266,Versione piccola del NodeMCU; ingresso analogico A0 fino a 3.2 V,,
+arduino_nano_every,Arduino Nano Every (ATmega4809),microcontrollore,5,5,5,GPIO;I2C;SPI;UART;ADC;PWM,nanoevery,"Stessa forma del Nano, più memoria; A6 e A7 funzionano anche come pin digitali",,
+arduino_leonardo,Arduino Leonardo (ATmega32U4),microcontrollore,5,5,5,GPIO;I2C;UART;ADC;PWM,leonardo,Stessa forma dell'Uno. I2C su D2/D3; l'SPI è solo sul connettore ICSP (non disegnato),,

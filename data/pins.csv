@@ -612,3 +612,46 @@ tca9548a,GND,gnd,
 tca9548a,SDA,sda,
 tca9548a,SCL,scl,
 tca9548a,RST,passivo,Opzionale
+tcs34725,VIN,vcc,3.3-5 V
+tcs34725,GND,gnd,
+tcs34725,3V3,nc,Uscita 3.3 V del regolatore: non collegare
+tcs34725,SCL,scl,
+tcs34725,SDA,sda,
+tcs34725,INT,passivo,Opzionale: interrupt
+tcs34725,LED,passivo,A GND spegne il LED bianco; libero = acceso
+tcs3200,S0,gpio_out,Scala della frequenza (con S1)
+tcs3200,S1,gpio_out,Scala della frequenza (con S0)
+tcs3200,OE,passivo,A GND = uscita attiva (su molti moduli è già a GND)
+tcs3200,GND,gnd,
+tcs3200,VCC,vcc,2.7-5.5 V
+tcs3200,OUT,gpio_in,Onda quadra: la frequenza dipende dal colore
+tcs3200,S2,gpio_out,Filtro del colore (con S3)
+tcs3200,S3,gpio_out,Filtro del colore (con S2)
+apds9960,VL,nc,Alimentazione dei LED IR: con il ponticello PS chiuso lasciare libero
+apds9960,GND,gnd,
+apds9960,VCC,vcc,Solo 3.3 V
+apds9960,SDA,sda,
+apds9960,SCL,scl,
+apds9960,INT,passivo,Opzionale: interrupt (gesti)
+vl6180x,VIN,vcc,
+vl6180x,GND,gnd,
+vl6180x,SCL,scl,
+vl6180x,SDA,sda,
+vl6180x,GPIO1,passivo,Opzionale: interrupt
+vl6180x,XSHUT,passivo,Opzionale: spegne il sensore
+vl53l4cd,VIN,vcc,
+vl53l4cd,GND,gnd,
+vl53l4cd,SDA,sda,
+vl53l4cd,SCL,scl,
+vl53l4cd,XSHUT,passivo,Opzionale: spegne il sensore
+vl53l4cd,GPIO1,passivo,Opzionale: interrupt
+tf_luna,+5V,vcc,Filo 1
+tf_luna,RXD,gpio_out,Riceve dalla scheda: va al TX della scheda
+tf_luna,TXD,gpio_in,Trasmette alla scheda: va al RX della scheda (livello 3.3 V)
+tf_luna,GND,gnd,
+tf_luna,CFG,nc,Libero = seriale; a GND = I2C
+tf_luna,MUX,nc,Uscita di stato: non usata
+tfmini_s,+5V,vcc,Filo rosso
+tfmini_s,RXD,gpio_out,Riceve dalla scheda: va al TX della scheda
+tfmini_s,TXD,gpio_in,Trasmette alla scheda: va al RX della scheda (livello 3.3 V)
+tfmini_s,GND,gnd,Filo nero

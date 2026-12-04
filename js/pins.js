@@ -10,7 +10,7 @@
 // Nome mostrato sulla breadboard: sulle schede i pin numerici diventano GPIO21, D13...
 export function etichettaMcu(chip, pin) {
   if (!/^\d+$/.test(pin)) return pin;          // 3V3, GND, A4, GP16...
-  return ['uno', 'nano'].includes(chip) ? `D${pin}` : `GPIO${pin}`;
+  return ['uno', 'nano', 'nanoevery', 'leonardo'].includes(chip) ? `D${pin}` : `GPIO${pin}`;
 }
 
 function pinMcu(c, dati) {

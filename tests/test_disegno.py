@@ -62,12 +62,31 @@ def test_uno_accanto(sito):
 def test_altre_schede_sulla_breadboard(sito):
     schede = [("devkitc", "ESP32-DevKitC V4 (38 pin)", "GPIO23", 3),
               ("arduino nano", "Arduino Nano (ATmega328P)", "A7", 2),
-              ("nodemcu", "NodeMCU ESP8266 (v2/v3)", "GPIO16", 4)]
+              ("nodemcu", "NodeMCU ESP8266 (v2/v3)", "GPIO16", 4),
+              ("esp32-s3", "ESP32-S3-DevKitC-1 (44 pin, N8R8)", "GPIO8", 4),
+              ("xiao", "Seeed XIAO ESP32C3", "GPIO6", 1),
+              ("d1 mini", "Wemos D1 mini (ESP8266)", "GPIO5", 1),
+              ("nano every", "Arduino Nano Every (ATmega4809)", "A4", 2),
+              ("pico 2 (", "Raspberry Pi Pico 2 (RP2350)", "GP28", 7)]
     for testo, nome, pin, gnd in schede:
         prepara(sito, [(testo, nome)], automatico=False)
         assert sito.p.locator(".bb-scheda").count() == 1, f"{nome} non è sulla breadboard"
         assert sito.pin(nome, pin).count() == 1, f"{nome}: manca {pin}"
         assert sito.pin(nome, "GND").count() == gnd, f"{nome}: attesi {gnd} pin GND"
+
+
+def test_leonardo_accanto(sito):
+    leo = "Arduino Leonardo (ATmega32U4)"
+    prepara(sito, [("leonardo", leo)], automatico=False)
+    assert sito.p.locator(".bb-pcb").count() == 1, "il Leonardo ha i connettori femmina: sta accanto"
+    assert sito.pin(leo, "D2").count() == 1 and sito.pin(leo, "A5").count() == 1
+
+
+def test_tcs34725_e_vl53l0x_stesso_indirizzo(sito):
+    prepara(sito, [("esp32", ESP32), ("tcs34725", "TCS34725 (modulo) sensore di colore RGB"),
+                   ("vl53l0x", "VL53L0X (modulo) sensore ToF di distanza laser")], automatico=False)
+    testo = sito.p.locator(".bb-conflitti").inner_text()
+    assert "TCS34725" in testo and "VL53L0X" in testo, f"manca l'avviso: tutti e due usano 0x29: {testo!r}"
 
 
 def test_servo_fuori_dalla_breadboard(sito):
@@ -134,7 +153,7 @@ def test_pico_w_sulla_breadboard(sito):
 
 TEST = [test_partitore_hc05_su_uno, test_hc05_su_esp32_senza_partitore, test_pico_w_sulla_breadboard,
         test_esp32_sulla_breadboard, test_pico_sulla_breadboard, test_uno_accanto, test_altre_schede_sulla_breadboard,
-        test_servo_fuori_dalla_breadboard, test_driver_a_cavallo_del_canale, test_bus_i2c,
+        test_leonardo_accanto, test_tcs34725_e_vl53l0x_stesso_indirizzo, test_servo_fuori_dalla_breadboard, test_driver_a_cavallo_del_canale, test_bus_i2c,
         test_un_solo_i2c_senza_bus, test_indirizzi_uguali, test_indirizzi_diversi]
 
 

@@ -239,3 +239,219 @@ arduino_uno,21,basso,A2,A2,"Arduino Uno R3: connettori femmina (datasheet A00006
 arduino_uno,22,basso,A3,A3,"Arduino Uno R3: connettori femmina (datasheet A000066 e disegno meccanico); posizione in decimi di pollice dal bordo con l'USB, approssimata"
 arduino_uno,23,basso,A4,A4,"Arduino Uno R3: connettori femmina (datasheet A000066 e disegno meccanico); posizione in decimi di pollice dal bordo con l'USB, approssimata"
 arduino_uno,24,basso,A5,A5,"Arduino Uno R3: connettori femmina (datasheet A000066 e disegno meccanico); posizione in decimi di pollice dal bordo con l'USB, approssimata"
+pico2,1,c,VBUS,VBUS,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,2,c,,VSYS,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,3,c,GND,GND,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,4,c,,3V3_EN,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,5,c,3V3,3V3(OUT),"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,6,c,,ADC_VREF,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,7,c,GP28,GP28,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,8,c,,AGND,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,9,c,GP27,GP27,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,10,c,GP26,GP26,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,11,c,,RUN,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,12,c,GP22,GP22,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,13,c,GND,GND,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,14,c,GP21,GP21,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,15,c,GP20,GP20,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,16,c,GP19,GP19,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,17,c,GP18,GP18,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,18,c,GND,GND,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,19,c,GP17,GP17,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,20,c,GP16,GP16,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,1,h,GP0,GP0,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,2,h,GP1,GP1,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,3,h,GND,GND,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,4,h,GP2,GP2,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,5,h,GP3,GP3,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,6,h,GP4,GP4,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,7,h,GP5,GP5,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,8,h,GND,GND,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,9,h,GP6,GP6,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,10,h,GP7,GP7,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,11,h,GP8,GP8,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,12,h,GP9,GP9,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,13,h,GND,GND,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,14,h,GP10,GP10,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,15,h,GP11,GP11,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,16,h,GP12,GP12,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,17,h,GP13,GP13,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,18,h,GND,GND,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,19,h,GP14,GP14,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2,20,h,GP15,GP15,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,1,c,VBUS,VBUS,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,2,c,,VSYS,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,3,c,GND,GND,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,4,c,,3V3_EN,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,5,c,3V3,3V3(OUT),"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,6,c,,ADC_VREF,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,7,c,GP28,GP28,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,8,c,,AGND,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,9,c,GP27,GP27,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,10,c,GP26,GP26,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,11,c,,RUN,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,12,c,GP22,GP22,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,13,c,GND,GND,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,14,c,GP21,GP21,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,15,c,GP20,GP20,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,16,c,GP19,GP19,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,17,c,GP18,GP18,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,18,c,GND,GND,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,19,c,GP17,GP17,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,20,c,GP16,GP16,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,1,h,GP0,GP0,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,2,h,GP1,GP1,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,3,h,GND,GND,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,4,h,GP2,GP2,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,5,h,GP3,GP3,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,6,h,GP4,GP4,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,7,h,GP5,GP5,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,8,h,GND,GND,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,9,h,GP6,GP6,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,10,h,GP7,GP7,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,11,h,GP8,GP8,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,12,h,GP9,GP9,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,13,h,GND,GND,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,14,h,GP10,GP10,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,15,h,GP11,GP11,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,16,h,GP12,GP12,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,17,h,GP13,GP13,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,18,h,GND,GND,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,19,h,GP14,GP14,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+pico2_w,20,h,GP15,GP15,"Pico 2 Datasheet cap. 3.1 (stessa disposizione del Pico, fig. 2)"
+esp32s3_devkitc,1,b,GND,G,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,2,b,43,TX,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,3,b,44,RX,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,4,b,1,1,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,5,b,2,2,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,6,b,42,42,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,7,b,41,41,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,8,b,40,40,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,9,b,39,39,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,10,b,38,38,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,11,b,37,37,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,12,b,36,36,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,13,b,35,35,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,14,b,0,0,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,15,b,45,45,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,16,b,48,48,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,17,b,47,47,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,18,b,21,21,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,19,b,20,20,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,20,b,19,19,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,21,b,GND,G,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,22,b,GND,G,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,1,i,3V3,3V3,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,2,i,3V3,3V3,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,3,i,,RST,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,4,i,4,4,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,5,i,5,5,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,6,i,6,6,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,7,i,7,7,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,8,i,15,15,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,9,i,16,16,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,10,i,17,17,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,11,i,18,18,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,12,i,8,8,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,13,i,3,3,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,14,i,46,46,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,15,i,9,9,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,16,i,10,10,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,17,i,11,11,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,18,i,12,12,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,19,i,13,13,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,20,i,14,14,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,21,i,5V,5V,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+esp32s3_devkitc,22,i,GND,G,ESP32-S3-DevKitC-1 User Guide v1.1 (Header Block J1/J3). Nella realtà le file distano 1 pollice: qui sono avvicinate di un foro
+xiao_esp32c3,1,d,5V,5V,Seeed Wiki XIAO ESP32C3 (Pin Map); ordine fisico dei pin preso dall'immagine del pinout: da verificare
+xiao_esp32c3,2,d,GND,GND,Seeed Wiki XIAO ESP32C3 (Pin Map); ordine fisico dei pin preso dall'immagine del pinout: da verificare
+xiao_esp32c3,3,d,3V3,3V3,Seeed Wiki XIAO ESP32C3 (Pin Map); ordine fisico dei pin preso dall'immagine del pinout: da verificare
+xiao_esp32c3,4,d,10,D10,Seeed Wiki XIAO ESP32C3 (Pin Map); ordine fisico dei pin preso dall'immagine del pinout: da verificare
+xiao_esp32c3,5,d,9,D9,Seeed Wiki XIAO ESP32C3 (Pin Map); ordine fisico dei pin preso dall'immagine del pinout: da verificare
+xiao_esp32c3,6,d,8,D8,Seeed Wiki XIAO ESP32C3 (Pin Map); ordine fisico dei pin preso dall'immagine del pinout: da verificare
+xiao_esp32c3,7,d,20,D7,Seeed Wiki XIAO ESP32C3 (Pin Map); ordine fisico dei pin preso dall'immagine del pinout: da verificare
+xiao_esp32c3,1,h,2,D0,Seeed Wiki XIAO ESP32C3 (Pin Map); ordine fisico dei pin preso dall'immagine del pinout: da verificare
+xiao_esp32c3,2,h,3,D1,Seeed Wiki XIAO ESP32C3 (Pin Map); ordine fisico dei pin preso dall'immagine del pinout: da verificare
+xiao_esp32c3,3,h,4,D2,Seeed Wiki XIAO ESP32C3 (Pin Map); ordine fisico dei pin preso dall'immagine del pinout: da verificare
+xiao_esp32c3,4,h,5,D3,Seeed Wiki XIAO ESP32C3 (Pin Map); ordine fisico dei pin preso dall'immagine del pinout: da verificare
+xiao_esp32c3,5,h,6,D4,Seeed Wiki XIAO ESP32C3 (Pin Map); ordine fisico dei pin preso dall'immagine del pinout: da verificare
+xiao_esp32c3,6,h,7,D5,Seeed Wiki XIAO ESP32C3 (Pin Map); ordine fisico dei pin preso dall'immagine del pinout: da verificare
+xiao_esp32c3,7,h,21,D6,Seeed Wiki XIAO ESP32C3 (Pin Map); ordine fisico dei pin preso dall'immagine del pinout: da verificare
+d1_mini,1,b,1,TX,wemos.cc D1 mini (la tabella dei pin è solo in immagine): disposizione da verificare
+d1_mini,2,b,3,RX,wemos.cc D1 mini (la tabella dei pin è solo in immagine): disposizione da verificare
+d1_mini,3,b,5,D1,wemos.cc D1 mini (la tabella dei pin è solo in immagine): disposizione da verificare
+d1_mini,4,b,4,D2,wemos.cc D1 mini (la tabella dei pin è solo in immagine): disposizione da verificare
+d1_mini,5,b,0,D3,wemos.cc D1 mini (la tabella dei pin è solo in immagine): disposizione da verificare
+d1_mini,6,b,2,D4,wemos.cc D1 mini (la tabella dei pin è solo in immagine): disposizione da verificare
+d1_mini,7,b,GND,G,wemos.cc D1 mini (la tabella dei pin è solo in immagine): disposizione da verificare
+d1_mini,8,b,VIN,5V,wemos.cc D1 mini (la tabella dei pin è solo in immagine): disposizione da verificare
+d1_mini,1,i,,RST,wemos.cc D1 mini (la tabella dei pin è solo in immagine): disposizione da verificare
+d1_mini,2,i,A0,A0,wemos.cc D1 mini (la tabella dei pin è solo in immagine): disposizione da verificare
+d1_mini,3,i,16,D0,wemos.cc D1 mini (la tabella dei pin è solo in immagine): disposizione da verificare
+d1_mini,4,i,14,D5,wemos.cc D1 mini (la tabella dei pin è solo in immagine): disposizione da verificare
+d1_mini,5,i,12,D6,wemos.cc D1 mini (la tabella dei pin è solo in immagine): disposizione da verificare
+d1_mini,6,i,13,D7,wemos.cc D1 mini (la tabella dei pin è solo in immagine): disposizione da verificare
+d1_mini,7,i,15,D8,wemos.cc D1 mini (la tabella dei pin è solo in immagine): disposizione da verificare
+d1_mini,8,i,3V3,3V3,wemos.cc D1 mini (la tabella dei pin è solo in immagine): disposizione da verificare
+arduino_nano_every,1,d,12,D12,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,2,d,11,D11,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,3,d,10,D10,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,4,d,9,D9,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,5,d,8,D8,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,6,d,7,D7,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,7,d,6,D6,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,8,d,5,D5,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,9,d,4,D4,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,10,d,3,D3,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,11,d,2,D2,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,12,d,GND,GND,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,13,d,,RST,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,14,d,0,RX0,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,15,d,1,TX1,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,1,h,13,D13,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,2,h,3V3,3V3,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,3,h,,AREF,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,4,h,A0,A0,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,5,h,A1,A1,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,6,h,A2,A2,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,7,h,A3,A3,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,8,h,A4,A4,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,9,h,A5,A5,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,10,h,A6,A6,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,11,h,A7,A7,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,12,h,5V,5V,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,13,h,,RST,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,14,h,GND,GND,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_nano_every,15,h,,VIN,stessa disposizione del Nano (pinout ufficiale Nano Every ABX00028): da verificare
+arduino_leonardo,8.4,alto,,SCL,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,9.4,alto,,SDA,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,10.4,alto,,AREF,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,11.4,alto,GND,GND,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,12.4,alto,13,D13,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,13.4,alto,12,D12,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,14.4,alto,11,D11,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,15.4,alto,10,D10,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,16.4,alto,9,D9,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,17.4,alto,8,D8,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,19,alto,7,D7,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,20,alto,6,D6,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,21,alto,5,D5,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,22,alto,4,D4,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,23,alto,3,D3,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,24,alto,2,D2,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,25,alto,1,D1,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,26,alto,0,D0,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,10,basso,,NC,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,11,basso,,IOREF,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,12,basso,,RESET,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,13,basso,3V3,3.3V,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,14,basso,5V,5V,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,15,basso,GND,GND,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,16,basso,GND,GND,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,17,basso,,VIN,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,19,basso,A0,A0,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,20,basso,A1,A1,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,21,basso,A2,A2,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,22,basso,A3,A3,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,23,basso,A4,A4,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
+arduino_leonardo,24,basso,A5,A5,Arduino Leonardo: stessi connettori femmina dell'Uno (posizioni approssimate al decimo di pollice)
