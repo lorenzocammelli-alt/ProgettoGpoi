@@ -5,13 +5,14 @@
 // Come è fatto il disegno:
 //   - la breadboard: righe a-e e f-j (ogni colonna di 5 fori è collegata), canale centrale,
 //     linee di alimentazione (+ e −) sopra e sotto. La linea + in alto porta la tensione logica
-//     della scheda, quella in basso l'altra (3.3 V o 5 V);
+//     della scheda; quella in basso l'altra (3.3 V o 5 V) se a qualche componente serve, se no la stessa;
 //   - le schede che hanno la disposizione dei pin in pinout_schede.csv (ESP32, Pico) stanno SULLA breadboard,
 //     a cavallo del canale, con i pin nell'ordine vero (vista dall'alto, USB/antenna a sinistra);
 //     l'Arduino Uno (connettori femmina, nella breadboard non entra) sta a sinistra, disegnato com'è davvero,
 //     con i pin nei connettori in alto e in basso (fila alto/basso in pinout_schede.csv);
-//   - ogni componente ha una gamba per colonna, nell'ordine vero dell'header: in alto se si alimenta con la
-//     tensione logica della scheda, in basso se gli serve l'altra. I fili arrivano nel foro libero della stessa colonna;
+//   - ogni componente ha una gamba per colonna, nell'ordine vero dell'header. Va nella metà (alta o bassa)
+//     meno piena, così le due metà si riempiono in modo uniforme; la metà con la linea + alla tensione giusta
+//     ha un piccolo vantaggio. I fili arrivano nel foro libero della stessa colonna;
 //   - montaggio "canale" (components.csv): il componente sta a cavallo del canale, come un integrato;
 //   - montaggio "fuori": il componente sta sotto la breadboard con la sua forma (servo, tastierino...) e si
 //     collega con i cavetti ai pin della sua spina;
@@ -109,18 +110,27 @@ export function avviaBreadboard({ dati }) {
   }
 
   // ---------- Layout ----------
-  // Tensione delle due linee +: in alto quella logica della scheda, in basso l'altra
-  function tensioniLinee(mcu) {
+  // Il componente si può alimentare con la tensione v?
+  function accettaTensione(c, v) {
+    const { alim_min_v: min, alim_max_v: max } = c;
+    return !((min != null && v < min) || (max > 0 && v > max));
+  }
+  const haVcc = (c) => pinsDi(c, dati).some((p) => p.tipo === 'vcc');
+
+  // Tensione delle due linee +: in alto quella logica della scheda. In basso l'altra tensione (3.3 o 5 V)
+  // se a qualche componente serve; altrimenti anche in basso la tensione logica, così i componenti
+  // si possono mettere in tutte e due le metà della breadboard.
+  function tensioniLinee(mcu, componenti) {
     const su = mcu?.logica_v ?? 3.3;
-    return { su, giu: su === 5 ? 3.3 : 5 };
+    const altra = su === 5 ? 3.3 : 5;
+    const serveAltra = componenti.some((c) => haVcc(c) && !accettaTensione(c, su));
+    return { su, giu: serveAltra ? altra : su };
   }
 
-  // In basso vanno i componenti che non si possono alimentare con la tensione logica della scheda
-  function metaDi(c, pins, linee) {
-    if (!pins.some((p) => p.tipo === 'vcc')) return 'su';
-    const { alim_min_v: min, alim_max_v: max } = c;
-    const fuori = (min != null && linee.su < min) || (max > 0 && linee.su > max);
-    return fuori ? 'giu' : 'su';
+  // Metà preferita per un componente: quella con la linea + alla tensione giusta (null = vanno bene tutte e due)
+  function metaPreferita(c, pins, linee) {
+    if (!pins.some((p) => p.tipo === 'vcc') || linee.su === linee.giu) return null;
+    return accettaTensione(c, linee.su) ? 'su' : 'giu';
   }
 
   // Scheda sulla breadboard: i pin seguono pinout_schede.csv (posizione = colonna, fila = riga)
@@ -177,7 +187,7 @@ export function avviaBreadboard({ dati }) {
 
   function calcolaLayout(scelti) {
     const mcu = scelti.find((c) => c.categoria === 'microcontrollore');
-    const linee = tensioniLinee(mcu);
+    const linee = tensioniLinee(mcu, scelti.filter((c) => c !== mcu));
     const righePinout = mcu ? dati.pinoutSchede.filter((r) => r.id_scheda === mcu.id) : [];
     const conConnettori = righePinout.some((r) => r.fila === 'alto' || r.fila === 'basso');
     // la breadboard parte più a destra se a sinistra c'è una scheda che non ci entra
@@ -235,7 +245,11 @@ export function avviaBreadboard({ dati }) {
         return;
       }
 
-      const meta = metaDi(c, tutti, linee);
+      // Metà della breadboard: quella meno piena, così le due metà si riempiono in modo uniforme.
+      // La metà con la linea + alla tensione giusta vale 3 colonne di vantaggio (altrimenti VCC arriva con un filo lungo).
+      const preferita = metaPreferita(c, tutti, linee);
+      const costo = (m) => prossima[m] + (preferita && m !== preferita ? 3 : 0);
+      const meta = costo('su') <= costo('giu') ? 'su' : 'giu';
       const colonne = Math.max(tutti.length, Math.ceil(larghezzaNome / P));
       const inizio = prossima[meta];
       const prima = inizio + Math.floor((colonne - tutti.length) / 2);
