@@ -113,6 +113,18 @@ def test_step_down_mp1584(sito):
     assert "Regola" in sito.p.locator(".bb-accessori").inner_text() or "regola" in sito.p.locator(".bb-accessori").inner_text()
 
 
+def test_evidenzia_filo_dall_elenco(sito):
+    prepara(sito, [("esp32", ESP32), ("bme280", BME), ("ssd1306 128x64", OLED)])
+    voce = sito.p.locator("#wire-list .filo-testo", has_text="SDA").first
+    voce.click()
+    assert sito.p.locator(".bb-svg.con-evidenza").count() == 1, "gli altri fili devono sbiadire"
+    assert sito.p.locator("path.bb-filo.evidenziato").count() == 1, "il filo cliccato deve essere evidenziato"
+    assert sito.p.locator("g.bb-pin.evidenziato").count() == 2, "si evidenziano anche i due pin"
+    assert voce.get_attribute("aria-pressed") == "true"
+    voce.click()
+    assert sito.p.locator(".bb-svg .evidenziato").count() == 0, "il secondo clic spegne l'evidenziazione"
+
+
 def test_servo_fuori_dalla_breadboard(sito):
     prepara(sito, [("esp32", ESP32), ("sg90", "Servomotore SG90")])
     tavola = sito.p.locator(".bb-tavola").bounding_box()
@@ -177,7 +189,7 @@ def test_pico_w_sulla_breadboard(sito):
 
 TEST = [test_partitore_hc05_su_uno, test_hc05_su_esp32_senza_partitore, test_pico_w_sulla_breadboard,
         test_esp32_sulla_breadboard, test_pico_sulla_breadboard, test_uno_accanto, test_altre_schede_sulla_breadboard,
-        test_leonardo_accanto, test_due_sensori_uguali, test_step_down_mp1584, test_tcs34725_e_vl53l0x_stesso_indirizzo, test_servo_fuori_dalla_breadboard, test_driver_a_cavallo_del_canale, test_bus_i2c,
+        test_leonardo_accanto, test_evidenzia_filo_dall_elenco, test_due_sensori_uguali, test_step_down_mp1584, test_tcs34725_e_vl53l0x_stesso_indirizzo, test_servo_fuori_dalla_breadboard, test_driver_a_cavallo_del_canale, test_bus_i2c,
         test_un_solo_i2c_senza_bus, test_indirizzi_uguali, test_indirizzi_diversi]
 
 

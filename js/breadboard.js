@@ -91,6 +91,8 @@ export function avviaBreadboard({ dati }) {
 
   let tuttiPin = [];          // tutti i pin cliccabili disegnati
   let selezionato = null;     // pin attualmente selezionato
+  let evidenziato = null;     // id del filo evidenziato dall'elenco dei collegamenti
+  let partiDeiFili = new Map(); // id del filo -> { elementi: [path e punte], pin: [pin della scheda, pin del componente] }
   const nomi = new Map();     // id componente -> nome
   const chip = new Map();     // id microcontrollore -> chip (per le etichette GPIO21, D13...)
 
@@ -547,6 +549,7 @@ export function avviaBreadboard({ dati }) {
     const ponte = s('path', { d, class: 'bb-ponte', stroke: COLORI[tipo] });
     ponte.append(s('title', {}, `${a.label} della scheda → linea ${tipo === 'vcc' ? '+' : '−'}`));
     svg.append(ponte, s('circle', { cx: rx, cy: ry, r: 4, class: 'bb-punta' }));
+    return ponte;
   }
 
   // ---------- Disegno completo ----------
@@ -598,10 +601,12 @@ export function avviaBreadboard({ dati }) {
     const lineeUsate = new Map();
     fili.filter((x) => x.linea && !lineeUsate.has(x.linea))
       .forEach((x) => lineeUsate.set(x.linea, pinScheda(x.f.mcu, x.linea.endsWith('Su') ? 'su' : 'giu')));
-    lineeUsate.forEach((a, linea) => disegnaPonteLinea(a, linea));
+    const pontiLinee = new Map(); // linea -> filo dalla scheda alla linea (si evidenzia insieme ai fili che la usano)
+    lineeUsate.forEach((a, linea) => pontiLinee.set(linea, disegnaPonteLinea(a, linea)));
 
     // 2. Bus I2C: i fili SDA (o SCL) che vanno allo stesso pin della scheda passano dalla colonna del bus
     const fori = {}; // gid del pin del componente -> foro del bus a cui arriva
+    const pontiBus = {}; // gid del pin del componente -> filo dalla scheda alla colonna del bus
     if (ctx.bus) {
       ['sda', 'scl'].forEach((tipo) => {
         const gruppi = new Map();
@@ -617,13 +622,15 @@ export function avviaBreadboard({ dati }) {
         ponte.append(s('title', {}, `${gruppo[0].a.label} della scheda → colonna del bus ${tipo.toUpperCase()}`));
         svg.append(ponte, s('circle', { cx: x, cy: Y.a, r: 4, class: 'bb-punta' }),
           s('text', { x, y: Y.numeri + 3, class: 'bb-numero bb-etichetta-bus' }, tipo.toUpperCase()));
-        gruppo.slice(0, 4).forEach((g, i) => { fori[g.f.comp] = { x, y: Y['bcde'[i]], uscita: 'su' }; });
+        gruppo.slice(0, 4).forEach((g, i) => { fori[g.f.comp] = { x, y: Y['bcde'[i]], uscita: 'su' }; pontiBus[g.f.comp] = ponte; });
       });
     }
 
     // 3. I fili veri (uno per collegamento, cliccabili)
     const accessori = accessoriDi(scelti, dati);
+    partiDeiFili = new Map();
     fili.forEach(({ f, a, b, linea }) => {
+      const n = svg.childNodes.length; // tutto quello che si disegna da qui fa parte di questo filo
       const arrivo = { x: b.x, y: b.arrivo, uscita: b.uscita ?? b.meta };
       let d;
       if (linea) d = ponticello(b.x, b.arrivo, Y[linea], linea.startsWith('piu'));
@@ -640,6 +647,10 @@ export function avviaBreadboard({ dati }) {
       // Resistenza o partitore sul filo
       const acc = accessori.find((r) => `${r.istanza}:${r.nome_pin}` === f.comp);
       if (acc && !linea) svg.append(disegnaAccessorio(b, acc.etichetta));
+      const elementi = [...svg.childNodes].slice(n);
+      const ponte = linea ? pontiLinee.get(linea) : pontiBus[f.comp];
+      if (ponte) elementi.unshift(ponte);
+      partiDeiFili.set(f.id, { elementi, pin: [a, b], filo });
     });
 
     // 4. Pin cliccabili (sopra tutto)
@@ -671,6 +682,42 @@ export function avviaBreadboard({ dati }) {
 
     disegnaSotto(scelti, accessori);
     disegnaElenco();
+    applicaEvidenza();
+  }
+
+  // ---------- Evidenziazione di un filo (clic su un collegamento nell'elenco) ----------
+  // Il filo diventa spesso, con un alone arancione che pulsa; gli altri fili si sbiadiscono.
+  function evidenzia(id) {
+    evidenziato = evidenziato === id ? null : id; // secondo clic sullo stesso collegamento = spegne
+    applicaEvidenza();
+    const parti = partiDeiFili.get(evidenziato);
+    if (!parti) return messaggio(messaggioBase(getSelectedComponents()));
+    mostraFilo(parti.filo);
+    const f = getCollegamenti().find((x) => x.id === evidenziato);
+    messaggio(`${parti.pin[0].label} della scheda → ${parti.pin[1].modello.c.nome} ${parti.pin[1].label}. ${f?.messaggio ?? ''}`, f?.livello);
+  }
+
+  // Porta il filo in vista: la breadboard scorre in orizzontale; la pagina si sposta solo se il filo è fuori schermo
+  function mostraFilo(filo) {
+    const r = filo.getBoundingClientRect(), ra = area.getBoundingClientRect();
+    area.scrollBy({ left: r.left + r.width / 2 - (ra.left + ra.width / 2), behavior: 'smooth' });
+    if (r.bottom < 0 || r.top > window.innerHeight) filo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function applicaEvidenza() {
+    svg.querySelectorAll('.evidenziato').forEach((e) => e.classList.remove('evidenziato'));
+    if (evidenziato && !partiDeiFili.has(evidenziato)) evidenziato = null; // il filo è stato rimosso
+    svg.classList.toggle('con-evidenza', Boolean(evidenziato));
+    elenco.querySelectorAll('li').forEach((li) => {
+      const attivo = li.dataset.filo === evidenziato;
+      li.classList.toggle('attivo', attivo);
+      li.querySelector('.filo-testo')?.setAttribute('aria-pressed', String(attivo));
+    });
+    if (!evidenziato) return;
+    const { elementi, pin } = partiDeiFili.get(evidenziato);
+    // in primo piano: prima i tratti del filo, poi i suoi due pin (che restano cliccabili)
+    elementi.forEach((e) => { e.classList.add('evidenziato'); svg.append(e); });
+    pin.forEach((p) => { p.el.classList.add('evidenziato'); svg.append(p.el); });
   }
 
   // Piccola resistenza disegnata sul filo, vicino al foro d'arrivo
@@ -750,8 +797,14 @@ export function avviaBreadboard({ dati }) {
       const testo = `${nomi.get(ca)} · ${etichettaMcu(chip.get(ca), pa)} → ${nomi.get(cb)} · ${pb}`;
       const li = document.createElement('li');
       li.dataset.livello = f.livello;
-      const t = document.createElement('span');
+      li.dataset.filo = f.id;
+      const t = document.createElement('button'); // clic = evidenzia il filo sulla breadboard
+      t.type = 'button';
+      t.className = 'filo-testo';
       t.textContent = testo;
+      t.title = 'Clicca per evidenziare il filo sulla breadboard';
+      t.setAttribute('aria-pressed', 'false');
+      t.addEventListener('click', () => evidenzia(f.id));
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = '×';
       b.setAttribute('aria-label', `Rimuovi collegamento ${testo}`);
@@ -764,6 +817,7 @@ export function avviaBreadboard({ dati }) {
   // Esc annulla la selezione
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && selezionato) { deseleziona(); messaggio(messaggioBase(getSelectedComponents())); }
+    else if (e.key === 'Escape' && evidenziato) evidenzia(evidenziato);
   });
 
   // A ogni cambio di componenti si tolgono i fili orfani, poi si ridisegna
