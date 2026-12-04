@@ -23,7 +23,7 @@ Progetto scolastico (GPOI). Sito web statico in cui l'utente sceglie un microcon
 - `js/main.js`: avvio, collega i moduli
 - `js/data.js`: carica i CSV in `dati` e controlla che siano coerenti tra loro
 - `js/search.js`: ricerca con autocompletamento
-- `js/state.js`: componenti scelti dall'utente (un solo microcontrollore alla volta)
+- `js/state.js`: componenti scelti dall'utente (un solo microcontrollore alla volta). Lo stesso sensore/modulo si può aggiungere più volte: la copia ha `id` = `tcs34725#2`, `catalogo` = `tcs34725`, `numero` = 2 e nome con "#2"; per leggere pin e accessori dal catalogo si usa `idCatalogo(c)` (`c.catalogo ?? c.id`)
 - `js/pins.js`: costruisce i pin di un componente dai CSV
 - `js/rules.js`: `valuta(pm, pc, mcu, comp)` dice se un pin della scheda e un pin del componente sono compatibili (`ok` / `avviso` / `errore`)
 - `js/wires.js`: elenco dei fili (nessuna grafica)
@@ -50,7 +50,7 @@ Verifica sulle fonti ufficiali (passo 7, colonna `fonte` in `mcu_capabilities.cs
 - **Leonardo** e **Nano Every**: I2C, SPI, PWM e ingressi analogici da `pins_arduino.h` dei core Arduino ufficiali. Sul Leonardo l'SPI è solo sul connettore ICSP (non disegnato), quindi i moduli SPI non si collegano. Sul Nano Every l'I2C sul connettore A4/A5 è da verificare.
 - **Pico 2**: stessa disposizione dei pin del Pico (Pico 2 Datasheet cap. 3.1); le funzioni dei GPIO dell'RP2350 sono assunte uguali all'RP2040 (datasheet RP2350 non letto).
 - **D1 mini**: disposizione da verificare (sul sito Wemos la tabella è solo un'immagine).
-- I CSV dei componenti (sensori, display...) restano scritti a mano: da verificare sul datasheet del modulo usato. Il catalogo ha 123 componenti e 14 schede (le tabelle di Nano ed ESP8266 hanno fonte "da verificare"). Sensori di colore: TCS34725, TCS3200, APDS-9960. Sensori ToF: VL53L0X, VL53L1X, VL53L4CD, VL6180X (tutti I2C a 0x29: uno solo per bus, se non si usa XSHUT) e i LiDAR seriali TF-Luna e TFmini-S.
+- I CSV dei componenti (sensori, display...) restano scritti a mano: da verificare sul datasheet del modulo usato. Il catalogo ha 124 componenti e 14 schede (ultimo aggiunto: step-down MP1584EN, `fuori`, OUT+ come pin vcc a 5 V con l'avviso di regolarlo prima) (le tabelle di Nano ed ESP8266 hanno fonte "da verificare"). Sensori di colore: TCS34725, TCS3200, APDS-9960. Sensori ToF: VL53L0X, VL53L1X, VL53L4CD, VL6180X (tutti I2C a 0x29: uno solo per bus, se non si usa XSHUT) e i LiDAR seriali TF-Luna e TFmini-S.
 
 ## Stato attuale
 - Scritti ma mai provati in un browser: collegamento dei CSV (`data.js`, `pins.js`, `rules.js`). Sono stati testati solo in Node.

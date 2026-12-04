@@ -655,3 +655,7 @@ tfmini_s,+5V,vcc,Filo rosso
 tfmini_s,RXD,gpio_out,Riceve dalla scheda: va al TX della scheda
 tfmini_s,TXD,gpio_in,Trasmette alla scheda: va al RX della scheda (livello 3.3 V)
 tfmini_s,GND,gnd,Filo nero
+mp1584,IN+,nc,"Va al + della batteria (4.5-28 V), non alla scheda"
+mp1584,IN-,gnd,Va al - della batteria e al GND comune
+mp1584,OUT+,vcc,Uscita regolata a 5 V: va al pin 5V/VIN della scheda e alimenta tutto
+mp1584,OUT-,gnd,GND comune

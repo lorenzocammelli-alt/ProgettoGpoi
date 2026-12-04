@@ -20,3 +20,4 @@ acs712,OUT,partitore,OUT arriva fino a 5 V ma la scheda lavora a 3.3 V: partitor
 hall_ky003,S,partitore,S esce a 5 V ma la scheda lavora a 3.3 V: partitore 1 kΩ + 2 kΩ o convertitore di livello.,logica_alta
 a4988,VMOT,100 µF,"Condensatore da 100 µF tra VMOT e GND, vicino al driver.",sempre
 drv8825,VMOT,100 µF,"Condensatore da 100 µF tra VMOT e GND, vicino al driver.",sempre
+mp1584,OUT+,Regola a 5 V,Prima di collegare OUT+ alla scheda regola l'uscita a 5 V con il trimmer e il multimetro (il modulo può uscire fino a 20 V e bruciare la scheda). Con la batteria collegata non alimentare la scheda anche dall'USB.,sempre

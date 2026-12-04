@@ -136,3 +136,4 @@ xiao_esp32c3,Seeed XIAO ESP32C3,microcontrollore,3.3,3.3,3.3,GPIO;I2C;SPI;UART;A
 d1_mini,Wemos D1 mini (ESP8266),microcontrollore,3.3,3.3,3.3,GPIO;I2C;SPI;UART;ADC;PWM,esp8266,Versione piccola del NodeMCU; ingresso analogico A0 fino a 3.2 V,,
 arduino_nano_every,Arduino Nano Every (ATmega4809),microcontrollore,5,5,5,GPIO;I2C;SPI;UART;ADC;PWM,nanoevery,"Stessa forma del Nano, più memoria; A6 e A7 funzionano anche come pin digitali",,
 arduino_leonardo,Arduino Leonardo (ATmega32U4),microcontrollore,5,5,5,GPIO;I2C;UART;ADC;PWM,leonardo,Stessa forma dell'Uno. I2C su D2/D3; l'SPI è solo sul connettore ICSP (non disegnato),,
+mp1584,Modulo step-down MP1584EN (regolabile),modulo,5,5,,Alimentazione,,Abbassa la tensione di una batteria (4.5-28 V) a 5 V per la scheda; fino a 3 A. Uscita regolabile col trimmer,,fuori

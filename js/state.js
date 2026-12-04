@@ -23,9 +23,24 @@ export function isSelezionato(id) {
   return selezionati.some((c) => c.id === id);
 }
 
-// Aggiunge un componente. Ritorna { esito: 'aggiunto' | 'sostituito' | 'duplicato', precedente? }
+// Id del componente nel catalogo (components.csv). Per le copie (es. il secondo TCS34725) è diverso da c.id.
+export const idCatalogo = (c) => c.catalogo ?? c.id;
+
+// Copia numerata di un componente già scelto: il secondo TCS34725 diventa
+// { id: "tcs34725#2", catalogo: "tcs34725", numero: 2, nome: "... #2" }. I suoi pin si leggono dal catalogo.
+function nuovaCopia(componente) {
+  const copie = selezionati.filter((c) => idCatalogo(c) === componente.id);
+  const numero = Math.max(...copie.map((c) => c.numero ?? 1)) + 1;
+  return { ...componente, id: `${componente.id}#${numero}`, catalogo: componente.id, numero, nome: `${componente.nome} #${numero}` };
+}
+
+// Aggiunge un componente. Ritorna { esito: 'aggiunto' | 'sostituito' | 'duplicato', precedente?, aggiunto }
+// Lo stesso sensore (o modulo) si può aggiungere più volte; il microcontrollore no.
 export function aggiungiComponente(componente) {
-  if (isSelezionato(componente.id)) return { esito: 'duplicato' };
+  if (isSelezionato(componente.id)) {
+    if (componente.categoria === 'microcontrollore') return { esito: 'duplicato' };
+    componente = nuovaCopia(componente);
+  }
 
   // Un solo microcontrollore alla volta: il nuovo sostituisce il vecchio
   if (componente.categoria === 'microcontrollore') {
@@ -40,7 +55,7 @@ export function aggiungiComponente(componente) {
 
   selezionati.push(componente);
   notifica();
-  return { esito: 'aggiunto' };
+  return { esito: 'aggiunto', aggiunto: componente };
 }
 
 export function rimuoviComponente(id) {

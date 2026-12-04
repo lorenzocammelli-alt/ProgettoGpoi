@@ -102,7 +102,9 @@ export function creaAutocompletamento({ input, lista, indice, alScegliere, giaSc
       const extra = document.createElement('span');
       extra.className = 'sugg-extra cat';
       extra.dataset.cat = c.categoria;
-      extra.textContent = nomeCategoria(c.categoria) + (giaScelto(c.id) ? ' · già aggiunto' : '');
+      // un sensore già scelto si può aggiungere di nuovo (diventa "#2"); il microcontrollore no
+      const gia = giaScelto(c.id) ? (c.categoria === 'microcontrollore' ? ' · già aggiunto' : ' · già aggiunto: invio per aggiungerne un altro') : '';
+      extra.textContent = nomeCategoria(c.categoria) + gia;
 
       li.append(nome, extra);
       // mousedown (non click) evita che l'input perda il focus prima della scelta

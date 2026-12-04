@@ -62,10 +62,10 @@ function disegnaScelti(scelti) {
 
 // Cosa succede quando l'utente sceglie un suggerimento
 function alScegliere(componente) {
-  const { esito, precedente } = aggiungiComponente(componente);
+  const { esito, precedente, aggiunto } = aggiungiComponente(componente);
   if (esito === 'duplicato') annuncia(`${componente.nome} è già nell'elenco`);
   else if (esito === 'sostituito') annuncia(`${componente.nome} sostituisce ${precedente.nome}`);
-  else annuncia(`${componente.nome} aggiunto`);
+  else annuncia(`${aggiunto.nome} aggiunto`); // per le copie: "... #2 aggiunto"
 }
 
 function mostraErrori(errori) {

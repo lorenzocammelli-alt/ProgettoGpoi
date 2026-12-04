@@ -28,7 +28,7 @@ export function testoCollegamenti(scelti, fili, dati) {
   const accessori = accessoriDi(scelti, dati);
   if (accessori.length) {
     righe.push('Componenti aggiuntivi:');
-    accessori.forEach((r) => righe.push(`  - ${nomeDi(r.id_componente)} ${r.nome_pin}: ${r.spiegazione}`));
+    accessori.forEach((r) => righe.push(`  - ${nomeDi(r.istanza)} ${r.nome_pin}: ${r.spiegazione}`));
     righe.push('');
   }
   const conflitti = conflittiI2C(scelti);

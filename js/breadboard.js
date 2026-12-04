@@ -20,7 +20,7 @@
 //   - con due o più dispositivi I2C si usano due colonne "bus": un filo dalla scheda alla colonna SDA
 //     (e uno alla SCL), poi da lì un filo per ogni dispositivo.
 
-import { getSelectedComponents, perCambio } from './state.js';
+import { getSelectedComponents, perCambio, idCatalogo } from './state.js';
 import { pinsDi, etichettaMcu } from './pins.js';
 import { valuta } from './rules.js';
 import { accessoriDi } from './accessori.js';
@@ -63,8 +63,8 @@ function s(tag, attrs = {}, testo) {
   return e;
 }
 
-// Nome corto per il disegno: "BME280 (modulo)" -> "BME280"
-const nomeCorto = (c) => c.nome.split(' (')[0];
+// Nome corto per il disegno: "BME280 (modulo)" -> "BME280"; le copie hanno il numero: "TCS34725 #2"
+const nomeCorto = (c) => c.nome.split(' (')[0].replace(/ #\d+$/, '') + (c.numero ? ` #${c.numero}` : '');
 
 // Curva tra due punti. "uscita" dice da che parte esce il filo: 'su', 'giu' o 'destra' (pin della scheda a sinistra)
 function curva(a, b) {
@@ -257,12 +257,13 @@ export function avviaBreadboard({ dati }) {
   // la breadboard e si collega con i cavetti. I pin sono in fila sul connettore, in alto.
   // forma: servo, tastierino, striscia LED, display o scheda generica.
   function componenteFuori(c, tutti, x, larghezzaNome) {
-    const forma = c.id.startsWith('servo') ? 'servo'
-      : c.id.startsWith('keypad') ? 'tastierino'
-      : c.id === 'ws2812b' ? 'striscia'
-      : c.id.startsWith('lcd') ? 'display'
+    const id = idCatalogo(c);
+    const forma = id.startsWith('servo') ? 'servo'
+      : id.startsWith('keypad') ? 'tastierino'
+      : id === 'ws2812b' ? 'striscia'
+      : id.startsWith('lcd') ? 'display'
       : 'scheda';
-    const minimi = { servo: 120, tastierino: c.id === 'keypad_4x4' ? 150 : 116, striscia: 170, display: 230, scheda: 120 };
+    const minimi = { servo: 120, tastierino: id === 'keypad_4x4' ? 150 : 116, striscia: 170, display: 230, scheda: 120 };
     const altezze = { servo: 190, tastierino: 190, striscia: 110, display: 120, scheda: 100 };
     const w = Math.max(tutti.length * P + 16, larghezzaNome + 16, minimi[forma]);
     const prima = x + (w - tutti.length * P) / 2 + P / 2;
@@ -466,7 +467,7 @@ export function avviaBreadboard({ dati }) {
     if (m.forma === 'tastierino') {
       // connettore femmina, piattina e tastiera a membrana
       const yTasti = y + 56;
-      const colonne = m.c.id === 'keypad_4x4' ? 4 : 3;
+      const colonne = idCatalogo(m.c) === 'keypad_4x4' ? 4 : 3;
       const tasti = colonne === 4 ? '123A456B789C*0#D' : '123456789*0#';
       g.append(
         s('rect', { x: conn.x, y: y - 2, width: conn.w, height: 20, rx: 2, class: 'bb-spina' }),
@@ -637,7 +638,7 @@ export function avviaBreadboard({ dati }) {
       if (fori[f.comp]) svg.append(s('circle', { cx: fori[f.comp].x, cy: fori[f.comp].y, r: 4, class: 'bb-punta' }));
       if (!linea && !fori[f.comp] && a.inBreadboard) svg.append(s('circle', { cx: a.x, cy: a.arrivo, r: 4, class: 'bb-punta' }));
       // Resistenza o partitore sul filo
-      const acc = accessori.find((r) => `${r.id_componente}:${r.nome_pin}` === f.comp);
+      const acc = accessori.find((r) => `${r.istanza}:${r.nome_pin}` === f.comp);
       if (acc && !linea) svg.append(disegnaAccessorio(b, acc.etichetta));
     });
 
@@ -717,7 +718,7 @@ export function avviaBreadboard({ dati }) {
       accessori.forEach((r) => {
         const li = document.createElement('li');
         const b = document.createElement('strong');
-        b.textContent = `${scelti.find((c) => c.id === r.id_componente).nome} · ${r.nome_pin}: `;
+        b.textContent = `${scelti.find((c) => c.id === r.istanza).nome} · ${r.nome_pin}: `;
         li.append(b, r.spiegazione);
         ul.append(li);
       });

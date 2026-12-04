@@ -89,6 +89,30 @@ def test_tcs34725_e_vl53l0x_stesso_indirizzo(sito):
     assert "TCS34725" in testo and "VL53L0X" in testo, f"manca l'avviso: tutti e due usano 0x29: {testo!r}"
 
 
+def test_due_sensori_uguali(sito):
+    tcs = "TCS34725 (modulo) sensore di colore RGB"
+    prepara(sito, [("esp32", ESP32), ("tcs34725", tcs), ("tcs34725", tcs)])
+    nomi = sito.p.locator("#selected-list .chip-nome").all_text_contents()
+    assert tcs in nomi and f"{tcs} #2" in nomi, f"servono due TCS34725: {nomi}"
+    assert sito.pin(f"{tcs} #2", "SDA").count() == 1, "la copia #2 deve avere i suoi pin"
+    titoli = sito.p.locator("path.bb-filo title").all_text_contents()
+    assert sum(f"{tcs} #2 " in t for t in titoli) == 4, f"la copia #2 deve avere i suoi 4 fili: {titoli}"
+    testo = sito.p.locator(".bb-conflitti").inner_text()
+    assert "TCA9548A" in testo, f"con due sensori a 0x29 serve il multiplexer: {testo!r}"
+    sito.p.click(f'#selected-list button[aria-label="Rimuovi {tcs} #2"]')
+    assert sito.pin(f"{tcs} #2", "SDA").count() == 0 and sito.pin(tcs, "SDA").count() == 1
+
+
+def test_step_down_mp1584(sito):
+    mp = "Modulo step-down MP1584EN (regolabile)"
+    prepara(sito, [("esp32", ESP32), ("mp1584", mp)], automatico=False)
+    sito.collega((ESP32, "3V3"), (mp, "OUT+"))
+    assert sito.messaggio()[0] == "errore", "OUT+ (5 V) non va sul pin 3V3"
+    sito.collega((ESP32, "5V"), (mp, "OUT+"))
+    assert sito.messaggio()[0] == "ok", f"OUT+ va sul pin 5V: {sito.messaggio()}"
+    assert "Regola" in sito.p.locator(".bb-accessori").inner_text() or "regola" in sito.p.locator(".bb-accessori").inner_text()
+
+
 def test_servo_fuori_dalla_breadboard(sito):
     prepara(sito, [("esp32", ESP32), ("sg90", "Servomotore SG90")])
     tavola = sito.p.locator(".bb-tavola").bounding_box()
@@ -153,7 +177,7 @@ def test_pico_w_sulla_breadboard(sito):
 
 TEST = [test_partitore_hc05_su_uno, test_hc05_su_esp32_senza_partitore, test_pico_w_sulla_breadboard,
         test_esp32_sulla_breadboard, test_pico_sulla_breadboard, test_uno_accanto, test_altre_schede_sulla_breadboard,
-        test_leonardo_accanto, test_tcs34725_e_vl53l0x_stesso_indirizzo, test_servo_fuori_dalla_breadboard, test_driver_a_cavallo_del_canale, test_bus_i2c,
+        test_leonardo_accanto, test_due_sensori_uguali, test_step_down_mp1584, test_tcs34725_e_vl53l0x_stesso_indirizzo, test_servo_fuori_dalla_breadboard, test_driver_a_cavallo_del_canale, test_bus_i2c,
         test_un_solo_i2c_senza_bus, test_indirizzi_uguali, test_indirizzi_diversi]
 
 

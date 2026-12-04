@@ -34,7 +34,7 @@ export function pinsDi(c, dati) {
   if (c.categoria === 'microcontrollore') return pinMcu(c, dati);
 
   return dati.pins
-    .filter((r) => r.id_componente === c.id)
+    .filter((r) => r.id_componente === (c.catalogo ?? c.id)) // le copie (es. il secondo TCS34725) usano i pin del catalogo
     .map((r) => ({
       id: r.nome_pin, label: r.nome_pin, tipo: r.tipo,
       tensione: null, funzioni: [], stato: 'ok', nota: r.note,
