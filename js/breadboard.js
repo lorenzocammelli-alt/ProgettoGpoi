@@ -16,7 +16,8 @@
 //   - montaggio "fuori": il componente sta sotto la breadboard con la sua forma (servo, tastierino...) e si
 //     collega con i cavetti ai pin della sua spina;
 //   - i pin di tipo "nc" si disegnano in grigio ma non si possono collegare;
-//   - VCC e GND vanno alle linee di alimentazione con un ponticello corto;
+//   - tutti i fili sono dritti; VCC e GND vanno alle linee di alimentazione con un ponticello verticale;
+//     i fili tra due fori della stessa riga passano su una corsia sopra (o sotto) la breadboard;
 //   - con due o più dispositivi I2C si usano due colonne "bus": un filo dalla scheda alla colonna SDA
 //     (e uno alla SCL), poi da lì un filo per ogni dispositivo.
 
@@ -37,7 +38,7 @@ const BB_Y = 30, BB_H = 362;
 const U = 16;
 const UNO = { x: 20 + 3 * U, w: 27, h: 21 }; // a sinistra resta spazio per USB e presa di alimentazione
 // I componenti che non entrano nella breadboard stanno sotto di essa, a questa altezza
-const Y_FUORI = BB_Y + BB_H + 40;
+const Y_FUORI = BB_Y + BB_H + 70; // sopra restano le corsie dei fili (vedi percorso)
 // La breadboard parte più a destra se a sinistra c'è una scheda fuori dalla breadboard (Uno)
 let BB_X = 240, COL0 = BB_X + 66;             // COL0 = x del primo foro
 const impostaOrigine = (x) => { BB_X = x; COL0 = x + 66; };
@@ -66,12 +67,9 @@ function s(tag, attrs = {}, testo) {
 // Nome corto per il disegno: "BME280 (modulo)" -> "BME280"; le copie hanno il numero: "TCS34725 #2"
 const nomeCorto = (c) => c.nome.split(' (')[0].replace(/ #\d+$/, '') + (c.numero ? ` #${c.numero}` : '');
 
-// Curva tra due punti. "uscita" dice da che parte esce il filo: 'su', 'giu' o 'destra' (pin della scheda a sinistra)
-function curva(a, b) {
-  const k = 40 + Math.abs(b.x - a.x) * 0.12;
-  const controllo = (p) => (p.uscita === 'destra' ? [p.x + 140, p.y] : [p.x, p.uscita === 'su' ? p.y - k : p.y + k]);
-  const [c1, c2] = [controllo(a), controllo(b)];
-  return `M${a.x},${a.y} C${c1} ${c2} ${b.x},${b.y}`;
+// Filo dritto tra due punti (tutti i fili sono segmenti dritti, senza curve)
+function filoDritto(a, b) {
+  return `M${a.x},${a.y} L${b.x},${b.y}`;
 }
 
 export function avviaBreadboard({ dati }) {
@@ -91,6 +89,17 @@ export function avviaBreadboard({ dati }) {
 
   let tuttiPin = [];          // tutti i pin cliccabili disegnati
   let selezionato = null;     // pin attualmente selezionato
+  let corsie = { su: 0, giu: 0 }; // corsie usate sopra e sotto la breadboard (vedi percorso)
+
+  // Percorso di un filo dritto. Se i due fori sono sulla stessa riga (es. scheda e sensore tutti e due nella
+  // riga a) un filo orizzontale coprirebbe gli altri: allora sale dritto fuori dalla breadboard, corre in
+  // orizzontale su una corsia tutta sua e scende dritto. Sono sempre segmenti dritti, senza curve.
+  function percorso(a, b) {
+    if (Math.abs(a.y - b.y) > 1 || Math.abs(a.x - b.x) <= P) return filoDritto(a, b);
+    const su = a.y < BB_Y + BB_H / 2;
+    const y = su ? BB_Y - 8 - corsie.su++ * 6 : BB_Y + BB_H + 8 + corsie.giu++ * 6;
+    return `M${a.x},${a.y} L${a.x},${y} L${b.x},${y} L${b.x},${b.y}`;
+  }
   const nomi = new Map();     // id componente -> nome
   const chip = new Map();     // id microcontrollore -> chip (per le etichette GPIO21, D13...)
 
@@ -443,7 +452,7 @@ export function avviaBreadboard({ dati }) {
       g.append(s('rect', { x: conn.x, y: y - 2, width: conn.w, height: 26, rx: 3, class: 'bb-spina' }));
       [...m.pins, ...m.finti].forEach((p, i) => {
         const xf = xc - (n - 1) * 3 + i * 6; // i fili si avvicinano entrando nel corpo
-        g.append(s('path', { d: `M${p.x},${y + 24} C${p.x},${y + 50} ${xf},${y + 40} ${xf},${yCorpo}`, class: 'bb-cavo', stroke: COLORI_CAVO[p.tipo] ?? '#e07b1a' }));
+        g.append(s('path', { d: `M${p.x},${y + 24} L${xf},${yCorpo}`, class: 'bb-cavo', stroke: COLORI_CAVO[p.tipo] ?? '#e07b1a' }));
       });
       if (m.forma === 'servo') {
         g.append(
@@ -517,10 +526,9 @@ export function avviaBreadboard({ dati }) {
     ? { x: p.x, y: p.arrivo, uscita: p.meta }
     : { x: p.x, y: p.y, uscita: p.uscita ?? 'destra' });
 
-  // Ponticello verticale dal foro libero di una colonna alla linea di alimentazione
-  function ponticello(x, y, ry, piu) {
-    const curva = piu ? 16 : 9;
-    return `M${x},${y} C${x + curva},${y} ${x + curva},${ry} ${x},${ry}`;
+  // Ponticello dritto e verticale dal foro libero di una colonna alla linea di alimentazione
+  function ponticello(x, y, ry) {
+    return `M${x},${y} L${x},${ry}`;
   }
 
   // Linea di alimentazione usata da un filo VCC/GND (null se il filo va diretto)
@@ -538,11 +546,11 @@ export function avviaBreadboard({ dati }) {
     let d, rx;
     if (a.inBreadboard && a.meta === metaLinea) {
       rx = a.x;
-      d = ponticello(a.x, a.arrivo, ry, tipo === 'vcc');
+      d = ponticello(a.x, a.arrivo, ry);
     } else {
       rx = a.inBreadboard ? a.x + P / 2 : colX(0);
       // la linea si raggiunge da dentro la breadboard
-      d = curva(partenza(a), { x: rx, y: ry, uscita: metaLinea === 'su' ? 'giu' : 'su' });
+      d = percorso(partenza(a), { x: rx, y: ry });
     }
     const ponte = s('path', { d, class: 'bb-ponte', stroke: COLORI[tipo] });
     ponte.append(s('title', {}, `${a.label} della scheda → linea ${tipo === 'vcc' ? '+' : '−'}`));
@@ -554,6 +562,7 @@ export function avviaBreadboard({ dati }) {
     const scelti = getSelectedComponents();
     scelti.forEach((c) => { nomi.set(c.id, c.nome); chip.set(c.id, c.chip); });
     selezionato = null;
+    corsie = { su: 0, giu: 0 };
     svg.replaceChildren();
     tuttiPin = [];
 
@@ -613,7 +622,7 @@ export function avviaBreadboard({ dati }) {
         if (!gruppo || gruppo.length < 2) return;
         const x = colX(ctx.bus[tipo]);
         // la scheda arriva nella riga a, i dispositivi nelle righe b, c, d, e
-        const ponte = s('path', { d: curva(partenza(gruppo[0].a), { x, y: Y.a, uscita: 'su' }), class: 'bb-ponte bb-bus', stroke: COLORI[tipo] });
+        const ponte = s('path', { d: percorso(partenza(gruppo[0].a), { x, y: Y.a }), class: 'bb-ponte bb-bus', stroke: COLORI[tipo] });
         ponte.append(s('title', {}, `${gruppo[0].a.label} della scheda → colonna del bus ${tipo.toUpperCase()}`));
         svg.append(ponte, s('circle', { cx: x, cy: Y.a, r: 4, class: 'bb-punta' }),
           s('text', { x, y: Y.numeri + 3, class: 'bb-numero bb-etichetta-bus' }, tipo.toUpperCase()));
@@ -626,9 +635,9 @@ export function avviaBreadboard({ dati }) {
     fili.forEach(({ f, a, b, linea }) => {
       const arrivo = { x: b.x, y: b.arrivo, uscita: b.uscita ?? b.meta };
       let d;
-      if (linea) d = ponticello(b.x, b.arrivo, Y[linea], linea.startsWith('piu'));
-      else if (fori[f.comp]) d = curva(arrivo, fori[f.comp]);
-      else d = curva(partenza(a), arrivo);
+      if (linea) d = ponticello(b.x, b.arrivo, Y[linea]);
+      else if (fori[f.comp]) d = percorso(arrivo, fori[f.comp]);
+      else d = percorso(partenza(a), arrivo);
       const filo = s('path', { d, class: 'bb-filo' + (f.livello === 'avviso' ? ' avviso' : ''), stroke: colore(b.tipo) });
       const via = linea ? ' (tramite la linea di alimentazione)' : fori[f.comp] ? ' (tramite il bus I2C)' : '';
       filo.append(s('title', {}, `${a.label} → ${b.modello.c.nome} ${b.label}${via} — clic per rimuovere`));
@@ -668,6 +677,11 @@ export function avviaBreadboard({ dati }) {
       p.el = g;
       svg.append(g);
     });
+
+    // Il disegno si allarga in alto e in basso per far stare le corsie dei fili
+    const yMin = Math.min(0, BB_Y - 14 - corsie.su * 6);
+    const yMax = Math.max(ctx.altezza, BB_Y + BB_H + 14 + corsie.giu * 6);
+    svg.setAttribute('viewBox', `0 ${yMin} ${ctx.larghezza} ${yMax - yMin}`);
 
     disegnaSotto(scelti, accessori);
     disegnaElenco();
