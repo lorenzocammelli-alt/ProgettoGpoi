@@ -13,3 +13,4 @@ spi_mosi,SPI0_MOSI,Bus SPI: tutti i dispositivi SPI condividono MOSI
 spi_miso,SPI0_MISO,Bus SPI: tutti i dispositivi SPI condividono MISO
 spi_sck,SPI0_SCK,Bus SPI: tutti i dispositivi SPI condividono SCK
 spi_cs,GPIO,Un pin CS diverso per ogni dispositivo SPI (va bene qualsiasi GPIO)
+nc,,Pin presente sul modulo ma da lasciare scollegato (solo disegnato)

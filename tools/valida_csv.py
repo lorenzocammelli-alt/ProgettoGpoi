@@ -20,6 +20,10 @@ DATA = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__
 CATEGORIE = {"microcontrollore", "sensore", "display", "attuatore", "input", "modulo"}
 STATI_MCU = {"ok", "attenzione", "input_only", "vietato"}
 QUANDO_ACCESSORI = {"sempre", "logica_alta", "scheda_5v"}
+# components.csv, colonna montaggio: vuoto = una fila di pin sulla breadboard,
+# canale = a cavallo del canale (prima metà dei pin in alto, seconda metà in basso),
+# fuori = accanto alla breadboard (connettore femmina, cavo o pin che non entrano), si collega con i cavetti
+MONTAGGI = {"", "canale", "fuori"}
 
 errori, avvisi = [], []
 
@@ -119,10 +123,19 @@ def controlla():
             continue
         if r["pin"] and (scheda["chip"], r["pin"]) not in {(m["chip"], m["pin"]) for m in mcu}:
             errori.append(f"{dove}: il pin '{r['pin']}' non esiste in mcu_capabilities.csv per il chip '{scheda['chip']}'.")
-        if r["fila"] not in list("bcdefghi"):
-            errori.append(f"{dove}: fila non valida (da b a i, così resta un foro libero per i fili).")
-        if not r["posizione"].isdigit() or int(r["posizione"]) < 1:
+        # fila b-i = scheda sulla breadboard; alto/basso = connettori di una scheda accanto alla breadboard (Uno)
+        if r["fila"] in ("alto", "basso"):
+            if numero(r["posizione"], f"{dove} posizione") is None:
+                errori.append(f"{dove}: posizione vuota (decimi di pollice dal bordo con l'USB).")
+        elif r["fila"] not in list("bcdefghi"):
+            errori.append(f"{dove}: fila non valida (da b a i sulla breadboard, oppure alto/basso per i connettori).")
+        elif not r["posizione"].isdigit() or int(r["posizione"]) < 1:
             errori.append(f"{dove}: posizione non valida (numero da 1 in su).")
+    # una scheda o sta sulla breadboard o sta accanto, non tutte e due
+    for scheda in {r["id_scheda"] for r in pinout}:
+        file = {r["fila"] in ("alto", "basso") for r in pinout if r["id_scheda"] == scheda}
+        if len(file) > 1:
+            errori.append(f"pinout_schede.csv: {scheda} mescola file della breadboard (b-i) e connettori (alto/basso).")
         if not r["pin"] and not r["etichetta"]:
             avvisi.append(f"{dove}: pin senza id e senza etichetta.")
     # pin di segnale ripetuti sulla stessa scheda (GND e alimentazioni possono ripetersi)
@@ -176,6 +189,10 @@ def controlla():
             errori.append(f"{dove}: ha un pin VCC ma alim_min_v/alim_max_v sono vuote o zero.")
         if ("sda" in tipi) != ("scl" in tipi):
             errori.append(f"{dove}: ha solo uno tra SDA e SCL.")
+        if c.get("montaggio", "") not in MONTAGGI:
+            errori.append(f"{dove}: montaggio '{c['montaggio']}' non valido (vuoto, canale o fuori).")
+        if c.get("montaggio") == "canale" and len(tipi) % 2:
+            errori.append(f"{dove}: va a cavallo del canale ma ha un numero dispari di pin ({len(tipi)}).")
         if ("sda" in tipi) and "I2C" not in c["interfaccia"]:
             avvisi.append(f"{dove}: ha pin I2C ma l'interfaccia è '{c['interfaccia']}'.")
 

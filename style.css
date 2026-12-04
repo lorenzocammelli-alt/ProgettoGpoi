@@ -293,3 +293,29 @@ body {
 .bb-etichetta-bus { font-weight: 700; fill: var(--ink); }
 .bb-conflitti li { color: #8a1c14; }
 .bb-accessori h3 + ul.bb-conflitti, .bb-accessori ul + h3 { margin-top: 0.5rem; }
+
+/* Forme realistiche: Uno con i connettori femmina, componenti fuori dalla breadboard, integrati sul canale */
+.bb-pcb { fill: #12707f; stroke: #0b4f5a; stroke-width: 2; }
+.bb-pcb-blu { fill: #1d4f8c; stroke: #133766; stroke-width: 2; }
+.bb-pcb-verde { fill: #2d6e3a; stroke: #1f4f29; stroke-width: 2; }
+.bb-jack { fill: #2b2b2b; stroke: #111; stroke-width: 1.5; }
+.bb-chip { fill: #2b2b2b; }
+.bb-titolo-pcb, .bb-nome-chiaro { fill: #ffffff; pointer-events: none; }
+.bb-connettore, .bb-spina { fill: #1e1e1e; }
+.bb-spina-maschio { fill: #2f2f2f; }
+.bb-foro-femmina { fill: #4a4a4a; stroke: #000; stroke-width: 1; }
+.bb-pin text.bb-etichetta-pcb, .bb-etichetta-pcb { fill: #ffffff; }
+.bb-etichetta-finta.bb-etichetta-pcb { fill: #b9d3d8; }
+.bb-corpo-ic { fill: #2b2b2b; }
+.bb-comp .bb-corpo-ic + .bb-nome { fill: #ffffff; }
+.bb-cavo { fill: none; stroke-width: 3; stroke-linecap: round; }
+.bb-servo { fill: #2f6fc2; stroke: #1d4f8c; stroke-width: 1.5; }
+.bb-perno { fill: #f4f4f4; stroke: #9aa3a6; stroke-width: 1.5; }
+.bb-striscia { fill: #f2f2f2; stroke: #b5b5b5; stroke-width: 1.5; }
+.bb-ws { fill: #fafafa; stroke: #555; stroke-width: 1.5; }
+.bb-piattina { fill: #6f6f6f; stroke: #4a4a4a; stroke-width: 1; }
+.bb-membrana { fill: #2b2b2b; }
+.bb-tasto { fill: #3f6fb5; }
+.bb-schermo { fill: #8fd14f; stroke: #4c7a22; stroke-width: 2; }
+.bb-nome-schermo { fill: #1f3a0d; }
+.bb-pin text.bb-alone, .bb-alone { fill: #3b3f3d; paint-order: stroke; stroke: #f5f2ea; stroke-width: 3px; }

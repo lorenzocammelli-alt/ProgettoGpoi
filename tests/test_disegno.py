@@ -48,7 +48,48 @@ def test_pico_sulla_breadboard(sito):
 def test_uno_accanto(sito):
     prepara(sito, [("uno", UNO)], automatico=False)
     assert sito.p.locator(".bb-scheda").count() == 0, "l'Uno non deve stare sulla breadboard"
-    assert sito.p.locator(".bb-blocco").count() == 1
+    assert sito.p.locator(".bb-pcb").count() == 1, "l'Uno va disegnato con la sua forma"
+    assert sito.p.locator(".bb-connettore").count() == 4, "l'Uno ha 4 connettori femmina"
+    assert sito.pin(UNO, "D13").count() == 1 and sito.pin(UNO, "A5").count() == 1
+    assert sito.pin(UNO, "GND").count() == 3, "l'Uno ha 3 pin GND"
+    finti = sito.p.locator(".bb-etichetta-finta").all_text_contents()
+    assert "AREF" in finti and "VIN" in finti, f"mancano AREF e VIN (non collegabili): {finti}"
+    # D13 sul connettore in alto, A0 su quello in basso
+    y = lambda pin: sito.pin(UNO, pin).bounding_box()["y"]
+    assert y("D13") < y("A0"), "D13 deve stare in alto e A0 in basso"
+
+
+def test_altre_schede_sulla_breadboard(sito):
+    schede = [("devkitc", "ESP32-DevKitC V4 (38 pin)", "GPIO23", 3),
+              ("arduino nano", "Arduino Nano (ATmega328P)", "A7", 2),
+              ("nodemcu", "NodeMCU ESP8266 (v2/v3)", "GPIO16", 4)]
+    for testo, nome, pin, gnd in schede:
+        prepara(sito, [(testo, nome)], automatico=False)
+        assert sito.p.locator(".bb-scheda").count() == 1, f"{nome} non è sulla breadboard"
+        assert sito.pin(nome, pin).count() == 1, f"{nome}: manca {pin}"
+        assert sito.pin(nome, "GND").count() == gnd, f"{nome}: attesi {gnd} pin GND"
+
+
+def test_servo_fuori_dalla_breadboard(sito):
+    prepara(sito, [("esp32", ESP32), ("sg90", "Servomotore SG90")])
+    tavola = sito.p.locator(".bb-tavola").bounding_box()
+    pin = sito.pin("Servomotore SG90", "SIGNAL").bounding_box()
+    assert pin["y"] > tavola["y"] + tavola["height"], "il servo deve stare fuori, sotto la breadboard"
+    assert sito.p.locator(".bb-servo").count() >= 1, "il servo va disegnato con la sua forma"
+    titoli = sito.p.locator("path.bb-filo title").all_text_contents()
+    assert any("SIGNAL" in t for t in titoli), f"manca il filo del segnale: {titoli}"
+
+
+def test_driver_a_cavallo_del_canale(sito):
+    a4988 = "Driver per motori passo-passo A4988"
+    prepara(sito, [("esp32", ESP32), ("a4988", a4988)])
+    y = lambda pin: sito.pin(a4988, pin).bounding_box()["y"]
+    assert y("STEP") < y("VMOT"), "STEP sta nella fila in alto, VMOT in quella in basso"
+    assert sito.pin(a4988, "MS1").count() == 0, "MS1 si lascia libero: solo disegnato"
+    assert "MS1" in sito.p.locator(".bb-etichetta-finta").all_text_contents()
+    canale = sito.p.locator(".bb-canale").bounding_box()
+    corpo = sito.p.locator(".bb-corpo-ic").bounding_box()
+    assert corpo["y"] < canale["y"] and corpo["y"] + corpo["height"] > canale["y"] + canale["height"], "il driver deve coprire il canale"
 
 
 def test_bus_i2c(sito):
@@ -92,7 +133,8 @@ def test_pico_w_sulla_breadboard(sito):
 
 
 TEST = [test_partitore_hc05_su_uno, test_hc05_su_esp32_senza_partitore, test_pico_w_sulla_breadboard,
-        test_esp32_sulla_breadboard, test_pico_sulla_breadboard, test_uno_accanto, test_bus_i2c,
+        test_esp32_sulla_breadboard, test_pico_sulla_breadboard, test_uno_accanto, test_altre_schede_sulla_breadboard,
+        test_servo_fuori_dalla_breadboard, test_driver_a_cavallo_del_canale, test_bus_i2c,
         test_un_solo_i2c_senza_bus, test_indirizzi_uguali, test_indirizzi_diversi]
 
 

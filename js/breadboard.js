@@ -8,9 +8,14 @@
 //     della scheda, quella in basso l'altra (3.3 V o 5 V);
 //   - le schede che hanno la disposizione dei pin in pinout_schede.csv (ESP32, Pico) stanno SULLA breadboard,
 //     a cavallo del canale, con i pin nell'ordine vero (vista dall'alto, USB/antenna a sinistra);
-//     le altre (Arduino Uno, che nella breadboard non entra) stanno a sinistra, con i pin in colonna;
-//   - ogni componente ha una gamba per colonna: in alto se si alimenta con la tensione logica della scheda,
-//     in basso se gli serve l'altra. I fili arrivano nel foro libero della stessa colonna;
+//     l'Arduino Uno (connettori femmina, nella breadboard non entra) sta a sinistra, disegnato com'è davvero,
+//     con i pin nei connettori in alto e in basso (fila alto/basso in pinout_schede.csv);
+//   - ogni componente ha una gamba per colonna, nell'ordine vero dell'header: in alto se si alimenta con la
+//     tensione logica della scheda, in basso se gli serve l'altra. I fili arrivano nel foro libero della stessa colonna;
+//   - montaggio "canale" (components.csv): il componente sta a cavallo del canale, come un integrato;
+//   - montaggio "fuori": il componente sta sotto la breadboard con la sua forma (servo, tastierino...) e si
+//     collega con i cavetti ai pin della sua spina;
+//   - i pin di tipo "nc" si disegnano in grigio ma non si possono collegare;
 //   - VCC e GND vanno alle linee di alimentazione con un ponticello corto;
 //   - con due o più dispositivi I2C si usano due colonne "bus": un filo dalla scheda alla colonna SDA
 //     (e uno alla SCL), poi da lì un filo per ogni dispositivo.
@@ -28,6 +33,11 @@ const NS = 'http://www.w3.org/2000/svg';
 const P = 20;
 const MCU = { x: 30, y: 30, w: 150, testa: 40, riga: 20 };
 const BB_Y = 30, BB_H = 362;
+// Schede con i connettori femmina (Uno): U = un decimo di pollice; misure della scheda in decimi (2.7" x 2.1")
+const U = 16;
+const UNO = { x: 20 + 3 * U, w: 27, h: 21 }; // a sinistra resta spazio per USB e presa di alimentazione
+// I componenti che non entrano nella breadboard stanno sotto di essa, a questa altezza
+const Y_FUORI = BB_Y + BB_H + 40;
 // La breadboard parte più a destra se a sinistra c'è una scheda fuori dalla breadboard (Uno)
 let BB_X = 240, COL0 = BB_X + 66;             // COL0 = x del primo foro
 const impostaOrigine = (x) => { BB_X = x; COL0 = x + 66; };
@@ -41,6 +51,8 @@ const metaDiRiga = (r) => ('abcde'.includes(r) ? 'su' : 'giu');
 // Colori dei fili (in base al pin del componente)
 const COLORI = { gnd: '#1b1f1d', vcc: '#d6322b', sda: '#2563b0', scl: '#d4a100', passivo: '#7a8480' };
 const VERDE = '#0a7d4f';
+// Colori dei fili dei cavi (servo: marrone, rosso, arancione)
+const COLORI_CAVO = { gnd: '#6b3e1f', vcc: '#d6322b' };
 const colore = (tipo) => COLORI[tipo] ?? VERDE;
 
 // Crea un elemento SVG
@@ -128,7 +140,29 @@ export function avviaBreadboard({ dati }) {
     };
   }
 
-  // Scheda fuori dalla breadboard (a sinistra), con i pin in colonna
+  // Scheda accanto alla breadboard con i connettori femmina (Arduino Uno), vista dall'alto con l'USB a sinistra.
+  // In pinout_schede.csv: fila alto/basso = connettore sul bordo in alto/in basso,
+  // posizione = distanza dal bordo con l'USB in decimi di pollice (1 decimo = U unità SVG).
+  function schedaConConnettori(mcu, righe) {
+    const pins = pinsDi(mcu, dati);
+    const x = UNO.x, y = BB_Y + (BB_H - UNO.h * U) / 2;
+    const fisici = righe.map((r) => {
+      const alto = r.fila === 'alto';
+      const pos = {
+        x: x + Number(r.posizione) * U, y: alto ? y + U : y + (UNO.h - 1) * U,
+        lato: alto ? 'su' : 'giu', uscita: alto ? 'su' : 'giu', femmina: true,
+      };
+      const base = pins.find((p) => p.id === r.pin);
+      return base ? { ...base, ...pos } : { finto: true, label: r.etichetta, ...pos };
+    });
+    return {
+      c: mcu, mcu: true, inBreadboard: false, connettori: true,
+      pins: fisici.filter((p) => !p.finto), finti: fisici.filter((p) => p.finto), tutti: fisici,
+      x, y, w: UNO.w * U, h: UNO.h * U,
+    };
+  }
+
+  // Scheda fuori dalla breadboard (a sinistra), con i pin in colonna (se manca in pinout_schede.csv)
   function schedaAccanto(mcu) {
     const pins = pinsDi(mcu, dati);
     const m = { c: mcu, pins, finti: [], mcu: true, inBreadboard: false, x: MCU.x, y: MCU.y, w: MCU.w, h: MCU.testa + pins.length * MCU.riga + 12 };
@@ -136,17 +170,24 @@ export function avviaBreadboard({ dati }) {
     return m;
   }
 
+  // Pin di un componente: quelli "nc" (da lasciare liberi) si disegnano ma non si possono collegare
+  const separaNc = (pins) => ({ pins: pins.filter((p) => p.tipo !== 'nc'), finti: pins.filter((p) => p.tipo === 'nc') });
+
   function calcolaLayout(scelti) {
     const mcu = scelti.find((c) => c.categoria === 'microcontrollore');
     const linee = tensioniLinee(mcu);
     const righePinout = mcu ? dati.pinoutSchede.filter((r) => r.id_scheda === mcu.id) : [];
-    impostaOrigine(mcu && !righePinout.length ? 240 : 20);
+    const conConnettori = righePinout.some((r) => r.fila === 'alto' || r.fila === 'basso');
+    // la breadboard parte più a destra se a sinistra c'è una scheda che non ci entra
+    impostaOrigine(!mcu || (righePinout.length && !conConnettori) ? 20 : conConnettori ? UNO.x + UNO.w * U + 40 : 240);
 
     const modelli = [];
     let libera = 2; // prima colonna libera per i componenti
     let scheda = null;
     if (mcu) {
-      scheda = righePinout.length ? schedaSullaBreadboard(mcu, righePinout) : schedaAccanto(mcu);
+      if (conConnettori) scheda = schedaConConnettori(mcu, righePinout);
+      else if (righePinout.length) scheda = schedaSullaBreadboard(mcu, righePinout);
+      else scheda = schedaAccanto(mcu);
       if (scheda.inBreadboard) libera = scheda.colonne + 3;
       modelli.push(scheda);
     }
@@ -159,28 +200,77 @@ export function avviaBreadboard({ dati }) {
       libera += 3;
     }
 
-    // Componenti: una gamba per colonna, da sinistra a destra, una colonna vuota tra uno e l'altro
+    // Componenti sulla breadboard: una gamba per colonna, da sinistra a destra, una colonna vuota tra uno e l'altro.
+    // montaggio (components.csv): vuoto = una fila di pin, canale = a cavallo del canale, fuori = sotto la breadboard
     const prossima = { su: libera, giu: libera };
+    let xFuori = COL0 - P / 2; // i componenti fuori dalla breadboard si mettono in fila sotto di essa
+    let altezzaFuori = 0;
     altri.forEach((c) => {
-      const pins = pinsDi(c, dati);
-      const meta = metaDi(c, pins, linee);
+      const tutti = pinsDi(c, dati);
       const larghezzaNome = nomeCorto(c).length * 6.6 + 12;
-      const colonne = Math.max(pins.length, Math.ceil(larghezzaNome / P));
+
+      if (c.montaggio === 'fuori') {
+        const m = componenteFuori(c, tutti, xFuori, larghezzaNome);
+        modelli.push(m);
+        xFuori += m.w + P * 1.5;
+        altezzaFuori = Math.max(altezzaFuori, m.h);
+        return;
+      }
+
+      if (c.montaggio === 'canale') {
+        // prima metà dei pin nella riga e (in alto), seconda metà nella riga f (in basso)
+        const meta = tutti.length / 2;
+        const colonne = Math.max(meta, Math.ceil(larghezzaNome / P));
+        const inizio = Math.max(prossima.su, prossima.giu);
+        const prima = inizio + Math.floor((colonne - meta) / 2);
+        tutti.forEach((p, i) => {
+          const su = i < meta;
+          Object.assign(p, { x: colX(prima + (su ? i : i - meta)), inBreadboard: true, etichettaFuori: true },
+            su ? { meta: 'su', y: Y.e, arrivo: Y.a } : { meta: 'giu', y: Y.f, arrivo: Y.j });
+        });
+        modelli.push({ c, ...separaNc(tutti), mcu: false, canale: true, x: colX(inizio) - P / 2 + 2, w: colonne * P - 4 });
+        prossima.su = prossima.giu = inizio + colonne + 1;
+        return;
+      }
+
+      const meta = metaDi(c, tutti, linee);
+      const colonne = Math.max(tutti.length, Math.ceil(larghezzaNome / P));
       const inizio = prossima[meta];
-      const prima = inizio + Math.floor((colonne - pins.length) / 2);
-      pins.forEach((p, i) => {
+      const prima = inizio + Math.floor((colonne - tutti.length) / 2);
+      tutti.forEach((p, i) => {
         const x = colX(prima + i);
         // gamba nella riga b (in alto) o i (in basso); i fili arrivano nella riga a o j
         Object.assign(p, { x, meta, inBreadboard: true }, meta === 'su' ? { y: Y.b, arrivo: Y.a } : { y: Y.i, arrivo: Y.j });
       });
-      modelli.push({ c, pins, finti: [], mcu: false, meta, x: colX(inizio) - P / 2 + 2, w: colonne * P - 4 });
+      modelli.push({ c, ...separaNc(tutti), mcu: false, meta, x: colX(inizio) - P / 2 + 2, w: colonne * P - 4 });
       prossima[meta] += colonne + 1;
     });
 
     const colonne = Math.max(30, prossima.su, prossima.giu) + 1;
-    const larghezza = COL0 + (colonne - 1) * P + 30;
-    const altezzaMcu = scheda && !scheda.inBreadboard ? MCU.y + scheda.h : 0;
-    return { mcu, scheda, linee, modelli, bus, colonne, larghezza, altezza: Math.max(BB_Y + BB_H, altezzaMcu) + 30 };
+    const larghezza = Math.max(COL0 + (colonne - 1) * P + 30, xFuori + 20);
+    const altezzaMcu = scheda && !scheda.inBreadboard ? scheda.y + scheda.h : 0;
+    const altezzaBb = altezzaFuori ? Y_FUORI + altezzaFuori : BB_Y + BB_H;
+    return { mcu, scheda, linee, modelli, bus, colonne, larghezza, altezza: Math.max(altezzaBb, altezzaMcu) + 30 };
+  }
+
+  // Componente fuori dalla breadboard (connettore femmina, cavo o pin che non entrano): si mette sotto
+  // la breadboard e si collega con i cavetti. I pin sono in fila sul connettore, in alto.
+  // forma: servo, tastierino, striscia LED, display o scheda generica.
+  function componenteFuori(c, tutti, x, larghezzaNome) {
+    const forma = c.id.startsWith('servo') ? 'servo'
+      : c.id.startsWith('keypad') ? 'tastierino'
+      : c.id === 'ws2812b' ? 'striscia'
+      : c.id.startsWith('lcd') ? 'display'
+      : 'scheda';
+    const minimi = { servo: 120, tastierino: c.id === 'keypad_4x4' ? 150 : 116, striscia: 170, display: 230, scheda: 120 };
+    const altezze = { servo: 190, tastierino: 190, striscia: 110, display: 120, scheda: 100 };
+    const w = Math.max(tutti.length * P + 16, larghezzaNome + 16, minimi[forma]);
+    const prima = x + (w - tutti.length * P) / 2 + P / 2;
+    tutti.forEach((p, i) => Object.assign(p, {
+      x: prima + i * P, y: Y_FUORI + 10, arrivo: Y_FUORI + 10,
+      meta: 'giu', lato: 'su', uscita: 'su', femmina: true, inBreadboard: false,
+    }));
+    return { c, ...separaNc(tutti), mcu: false, fuori: true, forma, x, y: Y_FUORI, w, h: altezze[forma] };
   }
 
   // ---------- Selezione dei pin ----------
@@ -256,6 +346,7 @@ export function avviaBreadboard({ dati }) {
   // ---------- Disegno delle schede e dei componenti ----------
   function disegnaScheda(m) {
     const g = s('g', { 'data-cat': m.c.categoria });
+    if (m.connettori) return disegnaUno(m, g);
     if (!m.inBreadboard) {
       g.append(
         s('rect', { x: m.x, y: m.y, width: m.w, height: m.h, rx: 10, class: 'bb-blocco' }),
@@ -279,29 +370,151 @@ export function avviaBreadboard({ dati }) {
     return g;
   }
 
-  function disegnaComponente(m) {
-    const su = m.meta === 'su';
-    const y1 = su ? Y.b + 9 : Y.f - 13, y2 = su ? Y.e + 13 : Y.i - 9;
-    const g = s('g', { 'data-cat': m.c.categoria, class: 'bb-comp' });
+  // Scheda con i connettori femmina (Uno), vista dall'alto: USB e presa di alimentazione a sinistra,
+  // connettori neri sui bordi in alto e in basso, chip ATmega328P al centro
+  function disegnaUno(m, g) {
+    const { x, y, w, h } = m;
     g.append(
-      s('rect', { x: m.x, y: y1, width: m.w, height: y2 - y1, rx: 4, class: 'bb-corpo' }),
-      s('text', { x: m.x + m.w / 2, y: su ? y2 - 6 : y1 + 14, 'text-anchor': 'middle', class: 'bb-nome' }, nomeCorto(m.c))
+      s('rect', { x, y, width: w, height: h, rx: 8, class: 'bb-pcb' }),
+      s('rect', { x: x - 2.5 * U, y: y + 3 * U, width: 3.2 * U, height: 4.6 * U, rx: 2, class: 'bb-usb' }),
+      s('rect', { x: x - 1.8 * U, y: y + 14 * U, width: 3.6 * U, height: 4.4 * U, rx: 3, class: 'bb-jack' }),
+      s('rect', { x: x + 13 * U, y: y + 13 * U, width: 14 * U - U * 2.4, height: 2.6 * U, rx: 2, class: 'bb-chip' }),
+      s('text', { x: x + w / 2 + 2 * U, y: y + 9 * U, 'text-anchor': 'middle', class: 'bb-titolo bb-titolo-pcb' }, nomeCorto(m.c)),
     );
+    // Strisce nere dei connettori: una per ogni gruppo di pin vicini sulla stessa fila
+    ['su', 'giu'].forEach((lato) => {
+      const xs = m.tutti.filter((p) => p.lato === lato).map((p) => p.x).sort((a, b) => a - b);
+      let inizio = xs[0];
+      xs.forEach((px, i) => {
+        if (i === xs.length - 1 || xs[i + 1] - px > U * 1.2) {
+          const py = xs.length && m.tutti.find((p) => p.lato === lato).y;
+          g.append(s('rect', { x: inizio - U / 2, y: py - U / 2, width: px - inizio + U, height: U, rx: 1, class: 'bb-connettore' }));
+          inizio = xs[i + 1];
+        }
+      });
+    });
+    m.finti.forEach((p) => g.append(
+      s('rect', { x: p.x - 3, y: p.y - 3, width: 6, height: 6, class: 'bb-foro-femmina' }),
+      etichettaVerticale(p, p.label, 'bb-etichetta-pin bb-etichetta-finta bb-etichetta-pcb')
+    ));
     return g;
   }
 
-  // Etichetta in verticale, dentro il corpo (sotto il pin se è in alto, sopra se è in basso)
+  function disegnaComponente(m) {
+    const g = s('g', { 'data-cat': m.c.categoria, class: 'bb-comp' });
+    if (m.fuori) disegnaFuori(m, g);
+    else if (m.canale) {
+      // a cavallo del canale: il corpo copre le righe e ed f
+      const y1 = Y.e - 9, y2 = Y.f + 9;
+      g.append(
+        s('rect', { x: m.x, y: y1, width: m.w, height: y2 - y1, rx: 3, class: 'bb-corpo bb-corpo-ic' }),
+        s('text', { x: m.x + m.w / 2, y: (y1 + y2) / 2 + 4, 'text-anchor': 'middle', class: 'bb-nome' }, nomeCorto(m.c))
+      );
+    } else {
+      const su = m.meta === 'su';
+      const y1 = su ? Y.b + 9 : Y.f - 13, y2 = su ? Y.e + 13 : Y.i - 9;
+      g.append(
+        s('rect', { x: m.x, y: y1, width: m.w, height: y2 - y1, rx: 4, class: 'bb-corpo' }),
+        s('text', { x: m.x + m.w / 2, y: su ? y2 - 6 : y1 + 14, 'text-anchor': 'middle', class: 'bb-nome' }, nomeCorto(m.c))
+      );
+    }
+    // Pin da lasciare liberi: disegnati in grigio, non si possono collegare
+    m.finti.forEach((p) => g.append(
+      p.femmina
+        ? s('rect', { x: p.x - 4, y: p.y - 4, width: 8, height: 8, class: 'bb-foro-femmina' })
+        : s('circle', { cx: p.x, cy: p.y, r: 5, class: 'bb-pin-finto' }),
+      etichettaVerticale(p, p.label, 'bb-etichetta-pin bb-etichetta-finta')
+    ));
+    return g;
+  }
+
+  // Componente fuori dalla breadboard: connettore nero in alto (dove arrivano i cavetti) e forma realistica sotto
+  function disegnaFuori(m, g) {
+    const { x, y, w, h } = m;
+    const n = m.pins.length + m.finti.length;
+    const xc = x + w / 2;
+    const conn = { x: xc - (n * P) / 2, w: n * P };
+    const nome = (ty) => s('text', { x: xc, y: ty, 'text-anchor': 'middle', class: 'bb-nome' }, nomeCorto(m.c));
+
+    if (m.forma === 'servo' || m.forma === 'striscia') {
+      // spina femmina a 3 (o più) fili, poi il cavo, poi il corpo
+      const yCorpo = y + 70;
+      g.append(s('rect', { x: conn.x, y: y - 2, width: conn.w, height: 26, rx: 3, class: 'bb-spina' }));
+      [...m.pins, ...m.finti].forEach((p, i) => {
+        const xf = xc - (n - 1) * 3 + i * 6; // i fili si avvicinano entrando nel corpo
+        g.append(s('path', { d: `M${p.x},${y + 24} C${p.x},${y + 50} ${xf},${y + 40} ${xf},${yCorpo}`, class: 'bb-cavo', stroke: COLORI_CAVO[p.tipo] ?? '#e07b1a' }));
+      });
+      if (m.forma === 'servo') {
+        g.append(
+          s('rect', { x: x + 4, y: yCorpo + 18, width: w - 8, height: 12, rx: 3, class: 'bb-servo' }), // alette
+          s('rect', { x: x + 18, y: yCorpo, width: w - 36, height: h - 90, rx: 5, class: 'bb-servo' }),
+          s('circle', { cx: xc + (w - 36) / 4, cy: yCorpo + 34, r: 14, class: 'bb-perno' }),
+          s('rect', { x: xc + (w - 36) / 4 - 5, y: yCorpo + 8, width: 10, height: 52, rx: 5, class: 'bb-perno' }), // squadretta
+          nome(yCorpo + h - 72)
+        );
+      } else {
+        g.append(s('rect', { x, y: yCorpo, width: w, height: 22, rx: 3, class: 'bb-striscia' }));
+        for (let i = 0; i < 5; i++) {
+          const lx = x + 14 + i * ((w - 28) / 4);
+          g.append(s('rect', { x: lx - 7, y: yCorpo + 4, width: 14, height: 14, rx: 2, class: 'bb-ws' }));
+        }
+        g.append(nome(yCorpo + 38));
+      }
+      return;
+    }
+
+    if (m.forma === 'tastierino') {
+      // connettore femmina, piattina e tastiera a membrana
+      const yTasti = y + 56;
+      const colonne = m.c.id === 'keypad_4x4' ? 4 : 3;
+      const tasti = colonne === 4 ? '123A456B789C*0#D' : '123456789*0#';
+      g.append(
+        s('rect', { x: conn.x, y: y - 2, width: conn.w, height: 20, rx: 2, class: 'bb-spina' }),
+        s('rect', { x: conn.x + 4, y: y + 18, width: conn.w - 8, height: yTasti - y - 18, class: 'bb-piattina' }),
+        s('rect', { x, y: yTasti, width: w, height: h - 56, rx: 6, class: 'bb-membrana' })
+      );
+      const lato = (w - 16) / colonne;
+      [...tasti].forEach((t, i) => {
+        const tx = x + 8 + (i % colonne) * lato, ty = yTasti + 8 + Math.floor(i / colonne) * 30;
+        g.append(
+          s('rect', { x: tx + 2, y: ty, width: lato - 4, height: 26, rx: 4, class: 'bb-tasto' }),
+          s('text', { x: tx + lato / 2, y: ty + 17, 'text-anchor': 'middle', class: 'bb-nome bb-nome-chiaro' }, t)
+        );
+      });
+      return;
+    }
+
+    // Schede (driver, moduli radio, LCD con modulo I2C): circuito stampato con i pin sul bordo in alto
+    g.append(
+      s('rect', { x, y: y - 10, width: w, height: h, rx: 5, class: m.forma === 'display' ? 'bb-pcb-verde' : 'bb-pcb-blu' }),
+      s('rect', { x: conn.x, y: y - 2, width: conn.w, height: 24, rx: 2, class: 'bb-spina bb-spina-maschio' })
+    );
+    if (m.forma === 'display') {
+      g.append(
+        s('rect', { x: x + 12, y: y + 34, width: w - 24, height: h - 58, rx: 3, class: 'bb-schermo' }),
+        s('text', { x: xc, y: y + 34 + (h - 58) / 2 + 4, 'text-anchor': 'middle', class: 'bb-nome bb-nome-schermo' }, nomeCorto(m.c))
+      );
+    } else {
+      g.append(nome(y + h - 24));
+    }
+  }
+
+  // Etichetta in verticale. Di solito sta dentro il corpo (sotto il pin se è in alto, sopra se è in basso);
+  // per i componenti a cavallo del canale sta fuori, verso i fori liberi.
   function etichettaVerticale(p, testo, classe) {
-    const su = p.meta === 'su';
-    const ty = su ? p.y + 14 : p.y - 14;
-    return s('text', { x: p.x, y: ty, class: classe, transform: `rotate(${su ? 90 : -90} ${p.x} ${ty})`, dy: 3 }, testo);
+    const giu = ((p.lato ?? p.meta) === 'su') !== Boolean(p.etichettaFuori);
+    const ty = giu ? p.y + 14 : p.y - 14;
+    // fuori dal corpo l'etichetta passa sopra i fori: un alone chiaro la rende leggibile
+    if (p.etichettaFuori) classe += ' bb-alone';
+    return s('text', { x: p.x, y: ty, class: classe, transform: `rotate(${giu ? 90 : -90} ${p.x} ${ty})`, dy: 3 }, testo);
   }
 
   // ---------- Fili ----------
   // Punto da cui parte un filo da un pin: il foro libero della colonna, o il pin stesso se la scheda è fuori
+  // (uscita: da che parte esce il filo; per i connettori dell'Uno è 'su' o 'giu')
   const partenza = (p) => (p.inBreadboard
     ? { x: p.x, y: p.arrivo, uscita: p.meta }
-    : { x: p.x, y: p.y, uscita: 'destra' });
+    : { x: p.x, y: p.y, uscita: p.uscita ?? 'destra' });
 
   // Ponticello verticale dal foro libero di una colonna alla linea di alimentazione
   function ponticello(x, y, ry, piu) {
@@ -410,7 +623,7 @@ export function avviaBreadboard({ dati }) {
     // 3. I fili veri (uno per collegamento, cliccabili)
     const accessori = accessoriDi(scelti, dati);
     fili.forEach(({ f, a, b, linea }) => {
-      const arrivo = { x: b.x, y: b.arrivo, uscita: b.meta };
+      const arrivo = { x: b.x, y: b.arrivo, uscita: b.uscita ?? b.meta };
       let d;
       if (linea) d = ponticello(b.x, b.arrivo, Y[linea], linea.startsWith('piu'));
       else if (fori[f.comp]) d = curva(arrivo, fori[f.comp]);
@@ -431,7 +644,14 @@ export function avviaBreadboard({ dati }) {
     // 4. Pin cliccabili (sopra tutto)
     tuttiPin.forEach((p) => {
       const g = s('g', { class: 'bb-pin', tabindex: 0, role: 'button', 'aria-label': `${p.modello.c.nome}, pin ${p.label}` });
-      if (!p.inBreadboard) {
+      if (p.femmina) {
+        // foro di un connettore femmina (Uno, spine dei componenti fuori dalla breadboard)
+        g.append(
+          s('rect', { x: p.x - 4, y: p.y - 4, width: 8, height: 8, class: 'bb-foro-femmina' }),
+          s('circle', { cx: p.x, cy: p.y, r: 5, class: 'bb-gamba' }),
+          etichettaVerticale(p, p.label, 'bb-etichetta-pin bb-etichetta-pcb')
+        );
+      } else if (!p.inBreadboard) {
         g.append(
           s('circle', { cx: p.x, cy: p.y, r: 7 }),
           s('text', { x: p.x - 13, y: p.y + 4, 'text-anchor': 'end' }, p.label)
@@ -454,7 +674,7 @@ export function avviaBreadboard({ dati }) {
 
   // Piccola resistenza disegnata sul filo, vicino al foro d'arrivo
   function disegnaAccessorio(b, etichetta) {
-    const su = b.meta === 'su';
+    const su = (b.uscita ?? b.meta) === 'su';
     const cy = su ? b.arrivo - 19 : b.arrivo + 19;
     const g = s('g', { class: 'bb-accessorio' });
     g.append(

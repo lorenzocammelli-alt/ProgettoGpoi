@@ -84,7 +84,13 @@ function controllaCoerenza() {
     if (r.pin && !dati.mcuCapabilities.some((m) => m.chip === scheda.chip && m.pin === r.pin)) {
       problemi.push(`pinout_schede.csv: il pin "${r.pin}" di ${r.id_scheda} non esiste in mcu_capabilities.csv.`);
     }
-    if (!'bcdefghi'.includes(r.fila) || r.fila.length !== 1) problemi.push(`pinout_schede.csv: fila "${r.fila}" non valida (da b a i).`);
+    // b-i = righe della breadboard; alto/basso = connettori di una scheda che sta accanto (Uno)
+    const valida = ['alto', 'basso'].includes(r.fila) || (r.fila.length === 1 && 'bcdefghi'.includes(r.fila));
+    if (!valida) problemi.push(`pinout_schede.csv: fila "${r.fila}" non valida (da b a i, oppure alto o basso).`);
+  });
+  // components.csv: montaggio vuoto (una fila sulla breadboard), canale o fuori
+  dati.components.forEach((c) => {
+    if (!['', 'canale', 'fuori'].includes(c.montaggio ?? '')) problemi.push(`components.csv: montaggio "${c.montaggio}" non valido per ${c.id} (vuoto, canale o fuori).`);
   });
   return problemi;
 }

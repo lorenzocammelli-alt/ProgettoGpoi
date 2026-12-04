@@ -23,6 +23,9 @@ export function valuta(pm, pc, mcu, comp) {
   const richieste = funzioniRichieste(pc.tipo);
   if (richieste === null) return avviso(`Il tipo di pin "${pc.tipo}" non è descritto in interface_rules.csv.`);
 
+  // Pin del modulo da lasciare liberi (es. XDA dell'MPU6050): solo disegnati, mai collegati
+  if (pc.tipo === 'nc') return errore(aggiungiNota(`${pc.label} va lasciato scollegato.`, pc.nota));
+
   // Pin vietati (es. flash dell'ESP32): mai collegabili
   if (pm.stato === 'vietato') {
     return errore(aggiungiNota(`${pm.label} non è utilizzabile.`, pm.nota));

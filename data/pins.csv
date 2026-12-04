@@ -6,6 +6,8 @@ bmp280,VCC,vcc,3.3V
 bmp280,GND,gnd,
 bmp280,SCL,scl,
 bmp280,SDA,sda,
+bmp280,CSB,nc,Lasciare libero: il modulo usa l'I2C
+bmp280,SDO,passivo,"Indirizzo: a GND = 0x76, a VCC = 0x77"
 bme280,VCC,vcc,3.3V
 bme280,GND,gnd,
 bme280,SCL,scl,
@@ -18,8 +20,10 @@ mpu6050,VCC,vcc,3.3-5V
 mpu6050,GND,gnd,
 mpu6050,SCL,scl,
 mpu6050,SDA,sda,
-mpu6050,INT,gpio_in,Opzionale: interrupt
+mpu6050,XDA,nc,I2C ausiliario: non usato
+mpu6050,XCL,nc,I2C ausiliario: non usato
 mpu6050,AD0,passivo,"Opzionale: a GND = 0x68, a VCC = 0x69"
+mpu6050,INT,gpio_in,Opzionale: interrupt
 hcsr04,VCC,vcc,5V
 hcsr04,TRIG,gpio_out,Impulso di avvio misura
 hcsr04,ECHO,gpio_in,Uscita a 5V: partitore con MCU a 3.3V
@@ -42,9 +46,9 @@ relay_1ch,GND,gnd,
 relay_1ch,IN,gpio_out,Comando del relay
 buzzer_active,POSITIVE,gpio_out,Pin + (gamba lunga)
 buzzer_active,NEGATIVE,gnd,
-ds18b20,VCC,vcc,3.0-5.5V
-ds18b20,DATA,gpio_bidir,Pull-up 4.7k verso VCC
 ds18b20,GND,gnd,
+ds18b20,DATA,gpio_bidir,Pull-up 4.7k verso VCC
+ds18b20,VCC,vcc,3.0-5.5V
 pir_hcsr501,VCC,vcc,5V
 pir_hcsr501,OUT,gpio_in,Uscita 3.3V
 pir_hcsr501,GND,gnd,
@@ -122,28 +126,28 @@ rain_sensor,AO,gpio_analog_in,
 water_level,+,vcc,
 water_level,-,gnd,
 water_level,S,gpio_analog_in,
-rcwl0516,VIN,vcc,4-28 V
+rcwl0516,3V3,passivo,Uscita 3.3 V del modulo: non collegare
 rcwl0516,GND,gnd,
 rcwl0516,OUT,gpio_in,Uscita 3.3 V
-rcwl0516,3V3,passivo,Uscita 3.3 V del modulo: non collegare
+rcwl0516,VIN,vcc,4-28 V
 rcwl0516,CDS,passivo,Opzionale
 am312,VCC,vcc,
 am312,OUT,gpio_in,
 am312,GND,gnd,
-ir_obstacle,VCC,vcc,
-ir_obstacle,GND,gnd,
 ir_obstacle,OUT,gpio_in,
+ir_obstacle,GND,gnd,
+ir_obstacle,VCC,vcc,
 tcrt5000,VCC,vcc,
 tcrt5000,GND,gnd,
 tcrt5000,DO,gpio_in,
 tcrt5000,AO,gpio_analog_in,
-sound_ky038,+,vcc,
-sound_ky038,G,gnd,
-sound_ky038,DO,gpio_in,
 sound_ky038,AO,gpio_analog_in,
-max4466,VCC,vcc,
-max4466,GND,gnd,
+sound_ky038,G,gnd,
+sound_ky038,+,vcc,
+sound_ky038,DO,gpio_in,
 max4466,OUT,gpio_analog_in,
+max4466,GND,gnd,
+max4466,VCC,vcc,
 hall_ky003,S,gpio_in,
 hall_ky003,VCC,vcc,
 hall_ky003,GND,gnd,
@@ -163,19 +167,24 @@ flame_sensor,AO,gpio_analog_in,
 ttp223,VCC,vcc,
 ttp223,I/O,gpio_in,
 ttp223,GND,gnd,
-adxl345,VCC,vcc,
 adxl345,GND,gnd,
-adxl345,SCL,scl,
-adxl345,SDA,sda,
-adxl345,SDO,passivo,"A GND = 0x53, a VCC = 0x1D"
+adxl345,VCC,vcc,
 adxl345,CS,passivo,A VCC per usare I2C
 adxl345,INT1,passivo,Opzionale
+adxl345,INT2,nc,Opzionale: interrupt 2
+adxl345,SDO,passivo,"A GND = 0x53, a VCC = 0x1D"
+adxl345,SDA,sda,
+adxl345,SCL,scl,
 mpu9250,VCC,vcc,
 mpu9250,GND,gnd,
 mpu9250,SCL,scl,
 mpu9250,SDA,sda,
+mpu9250,EDA,nc,I2C ausiliario: non usato
+mpu9250,ECL,nc,I2C ausiliario: non usato
 mpu9250,AD0,passivo,"A GND = 0x68, a VCC = 0x69"
 mpu9250,INT,passivo,Opzionale
+mpu9250,NCS,nc,Solo per SPI: lasciare libero
+mpu9250,FSYNC,nc,Non usato
 hmc5883l,VCC,vcc,
 hmc5883l,GND,gnd,
 hmc5883l,SCL,scl,
@@ -190,8 +199,8 @@ ina219,VCC,vcc,
 ina219,GND,gnd,
 ina219,SCL,scl,
 ina219,SDA,sda,
-ina219,VIN+,passivo,Lato alimentazione del carico
 ina219,VIN-,passivo,Lato carico
+ina219,VIN+,passivo,Lato alimentazione del carico
 acs712,VCC,vcc,5 V
 acs712,OUT,gpio_analog_in,Fino a 5 V
 acs712,GND,gnd,
@@ -199,8 +208,8 @@ vl53l0x,VIN,vcc,
 vl53l0x,GND,gnd,
 vl53l0x,SCL,scl,
 vl53l0x,SDA,sda,
-vl53l0x,XSHUT,passivo,Opzionale: spegne il sensore
 vl53l0x,GPIO1,passivo,Opzionale: interrupt
+vl53l0x,XSHUT,passivo,Opzionale: spegne il sensore
 vl53l1x,VIN,vcc,
 vl53l1x,GND,gnd,
 vl53l1x,SCL,scl,
@@ -215,21 +224,23 @@ max30102,INT,gpio_in,Opzionale
 pulse_sensor,S,gpio_analog_in,
 pulse_sensor,+,vcc,
 pulse_sensor,-,gnd,
-hx711,VCC,vcc,
 hx711,GND,gnd,
 hx711,DT,gpio_in,Dati
 hx711,SCK,gpio_out,Clock
-ds3231,VCC,vcc,
-ds3231,GND,gnd,
+hx711,VCC,vcc,
+ds3231,32K,passivo,Opzionale
+ds3231,SQW,passivo,Opzionale
 ds3231,SCL,scl,
 ds3231,SDA,sda,
-ds3231,SQW,passivo,Opzionale
-ds3231,32K,passivo,Opzionale
-ds1307,VCC,vcc,5 V
-ds1307,GND,gnd,
+ds3231,VCC,vcc,
+ds3231,GND,gnd,
+ds1307,SQ,passivo,Opzionale
+ds1307,DS,nc,Uscita del DS18B20 opzionale: non montato
 ds1307,SCL,scl,
 ds1307,SDA,sda,
-ds1307,SQ,passivo,Opzionale
+ds1307,VCC,vcc,5 V
+ds1307,GND,gnd,
+ds1307,BAT,nc,Tensione della batteria
 joystick_ky023,GND,gnd,
 joystick_ky023,+5V,vcc,Alimentare alla tensione della scheda
 joystick_ky023,VRx,gpio_analog_in,
@@ -323,6 +334,11 @@ ili9341,SDI(MOSI),spi_mosi,
 ili9341,SCK,spi_sck,
 ili9341,LED,passivo,Retroilluminazione: a 3.3 V
 ili9341,SDO(MISO),spi_miso,
+ili9341,T_CLK,nc,Touch screen: non usato
+ili9341,T_CS,nc,Touch screen: non usato
+ili9341,T_DIN,nc,Touch screen: non usato
+ili9341,T_DO,nc,Touch screen: non usato
+ili9341,T_IRQ,nc,Touch screen: non usato
 nokia5110,RST,gpio_out,
 nokia5110,CE,spi_cs,
 nokia5110,DC,gpio_out,
@@ -353,15 +369,16 @@ tm1637,CLK,gpio_out,
 tm1637,DIO,gpio_bidir,
 tm1637,VCC,vcc,
 tm1637,GND,gnd,
+seg7_cc,G,gpio_out,
+seg7_cc,F,gpio_out,
+seg7_cc,COM,gnd,Catodo comune
 seg7_cc,A,gpio_out,
 seg7_cc,B,gpio_out,
-seg7_cc,C,gpio_out,
-seg7_cc,D,gpio_out,
 seg7_cc,E,gpio_out,
-seg7_cc,F,gpio_out,
-seg7_cc,G,gpio_out,
+seg7_cc,D,gpio_out,
+seg7_cc,COM2,nc,Collegato internamente a COM
+seg7_cc,C,gpio_out,
 seg7_cc,DP,gpio_out,Punto
-seg7_cc,COM,gnd,Catodo comune
 ws2812b,5V,vcc,5 V
 ws2812b,GND,gnd,
 ws2812b,DIN,gpio_out,Dati
@@ -382,22 +399,38 @@ stepper_28byj48,IN3,gpio_out,
 stepper_28byj48,IN4,gpio_out,
 stepper_28byj48,VCC,vcc,5 V (meglio esterno)
 stepper_28byj48,GND,gnd,
-a4988,VDD,vcc,Logica 3-5.5 V
-a4988,GND,gnd,
+a4988,EN,passivo,A GND o libero = attivo
+a4988,MS1,nc,Microstep: libero = passo intero
+a4988,MS2,nc,Microstep: libero = passo intero
+a4988,MS3,nc,Microstep: libero = passo intero
+a4988,RESET,passivo,Collegare a SLEEP
+a4988,SLEEP,passivo,Collegare a RESET
 a4988,STEP,gpio_out,
 a4988,DIR,gpio_out,
-a4988,EN,passivo,A GND o libero = attivo
-a4988,SLEEP,passivo,Collegare a RESET
-a4988,RESET,passivo,Collegare a SLEEP
 a4988,VMOT,passivo,Alimentazione motore 8-35 V con condensatore 100 uF
-drv8825,GND,gnd,
+a4988,GND2,nc,GND dell'alimentazione del motore
+a4988,2B,nc,Al motore
+a4988,2A,nc,Al motore
+a4988,1A,nc,Al motore
+a4988,1B,nc,Al motore
+a4988,VDD,vcc,Logica 3-5.5 V
+a4988,GND,gnd,
+drv8825,EN,passivo,A GND o libero = attivo
+drv8825,M0,nc,Microstep: libero = passo intero
+drv8825,M1,nc,Microstep: libero = passo intero
+drv8825,M2,nc,Microstep: libero = passo intero
+drv8825,RESET,passivo,Collegare a SLEEP
+drv8825,SLEEP,passivo,Collegare a RESET (o a 3.3/5 V) per tenere acceso il driver
 drv8825,STEP,gpio_out,
 drv8825,DIR,gpio_out,
-drv8825,EN,passivo,A GND o libero = attivo
-drv8825,SLEEP,passivo,Collegare a VDD della scheda o a RESET
-drv8825,RESET,passivo,Collegare a SLEEP
 drv8825,VMOT,passivo,Alimentazione motore 8.2-45 V con condensatore 100 uF
-drv8825,VDD,vcc,Riferimento logico (su alcune schede si chiama 'FAULT')
+drv8825,GND2,nc,GND dell'alimentazione del motore
+drv8825,B2,nc,Al motore
+drv8825,B1,nc,Al motore
+drv8825,A1,nc,Al motore
+drv8825,A2,nc,Al motore
+drv8825,FAULT,nc,Uscita di guasto: opzionale
+drv8825,GND,gnd,
 l298n,+5V,vcc,Logica 5 V
 l298n,GND,gnd,GND in comune con la scheda
 l298n,ENA,gpio_pwm,Velocità motore A (togliere il jumper)
@@ -413,16 +446,22 @@ l9110s,A-IA,gpio_pwm,
 l9110s,A-IB,gpio_pwm,
 l9110s,B-IA,gpio_pwm,
 l9110s,B-IB,gpio_pwm,
-tb6612fng,VCC,vcc,Logica
-tb6612fng,GND,gnd,
 tb6612fng,PWMA,gpio_pwm,
-tb6612fng,AIN1,gpio_out,
 tb6612fng,AIN2,gpio_out,
+tb6612fng,AIN1,gpio_out,
 tb6612fng,STBY,gpio_out,Alto = acceso
 tb6612fng,BIN1,gpio_out,
 tb6612fng,BIN2,gpio_out,
 tb6612fng,PWMB,gpio_pwm,
+tb6612fng,GND,gnd,
 tb6612fng,VM,passivo,Alimentazione motori
+tb6612fng,VCC,vcc,Logica
+tb6612fng,GND2,nc,Collegato internamente a GND
+tb6612fng,AO1,nc,Al motore A
+tb6612fng,AO2,nc,Al motore A
+tb6612fng,BO2,nc,Al motore B
+tb6612fng,BO1,nc,Al motore B
+tb6612fng,GND3,nc,Collegato internamente a GND
 relay_2ch,VCC,vcc,5 V
 relay_2ch,GND,gnd,
 relay_2ch,IN1,gpio_out,
@@ -450,12 +489,21 @@ pam8403,GND,gnd,
 pam8403,L,gpio_pwm,Ingresso audio sinistro
 pam8403,R,passivo,Ingresso destro: opzionale
 dfplayer,VCC,vcc,
-dfplayer,GND,gnd,
 dfplayer,RX,gpio_out,Con resistenza 1k in serie
 dfplayer,TX,gpio_in,
-dfplayer,BUSY,passivo,Opzionale
+dfplayer,DAC_R,nc,Uscita audio per amplificatore
+dfplayer,DAC_L,nc,Uscita audio per amplificatore
 dfplayer,SPK1,passivo,Altoparlante
+dfplayer,GND2,nc,Collegato internamente a GND
 dfplayer,SPK2,passivo,Altoparlante
+dfplayer,BUSY,passivo,Opzionale
+dfplayer,USB-,nc,Non usato
+dfplayer,USB+,nc,Non usato
+dfplayer,ADKEY2,nc,Pulsanti: non usato
+dfplayer,ADKEY1,nc,Pulsanti: non usato
+dfplayer,IO1,nc,Pulsante: non usato
+dfplayer,GND,gnd,
+dfplayer,IO2,nc,Pulsante: non usato
 rc522,SDA,spi_cs,"È il CS (SS), non I2C"
 rc522,SCK,spi_sck,
 rc522,MOSI,spi_mosi,
